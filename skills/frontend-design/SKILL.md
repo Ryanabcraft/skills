@@ -42,7 +42,7 @@ The original skill is Apache 2.0 licensed and gives guidance for distinctive, in
 
 ## Micro-interactions the AI only does when asked
 
-Source: a 34 second video Ryan sent on 2026-12-21, "10 animações que a IA SÓ FAZ se você pedir". Full transcript in the repo at docs/transcricao-video.md. Working snippets in examples/micro-interacoes.html in the repo.
+Working snippets in examples/micro-interacoes.html.
 
 General rules for all ten:
 
@@ -125,8 +125,6 @@ General rules for all ten:
 - Reduced motion: heart fills instantly, no wobble.
 
 ## Bibliotecas e referências
-
-Source: a 45 second video Ryan sent on 2026-12-21, "Vibecoders legais não escondem nada, Parte 1, Melhores bibliotecas". The video has music and no speech, so the notes come from the on-screen text and the screens shown. Written notes in the repo at docs/transcricao-video-2.md.
 
 Use these as starting points, not as a parts bin to empty into the page. Search for the one piece the page needs, then adapt it to Ryan's content, palette and type. A component pasted blind keeps the demo text, the demo colors and the demo weight, and the page reads as a template again.
 
