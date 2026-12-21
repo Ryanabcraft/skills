@@ -1,3 +1,8 @@
+---
+name: conformidade-site
+description: Checklist de LGPD, cookies, termos, acessibilidade e honestidade comercial para revisar um site antes de publicar, principalmente site de cliente. Use antes de publicar ou ao revisar site no ar.
+---
+
 # Conformidade de Site
 
 Checklist para revisar um site antes de publicar, principalmente site de cliente. A ideia é simples: não tomar processo por site feito com IA.
