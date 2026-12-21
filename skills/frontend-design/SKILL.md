@@ -1,3 +1,8 @@
+---
+name: frontend-design
+description: Give a web page a distinctive visual identity with deliberate palette, typography and layout choices, micro-interactions and adaptation to every device. Use when building a new UI or redesign that should not look templated.
+---
+
 # Frontend Design
 
 Adapted in own words from the Anthropic frontend design skill at https://github.com/anthropics/skills/tree/main/skills/frontend-design
@@ -6,23 +11,19 @@ The original skill is Apache 2.0 licensed and gives guidance for distinctive, in
 
 ## When to use
 
-- Use this skill when Ryan asks for a new web page, a redesign or a UI that should have a distinct visual identity and not look like a templated default.
+- Use this skill when the user asks for a new web page, a redesign or a UI that should have a distinct visual identity and not look like a templated default.
 
-- Use it alongside the Muse artifact builder, which builds the page. This skill supplies the design direction, and the artifact builder supplies the delivery.
+- This skill supplies design direction for any coding agent or builder. It adds the judgement that keeps a page from reading as generated.
 
-## Overlap with Muse
-
-- Muse already builds web pages and apps with the artifact tools. This skill does not replace that builder. It adds the design judgement that keeps a page from reading as generated.
-
-- When the two disagree, follow Ryan's brief first, then this skill, then the artifact defaults.
+- When instructions disagree, follow the user's brief first, then this skill, then tool or framework defaults.
 
 ## Ground the design in the subject
 
-- Identify the subject, the audience and the primary job of the page before designing, and confirm it with Ryan if it is unclear.
+- Identify the subject, the audience and the primary job of the page before designing, and confirm it with the user if it is unclear.
 
 - Let the subject's industry, materials and language drive palette, typography and layout. A toy page and a finance dashboard should not look alike.
 
-- Build with Ryan's real content throughout, not with generic placeholder copy.
+- Build with the user's real content throughout, not with generic placeholder copy.
 
 ## Plan before building
 
@@ -126,7 +127,7 @@ General rules for all ten:
 
 ## Bibliotecas e referências
 
-Use these as starting points, not as a parts bin to empty into the page. Search for the one piece the page needs, then adapt it to Ryan's content, palette and type. A component pasted blind keeps the demo text, the demo colors and the demo weight, and the page reads as a template again.
+Use these as starting points, not as a parts bin to empty into the page. Search for the one piece the page needs, then adapt it to the user's content, palette and type. A component pasted blind keeps the demo text, the demo colors and the demo weight, and the page reads as a template again.
 
 ### 21st.dev, animated components and elements
 
@@ -140,8 +141,8 @@ Use these as starting points, not as a parts bin to empty into the page. Search 
 
 - Site: https://styles.refero.design
 - What it is: a library of DESIGN.md files taken from real professional sites, with colors, type, spacing and rules written for an AI to read, plus a full prompt.
-- Use when: starting a page and the brief has no visual direction yet, or when Ryan points at a site and says he wants that level of finish.
-- How: treat the DESIGN.md as a brief, not as a skin to clone. Read it, extract the system, then write the page plan from it in the subject's own materials. Borrow the discipline, spacing scale, type hierarchy, restraint. Do not copy a brand's identity onto Ryan's page.
+- Use when: starting a page and the brief has no visual direction yet, or when the user points at a site and says he wants that level of finish.
+- How: treat the DESIGN.md as a brief, not as a skin to clone. Read it, extract the system, then write the page plan from it in the subject's own materials. Borrow the discipline, spacing scale, type hierarchy, restraint. Do not copy a brand's identity onto the user's page.
 - Watch out: a borrowed system that fights the subject loses. If the DESIGN.md says dense finance dashboard and the page is a clothing store, take the spacing discipline and leave the rest.
 
 ### Animate UI, animated minimalist icons
@@ -165,7 +166,7 @@ Use these as starting points, not as a parts bin to empty into the page. Search 
 - Site: https://details.so
 - What it is: a gallery of small details from real sites, footers, transitions and micro-interactions, sorted so you can study one piece at a time.
 - Use when: the page works but feels flat, or before building, to collect two or three concrete details worth stealing as ideas.
-- How: look at the detail, name why it works in one sentence, then apply that principle to Ryan's content. Inspiration is the principle, not the screenshot. If you cannot say why it works, do not use it.
+- How: look at the detail, name why it works in one sentence, then apply that principle to the user's content. Inspiration is the principle, not the screenshot. If you cannot say why it works, do not use it.
 - Watch out: do not rebuild another site's signature piece pixel for pixel. Take the idea, change the form, and keep the page's own identity.
 
 ### Workflow with these libraries
@@ -228,7 +229,7 @@ Design for the device in the person's hand first, then let the layout grow. A pa
 
 ### Performance on a weak phone
 
-- Budget for a mid or weak Android phone on mobile data, not the desktop on fiber. That is the device Ryan tests on, and the one most visitors have.
+- Budget for a mid or weak Android phone on mobile data, not the desktop on fiber. That is the device most visitors use, and the one most visitors have.
 - Keep the page light. Compress images, subset fonts to the weights actually used, and cut JavaScript that only decorates. Every library component from the libraries section pays rent here.
 - Animate `transform` and `opacity` only, and keep blur, big shadows and backdrop filters rare. They are the first things to drop frames on weak GPUs.
 - Respect `prefers-reduced-motion` and `prefers-reduced-data` where the platform exposes them. Less motion and lighter media for people who asked.
@@ -239,22 +240,10 @@ Design for the device in the person's hand first, then let the layout grow. A pa
 - Test at 360px and 390px wide, at a tablet width in both orientations, and on desktop. Screenshot or measure each one. Do not claim mobile works from a desktop resize alone when a real check is possible.
 - At each size check: no sideways scroll, header not clipped, nav usable, touch targets at least 44px, text readable without zoom, images not distorted or cropped wrong, primary action reachable.
 - Test with the keyboard alone on desktop and with touch alone on mobile. Both paths reach every action.
-- When Ryan sends a screenshot from his phone showing a cut or overflow, believe the screenshot over a clean local check. Reproduce at his width, fix the cause, and verify at that exact width before reporting.
+- When the user sends a screenshot from their phone showing a cut or overflow, believe the screenshot over a clean local check. Reproduce at that width, fix the cause, and verify at that exact width before reporting.
 
 ## Choosing, not collecting
 
 - Name the action each animation answers before adding it. If there is no action, it is decoration and probably goes.
 - One memorable motion moment per page beats ten small ones competing.
-- When Ryan asks for animation by name from this list, use the name he used in Portuguese and build that one properly instead of adding generic fades everywhere.
-
-## Limitations and availability here
-
-- This is guidance only. No code, template or design system was copied here.
-
-- The artifact builder still controls the final page structure. Apply this skill by writing a clear design plan into the build request, then reviewing the result against that plan.
-
-## Available connectors
-
-- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
-
-- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
+- When the user asks for an animation by name from this list, use the name they used and build that one properly instead of adding generic fades everywhere.
