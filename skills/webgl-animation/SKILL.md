@@ -1,3 +1,8 @@
+---
+name: webgl-animation
+description: Build shader, Three.js and particle animation for the web with mobile performance limits. Use for a GLSL background, 3D scene, particles or GPU effect.
+---
+
 # WebGL Animation
 
 Adapted in own words from https://github.com/iart-ai/webgl-animation-skills (MIT, Copyright iart.ai), covering shader-glsl, threejs-animation and particle-system.
@@ -6,7 +11,7 @@ Adapted in own words from https://github.com/iart-ai/webgl-animation-skills (MIT
 
 - Use WebGL for a generative background, a 3D product or scene, particles, image distortion or a transition CSS and GSAP cannot do.
 
-- Do not reach for WebGL for a normal landing page. It costs battery, data and frame rate, most on the weak phones Ryan tests on. One GPU moment per page, with a static fallback.
+- Do not reach for WebGL for a normal landing page. It costs battery, data and frame rate, most on the weak phones most visitors use. One GPU moment per page, with a static fallback.
 
 ## Shaders
 
