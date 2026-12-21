@@ -91,7 +91,7 @@ A page is not verified because the code looks right. Open it in a real browser, 
 
 - Screenshot desktop and mobile widths, at minimum 1280px, 390px and 360px, plus tablet when the layout has a middle state. Compare against the plan and any reference image.
 - Check the actual pixels for: clipped header, horizontal overflow, overlapping text, images cropped wrong, buttons wrapping badly, empty space where content failed to load, contrast that looked fine in code.
-- Interact, do not just load: open the menu, submit the form empty, toggle the theme, scroll the full page. States break more often than first paint.
+- Interact, do not just load: open the menu, submit the form empty, toggle the theme, scroll the full page, tap every tab and button repeatedly and fast. States break more often than first paint. Watch for the blue tap-highlight flash, a focus box lingering after tap, and two panels' text overlapping mid-transition; none of the three may appear in any frame.
 - Read the console. Errors and failed requests are findings, even when the page looks fine.
 - Fix, re-screenshot the same widths, and only then report. When the user sends a phone screenshot that contradicts a clean local check, believe the screenshot and reproduce at that width.
 
@@ -106,6 +106,8 @@ The bar, adapted from Emil Kowalski's skills and Apple's fluid-interface talks: 
 - UI motion stays under 300ms: press feedback 100-160ms, tooltips and small popovers 125-200ms, dropdowns 150-250ms, modals and drawers up to 500ms. A 180ms dropdown feels faster than a 400ms one.
 - Easing: entering or exiting uses strong ease-out `cubic-bezier(0.23, 1, 0.32, 1)`, moving on screen uses ease-in-out `cubic-bezier(0.77, 0, 0.175, 1)`, sheets use `cubic-bezier(0.32, 0.72, 0, 1)`, constant motion uses linear. Never ease-in for UI, it delays the exact moment the user watches.
 - Respond on pointer-down, not release: pressable elements scale to about 0.97 in 100-160ms. Never enter from `scale(0)`, start near 0.95 with opacity. Popovers grow from their trigger, modals stay centered. Exit is usually faster and quieter than enter, along the same path it came from.
+- Kill the browser's blue tap flash on every page: `-webkit-tap-highlight-color: transparent` on `html` (inherited by controls), plus `user-select: none` on buttons, tabs and other pressable chrome so a tap never paints a blue selection box. Press feedback is your own scale/color change, never the default highlight.
+- Focus ring is keyboard only: style `:focus-visible`, never plain `:focus`, on buttons, tabs and links, so a tap or click leaves no lingering outline or blue box after release. Keep the ring clearly visible for keyboard users, removing it entirely is an accessibility failure.
 
 ### Springs, gestures and momentum
 
@@ -170,6 +172,7 @@ General rules for all ten:
 - Use for segmented controls and tab bars, like Day, Week, Month, Year.
 - The active pill slides to the new tab. The leading edge arrives first and the trailing edge catches up, which gives the stretch. Simple version slides a pill with transform and width from measured tab boxes.
 - Implement by measuring offsetLeft and offsetWidth of the active tab, moving an absolute pill with transform translateX and scaleX, 300ms to 400ms. Keep roving tabindex and arrow key support from the tabs pattern.
+- Tab panels are exclusive, including mid-transition: exactly one panel visible at any frame. Hide the outgoing panel (`hidden` or `display: none`) before or as the incoming one appears, never cross-fade two text panels stacked in the same space, overlapping words during the swap reads as a glitch. If a fade is wanted, fade the single panel's content out fast, swap while invisible, fade in. Rapid repeated taps must land on the last tapped tab with no stuck half-state, so cancel or ignore stale transition timers.
 - Reduced motion: pill jumps to the active tab.
 
 ### 5. Skeleton to content reveal
@@ -297,7 +300,7 @@ Design for the device in the person's hand first, then let the layout grow. A pa
 - The page must never scroll sideways. Check `scrollWidth` against `clientWidth` at 360px and 390px. One wide table, one long unbroken word, one absolutely positioned decoration can push the whole page out.
 - Give grids `minmax(0, 1fr)` instead of `1fr` when content can force the track wider than the screen. Long words, URLs and code get `overflow-wrap: anywhere` or their own scroll area.
 - Wide tables and code blocks scroll inside their own container with `overflow-x: auto`. The page itself does not.
-- Fixed and sticky headers must not clip or cover content. Reserve space for the header height, test anchor jumps with `scroll-margin-top`, and check the top of the page at 360px with the real font loaded. A header that eats the hero title on mobile is a failed build, however good the desktop looks.
+- Fixed and sticky headers must not clip or cover content. Reserve space for the header height, give every anchored section `scroll-margin-top` equal to header height plus breathing room (or `scroll-padding-top` on `html`), and test every anchor jump at 360px with the real font loaded: the section title must land fully below the header, never half-hidden under it. A header that eats the hero or section title on mobile is a failed build, however good the desktop looks.
 - Account for the mobile browser chrome. Use `dvh` instead of `vh` for full height sections, so the address bar showing and hiding does not jump the layout.
 - Respect safe areas on notched phones. Pad fixed bars and bottom actions with `env(safe-area-inset-bottom)` and friends, so buttons do not sit under the home indicator.
 
