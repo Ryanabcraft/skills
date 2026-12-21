@@ -1,68 +1,68 @@
 ---
 name: conformidade-site
-description: Checklist de LGPD, cookies, termos, acessibilidade e honestidade comercial para revisar um site antes de publicar, principalmente site de cliente. Use antes de publicar ou ao revisar site no ar.
+description: LGPD, cookies, terms, accessibility and commercial honesty checklist for reviewing a website before publishing, mainly client sites. Use before publishing or when reviewing a live site.
 ---
 
-# Conformidade de Site
+# Website Compliance
 
-Checklist para revisar um site antes de publicar, principalmente site de cliente. A ideia é simples: não tomar processo por site feito com IA.
+A checklist for reviewing a website before publishing, mainly client sites. The idea is simple: do not get sued over a site built with AI.
 
-Isto não é aconselhamento jurídico. É uma revisão prática para não publicar site com buraco óbvio. Quando o caso for sério, com venda, dado sensível ou dúvida real, o cliente precisa de um advogado ou contador que conheça o negócio dele.
+This is not legal advice. It is a practical review so a site does not go live with an obvious hole. For serious cases, with sales, sensitive data or real doubt, the client needs a lawyer or accountant who knows the business.
 
-## Quando usar
+## When to use
 
-- Antes de publicar site de cliente, loja, landing page com formulário ou página que coleta dado.
-- Ao revisar site que já está no ar e nunca passou por essa conferência.
-- Junto com a skill de frontend design. Uma cuida do visual, esta cuida do que pode dar problema.
+- Before publishing a client site, store, landing page with a form, or any page that collects data.
+- When reviewing a live site that never went through this check.
+- Alongside the frontend design skill. One handles the visuals, this one handles what can cause trouble.
 
-## Como aplicar
+## How to apply
 
-- Percorra os grupos abaixo na ordem e marque cada item como feito, não se aplica ou pendente com o dono.
-- Não invente dado para fechar item. Avaliação, número, CNPJ, endereço e promessa só entram se forem reais e conferidos.
-- Se um item depende do cliente, peça o dado e deixe o site sem aquela parte até ele responder. Melhor faltar um bloco do que publicar informação falsa.
-- No fim, entregue a lista do que foi conferido e do que ficou pendente. Nada de dizer que está tudo certo se não conferiu.
+- Go through the groups below in order and mark each item as done, not applicable, or pending with the owner.
+- Never invent data to close an item. Reviews, numbers, CNPJ, address and promises only go in when real and verified.
+- If an item depends on the client, ask for the data and leave that part out of the site until they reply. A missing block beats false information.
+- At the end, deliver the list of what was checked and what is still pending. Never say everything is fine if it was not checked.
 
-## LGPD, privacidade e cookies
+## LGPD, privacy and cookies
 
-- Política de privacidade publicada e ligada no rodapé, dizendo quais dados o site coleta, para quê, com quem compartilha e como a pessoa pede exclusão.
-- Política de cookies separada ou dentro da de privacidade, listando os cookies que o site realmente usa.
-- Aviso de cookies com botão de recusar de verdade, tão fácil de clicar quanto o de aceitar. Recusar tem que impedir os cookies que não são essenciais.
-- Só pedir os dados necessários em cada formulário. Se não precisa de CPF, data de nascimento ou endereço, não pede.
-- Autorização em cada formulário, com caixa de aceite que a pessoa marca por vontade própria, sem vir marcada de fábrica.
-- Canal de contato para a pessoa falar dos dados dela, um e-mail que alguém lê de verdade.
-- Conferir a LGPD no conjunto: base legal para cada coleta, tempo que o dado fica guardado e quem tem acesso.
+- Privacy policy published and linked in the footer, saying what data the site collects, why, who it is shared with, and how a person requests deletion.
+- Cookie policy separate or inside the privacy policy, listing the cookies the site actually uses.
+- Cookie notice with a real reject button, as easy to click as accept. Rejecting must block non-essential cookies.
+- Only ask for the data each form needs. If CPF, date of birth or address is not needed, do not ask.
+- Consent on every form, with a checkbox the person ticks by choice, never pre-ticked.
+- A contact channel for data requests, an email someone actually reads.
+- Check LGPD as a whole: legal basis for each collection, how long data is kept, and who has access.
 
-## Termos e venda
+## Terms and sales
 
-- Termos de uso publicados quando o site vende, cadastra usuário ou oferece serviço.
-- Política de troca e reembolso clara quando há venda, com prazo, condição e como pedir.
-- Preço, prazo de entrega e condição de pagamento escritos do jeito que a loja cumpre. Se não cumpre, muda o texto ou muda a operação.
-- Dados reais da empresa no rodapé e no contato: nome, CNPJ ou CPF do responsável quando for o caso, endereço e telefone que atendem.
+- Terms of use published when the site sells, registers users, or offers a service.
+- Clear exchange and refund policy when there are sales, with deadline, conditions, and how to request.
+- Price, delivery time and payment terms written the way the store actually delivers. If it does not, change the text or change the operation.
+- Real business data in the footer and contact: name, CNPJ or the owner's CPF when applicable, address, and a phone that answers.
 
-## Acessibilidade
+## Accessibility
 
-- Contraste das cores conferido, texto legível sobre o fundo, inclusive botão e texto pequeno.
-- Texto nas imagens: toda imagem com informação tem texto alternativo descrevendo o que ela mostra. Imagem só de enfeite fica com alt vazio.
-- Nome dos botões claro, dizendo o que acontece ao clicar. Nada de botão só com ícone sem nome para leitor de tela.
-- Formulário funcionando no teclado: dá para chegar em cada campo com Tab, ver onde o foco está e enviar sem mouse.
-- Título da página e ordem dos títulos fazendo sentido para quem navega ouvindo a página.
+- Color contrast checked, text readable over the background, including buttons and small text.
+- Image text: every informative image has alt text describing what it shows. Purely decorative images get empty alt.
+- Clear button names saying what happens on click. No icon-only button without a screen reader name.
+- Forms working by keyboard: reach every field with Tab, see where focus is, submit without a mouse.
+- Page title and heading order that make sense for someone navigating by listening.
 
-## Honestidade comercial
+## Commercial honesty
 
-- Tirar avaliação falsa. Depoimento, estrela e número de cliente só com fonte real que dá para mostrar.
-- Tirar promessa sem prova. Resultado garantido, melhor da cidade e número inventado saem do texto.
-- Foto de produto e de serviço sendo do próprio negócio, ou com direito de uso confirmado.
-- Conferir o direito das imagens: foto de banco com licença, foto do cliente com autorização, nada de imagem pega de busca sem saber a origem.
+- Remove fake reviews. Testimonials, stars and customer counts only with a real source that can be shown.
+- Remove unproven promises. Guaranteed results, best in town, and invented numbers come out of the text.
+- Product and service photos from the business itself, or with confirmed usage rights.
+- Check image rights: licensed stock, client photos with permission, nothing pulled from image search with unknown origin.
 
-## Rastreadores e códigos de terceiros
+## Trackers and third-party code
 
-- Conferir os rastreadores instalados: analytics, pixel, mapa de calor e qualquer script que observa o visitante. Cada um precisa estar citado na política de cookies.
-- Conferir os códigos de terceiros colados no site: chat, mapa, vídeo, fonte, widget. Saber o que cada um coleta e se continua necessário.
-- Remover código que ninguém usa mais. Script esquecido continua coletando dado e pesando a página.
-- Chave e token de serviço fora do código público. Se a chave aparece no navegador, ela não é segredo.
+- Check installed trackers: analytics, pixels, heatmaps, and any script watching the visitor. Each one must be named in the cookie policy.
+- Check third-party code pasted into the site: chat, maps, video, fonts, widgets. Know what each collects and whether it is still needed.
+- Remove code nobody uses anymore. A forgotten script keeps collecting data and weighing the page down.
+- Service keys and tokens out of public code. If a key shows in the browser, it is not a secret.
 
-## Fechamento
+## Closing
 
-- Rodar a lista de novo depois das correções, no celular e no computador.
-- Guardar a lista preenchida junto do projeto, com data e pendências.
-- Avisar o cliente do que depende dele: dado da empresa, texto jurídico revisado, autorização de imagem.
+- Run the list again after fixes, on phone and computer.
+- Keep the filled list with the project, with date and pending items.
+- Tell the client what depends on them: business data, reviewed legal text, image permission.

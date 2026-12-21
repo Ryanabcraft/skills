@@ -78,7 +78,7 @@ General rules for all ten:
 
 ### 4. Sliding tabs indicator
 
-- Use for segmented controls and tab bars, like Dia, Semana, Mês, Ano.
+- Use for segmented controls and tab bars, like Day, Week, Month, Year.
 - The active pill slides to the new tab. The leading edge arrives first and the trailing edge catches up, which gives the stretch. Simple version slides a pill with transform and width from measured tab boxes.
 - Implement by measuring offsetLeft and offsetWidth of the active tab, moving an absolute pill with transform translateX and scaleX, 300ms to 400ms. Keep roving tabindex and arrow key support from the tabs pattern.
 - Reduced motion: pill jumps to the active tab.
@@ -125,7 +125,7 @@ General rules for all ten:
 - Implement with an SVG heart, a clipped rect or path for the fill rising, plus a slight scale bounce 1 to 1.15 to 1. Toggle aria-pressed and keep the filled state visible without animation.
 - Reduced motion: heart fills instantly, no wobble.
 
-## Bibliotecas e referências
+## Libraries and references
 
 Use these as starting points, not as a parts bin to empty into the page. Search for the one piece the page needs, then adapt it to the user's content, palette and type. A component pasted blind keeps the demo text, the demo colors and the demo weight, and the page reads as a template again.
 
