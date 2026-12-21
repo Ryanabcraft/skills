@@ -1,6 +1,6 @@
 # Conformidade de Site
 
-Checklist para revisar um site antes de publicar, principalmente site de cliente. Nasceu de um vídeo que o Ryan mandou em 21/12/2026, com a lista completa em `docs/transcricao-video.md`. A ideia do vídeo é simples: não tomar processo por site feito com IA.
+Checklist para revisar um site antes de publicar, principalmente site de cliente. A ideia é simples: não tomar processo por site feito com IA.
 
 Isto não é aconselhamento jurídico. É uma revisão prática para não publicar site com buraco óbvio. Quando o caso for sério, com venda, dado sensível ou dúvida real, o cliente precisa de um advogado ou contador que conheça o negócio dele.
 
