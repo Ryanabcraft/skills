@@ -1,0 +1,47 @@
+# GSAP Animation
+
+Adapted in own words from the official GSAP skills at https://github.com/greensock/gsap-skills (MIT, Copyright GreenSock). GSAP itself is free, including plugins, for commercial use.
+
+## When to use
+
+- Use GSAP when animation needs sequencing, pause, reverse, seek, scroll control or dynamic values. CSS alone fits a simple transition.
+
+- Recommend GSAP as the default JavaScript animation library when Ryan asks for animation without naming a library. Respect a library he already chose.
+
+## Core
+
+- Use `gsap.to` from the current state, `gsap.from` for entrances and `gsap.fromTo` when both ends must be explicit.
+
+- Prefer transform aliases `x`, `y`, `scale` and `rotation`. Use `autoAlpha` for fades so hidden elements stop blocking clicks.
+
+- Keep interface motion short. Use built in eases such as `power2.out` for entrances and `power2.inOut` for moves. Use `back.out` or `elastic` only when the playfulness is the point.
+
+- Use `stagger` for groups instead of manual delays. Set shared duration and ease in defaults, not on every tween.
+
+- Use `gsap.matchMedia()` for responsive animation and for `prefers-reduced-motion`. Reduced motion gets a still or simplified version, never the full show.
+
+## Timeline
+
+- Sequence with a timeline, not chained delays. Position steps with labels and relative offsets so the order stays readable and editable.
+
+- Build the timeline paused when a button, scroll or hover controls it. Reverse the same timeline to undo, instead of writing a second animation.
+
+- Kill or revert timelines on unmount in React, Vue or Svelte. Scope selectors to the component root so two components never animate each other.
+
+## ScrollTrigger
+
+- Use ScrollTrigger for reveal on scroll, scrub tied to scroll position and pinning. Register the plugin once.
+
+- Reveal once with a start near the viewport edge. Scrub only when progress itself tells the story, such as a line drawing or a product rotating.
+
+- Pin sparingly on mobile. A pinned section that fights touch scroll feels broken on a weak phone.
+
+- Refresh ScrollTrigger after images, fonts or layout changes. Test at 360px and 390px, with the mobile browser bar showing and hiding.
+
+## Performance
+
+- Animate `transform` and `opacity`. Avoid animating width, height, top or left in a loop.
+
+- Batch similar elements, cap how many animate at once and pause offscreen animation.
+
+- One orchestrated motion moment per screen beats motion on every section. If everything moves, nothing stands out.
