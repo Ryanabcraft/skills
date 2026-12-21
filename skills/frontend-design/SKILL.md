@@ -1,11 +1,11 @@
 ---
 name: frontend-design
-description: Give a web page a distinctive visual identity with art direction, palette, typography and layout, micro-interactions, image-to-code, design guidelines audit, browser visual QA and adaptation to every device. Use when building a new UI or redesign that should not look templated.
+description: Give a web page a distinctive visual identity with art direction, palette, typography and layout, Apple-style fluid motion, springs and gestures, loading skeletons, micro-interactions, image-to-code, design guidelines audit, browser visual QA and adaptation to every device. Use when building a new UI or redesign that should not look templated.
 ---
 
 # Frontend Design
 
-One strong skill, adapted in own words from: Anthropic frontend-design (Apache 2.0), Leonxlnx/taste-skill (MIT), vercel-labs web-design-guidelines, google-labs-code/stitch-skills design-md (Apache 2.0), and microsoft/playwright-cli (Apache 2.0). Credit stays here, the guidance below is rewritten, not copied.
+One strong skill, adapted in own words from: Anthropic frontend-design (Apache 2.0), Leonxlnx/taste-skill (MIT), vercel-labs web-design-guidelines, google-labs-code/stitch-skills design-md (Apache 2.0), and microsoft/playwright-cli (Apache 2.0), and emilkowalski/skills apple-design, animate and emil-design-eng (MIT, © 2026 Emil Kowalski), themselves distilled from Apple WWDC fluid-interface talks. Credit stays here, the guidance below is rewritten, not copied.
 
 ## When to use
 
@@ -94,6 +94,41 @@ A page is not verified because the code looks right. Open it in a real browser, 
 - Interact, do not just load: open the menu, submit the form empty, toggle the theme, scroll the full page. States break more often than first paint.
 - Read the console. Errors and failed requests are findings, even when the page looks fine.
 - Fix, re-screenshot the same widths, and only then report. When the user sends a phone screenshot that contradicts a clean local check, believe the screenshot and reproduce at that width.
+
+## Apple-style fluid motion
+
+The bar, adapted from Emil Kowalski's skills and Apple's fluid-interface talks: motion starts from the current on-screen value, inherits the user's velocity, projects momentum forward, and can be grabbed and reversed at any instant. If it cannot be interrupted, it is not fluid, however pretty the curve.
+
+### Decide before animating
+
+- Frequency gate first. Actions used 100+ times a day, keyboard shortcuts and command palettes get no animation. Tens of times a day gets almost none. Occasional surfaces (modal, drawer, toast) get standard motion. Rare moments can carry delight.
+- Name the purpose: feedback, spatial consistency, state change, explanation, or preventing a jarring swap. "Looks cool" on a frequent action means cut it.
+- UI motion stays under 300ms: press feedback 100-160ms, tooltips and small popovers 125-200ms, dropdowns 150-250ms, modals and drawers up to 500ms. A 180ms dropdown feels faster than a 400ms one.
+- Easing: entering or exiting uses strong ease-out `cubic-bezier(0.23, 1, 0.32, 1)`, moving on screen uses ease-in-out `cubic-bezier(0.77, 0, 0.175, 1)`, sheets use `cubic-bezier(0.32, 0.72, 0, 1)`, constant motion uses linear. Never ease-in for UI, it delays the exact moment the user watches.
+- Respond on pointer-down, not release: pressable elements scale to about 0.97 in 100-160ms. Never enter from `scale(0)`, start near 0.95 with opacity. Popovers grow from their trigger, modals stay centered. Exit is usually faster and quieter than enter, along the same path it came from.
+
+### Springs, gestures and momentum
+
+- Anything the user can touch (drag, swipe, sheet, drawer) uses a spring, not a fixed duration, because a spring re-targets mid-flight and carries velocity through the reversal instead of hitting a brick wall.
+- Think in Apple's two numbers: damping and response. Default UI spring is critically damped, damping 1.0, response 0.3-0.4s, no overshoot. Bounce, damping near 0.8, only when the gesture itself carried momentum, a flick or throw. A menu that faded in must not bounce.
+- Track 1:1 during the gesture with Pointer Events and `setPointerCapture`, glued to the grab point, feedback continuous, never only at the end. Keep a short position and time history so release velocity is known.
+- On release, hand the finger's exact velocity to the spring, no seam. Project where momentum would land, deceleration near 0.998 for scroll feel, and snap to the target nearest the projected point, not nearest the release point. A flick throws, it does not drop.
+- At boundaries, rubber-band: resistance grows the further past the edge the user drags. A hard stop reads as frozen, soft resistance reads as "nothing more here".
+- Interrupt from the presentation value, the live on-screen transform, never the target value. Avoid CSS keyframes for gesture-driven motion, they cannot be grabbed and reversed cleanly. Split 2D motion into independent X and Y springs when velocities differ.
+- Spatial consistency: things enter and exit through the same place, anchored to what opened them, hinting in the direction of the gesture. The user should always know where a surface went.
+- Translucent material conveys hierarchy only where it helps, a toolbar or sheet over scrolling content, with a bright top edge and an opaque fallback. Blur is expensive on weak phones, so one material layer, never glass on everything. Sync haptics or sound with the visual moment only where the platform really offers them, never as decoration.
+- Type follows size: large display text gets tighter tracking, near -0.02em, body text near 0, with optical sizing where the font supports it.
+- Reduced motion replaces slides, springs and parallax with short opacity cross-fades or instant changes, and drops overshoot. Comprehension stays, travel goes.
+
+### Loading without lying
+
+- Show the shell and everything already known immediately. A blank screen waiting on a fetch reads as broken. Only the not-yet-loaded region is pending, the rest of the page works.
+- Match the indicator to what is known. Known progress gets a determinate bar. Known layout gets a skeleton placeholder in the exact shape and size of the content. Unknown, shapeless work gets a small inline spinner with a specific label, not a full-screen blocker.
+- Do not flash a skeleton for a wait too short to notice, under roughly 300ms show nothing or keep the previous content. A skeleton that blinks is worse than none.
+- A skeleton the wrong size is a layout shift with extra steps: same padding, gaps and line-height boxes as the real component, bar height from line-height not font-size, row count from page size or last visit, every line the typical item has. Render the real component in a loading state when possible so the two cannot drift.
+- On refetch, filter or sort, keep previous data on screen with a quiet pending indicator instead of collapsing to a skeleton. Replace content progressively as it arrives, visible items first.
+- Never fake progress: no bar inching forward to look busy, no stalling at 99%. If the estimate dies, switch to indeterminate. Error and empty states replace the skeleton in the same space, with a retry, so "almost there" never turns into a jump.
+- Optimistic UI only where failure is cheap and reversible, with visible rollback on error. Shimmer and pulse stop under reduced motion, and screen readers get a loading status, not the placeholder shapes.
 
 ## Micro-interactions the AI only does when asked
 
