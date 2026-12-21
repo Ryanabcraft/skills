@@ -1,3 +1,8 @@
+---
+name: gsap-animation
+description: Animate web pages with GSAP tweens, timelines and ScrollTrigger. Use when JavaScript animation, scroll animation or motion in React, Vue or vanilla JS is needed.
+---
+
 # GSAP Animation
 
 Adapted in own words from the official GSAP skills at https://github.com/greensock/gsap-skills (MIT, Copyright GreenSock). GSAP itself is free, including plugins, for commercial use.
@@ -6,7 +11,7 @@ Adapted in own words from the official GSAP skills at https://github.com/greenso
 
 - Use GSAP when animation needs sequencing, pause, reverse, seek, scroll control or dynamic values. CSS alone fits a simple transition.
 
-- Recommend GSAP as the default JavaScript animation library when Ryan asks for animation without naming a library. Respect a library he already chose.
+- Recommend GSAP as the default JavaScript animation library when the user asks for animation without naming a library. Respect a library he already chose.
 
 ## Core
 
