@@ -113,7 +113,7 @@ Before calling a page done, audit it like the Vercel web interface guidelines. R
 - Typography and content: sentence case, no widows in headings when avoidable, long words wrap, numbers use tabular figures in tables and prices, dates and currency formatted for the locale.
 - Images and performance: dimensions reserved, responsive sizes, lazy below the fold, no layout shift, fonts subset, nothing heavy that only decorates.
 - Navigation and state: URL reflects meaningful state, back button works, current page marked, loading and empty and error states designed, not blank.
-- Touch and layout: targets at least 44px, safe areas respected, no horizontal scroll, dark mode checked if offered, theming through variables not scattered hex values.
+- Touch and layout: targets at least 44px, safe areas respected, no horizontal scroll, both system themes checked, dark and light, never forced light on a dark phone, theming through variables not scattered hex values.
 - Anti-patterns to flag on sight: div buttons, placeholder as label, disabled submit with no reason, toast as the only error, carousel hiding the main content, modal for a simple confirm.
 
 ## Visual QA in a real browser
@@ -357,6 +357,16 @@ Design for the device in the person's hand first, then let the layout grow. A pa
 - Animate `transform` and `opacity` only, and keep blur, big shadows and backdrop filters rare. They are the first things to drop frames on weak GPUs.
 - Respect `prefers-reduced-motion` and `prefers-reduced-data` where the platform exposes them. Less motion and lighter media for people who asked.
 - Test with CPU throttling and a slow network profile. If the page is only smooth unthrottled, it is not smooth.
+
+### Respect the system theme, dark and light
+
+- Respect the device theme by default. If the phone is in dark mode, the page opens dark. Never force a white or light page on a dark-mode phone, and never force dark on a light-mode phone, unless the user explicitly asks for one fixed theme.
+- Drive both themes from the same variables. Define palette roles once (background, surface, text, muted, border, accent) and give each role a light value and a dark value under `@media (prefers-color-scheme: dark)`. No scattered hard-coded white backgrounds or black text that only work in one theme.
+- Dark is designed, not inverted. Use deep tinted neutrals from the subject palette instead of pure black, keep surfaces a step lighter than the background, lower shadow and glow, and recheck accent and muted text contrast on dark. Body text keeps at least 4.5 to 1 in both themes.
+- Set `color-scheme: light dark` in CSS and a matching `theme-color` meta per scheme, so scrollbars, form controls and the browser chrome match the page instead of flashing the opposite theme.
+- Add a manual toggle when the page is more than a one-screen piece. The toggle overrides the system, the choice persists, and the stored choice is applied before first paint so there is no flash of the wrong theme on load. Label it for screen readers and keep the tap target at least 44px with no blue tap flash.
+- Images, logos and illustrations get checked in both themes. A logo that vanishes on dark, a white box around a transparent image, or a map or embed stuck light are theme bugs, same as clipped text.
+- Verify both modes with screenshots at 360px and 390px before calling it done. A page checked only in the builder's theme is half checked. When the user reports the page forced white on their dark phone, believe the screenshot and fix the theme, not their settings.
 
 ### Verify before calling it done
 
