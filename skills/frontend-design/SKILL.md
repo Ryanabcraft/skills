@@ -375,6 +375,16 @@ Design for the device in the person's hand first, then let the layout grow. A pa
 - Test with the keyboard alone on desktop and with touch alone on mobile. Both paths reach every action.
 - When the user sends a screenshot from their phone showing a cut or overflow, believe the screenshot over a clean local check. Reproduce at that width, fix the cause, and verify at that exact width before reporting.
 
+## Controls are designed, never default
+
+Every control on the page is part of the design. A generic browser-default button, a plain sun/moon icon in a gray circle, or a nav row dumped into the title area reads as unfinished, however good the rest looks.
+
+- Design each control from the page system: track, knob, border, shadow, radius, icon and states (rest, hover, press, focus-visible, disabled) all specified, in both themes. If a control could be pasted unchanged into any other site, it is generic, redesign it.
+- Theme toggle is an elastic sliding switch, not an icon button: rounded track with inner depth and a subtle theme gradient, knob that squash-and-stretches while travelling (scaleX near 1.35 mid-travel, round again at rest, 280ms to 360ms, overshoot easing), sun/moon glyph inside the knob that rotates or crossfades, small stars or rays in the track that swap with the theme. Press scales to 0.97, no blue tap flash, focus ring keyboard only, target at least 44px, reduced motion drops the stretch and keeps the state change.
+- Navigation has its own place, never the title area. Header and hero hold brand, title and the one primary action, clean. Section nav (history, founders, pricing, features and the like) lives in its own bar below the hero, sticky under the header on scroll or as a bottom bar on phones, with an elastic sliding indicator for the active section. Cramming section links beside or under the headline breaks hierarchy and looks wrong on a phone first.
+- Nav bar on mobile: contained horizontal scroll inside the bar when links do not fit, page itself never scrolls sideways, active link scrolled into view, anchored sections keep `scroll-margin-top` for header plus nav height so titles land fully visible.
+- Detail pass before shipping: spacing rhythm, shadow depth, border contrast, icon stroke weight, alignment of every control, hover/press/focus states actually seen in screenshots. Nothing left at browser default, nothing "close enough". Screenshot the controls themselves at 360px and 390px in both themes, not only the page top.
+
 ## Choosing, not collecting
 
 - Name the action each animation answers before adding it. If there is no action, it is decoration and probably goes.
