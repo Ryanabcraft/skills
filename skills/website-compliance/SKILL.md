@@ -1,5 +1,5 @@
 ---
-name: conformidade-site
+name: website-compliance
 description: LGPD, cookies, terms, accessibility and commercial honesty checklist for reviewing a website before publishing, mainly client sites. Use before publishing or when reviewing a live site.
 ---
 

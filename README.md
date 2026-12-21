@@ -24,7 +24,7 @@ The installer detects the agents on the machine. Use `--agent '*'` to install fo
 
 ## Skills
 
-- [frontend-design](skills/frontend-design/SKILL.md): page design without a template look, micro-interactions, libraries to borrow from, and adaptation to every device.
-- [conformidade-site](skills/conformidade-site/SKILL.md): pre-publish review for client sites, LGPD, cookies, terms, accessibility, and commercial honesty.
+- [frontend-design](skills/frontend-design/SKILL.md): one strong design skill: taste direction, DESIGN.md brief, image to code, guidelines audit, browser visual QA, micro-interactions, libraries, and adaptation to every device.
+- [website-compliance](skills/website-compliance/SKILL.md): pre-publish review for client sites, LGPD, cookies, terms, accessibility, and commercial honesty.
 - [gsap-animation](skills/gsap-animation/SKILL.md): JavaScript animation with GSAP, timelines, and ScrollTrigger.
 - [webgl-animation](skills/webgl-animation/SKILL.md): shaders, Three.js, and particles, with limits for weak phones.

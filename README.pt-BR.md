@@ -24,7 +24,7 @@ O instalador detecta os agentes da máquina. Use `--agent '*'` para instalar em 
 
 ## Skills
 
-- [frontend-design](skills/frontend-design/SKILL.md): design de página sem cara de template, micro-interações, bibliotecas para aproveitar e adaptação pra todo dispositivo.
-- [conformidade-site](skills/conformidade-site/SKILL.md): revisão antes de publicar site de cliente, LGPD, cookies, termos, acessibilidade e honestidade comercial.
+- [frontend-design](skills/frontend-design/SKILL.md): uma skill de design forte, direção de gosto, DESIGN.md, imagem para código, auditoria de guidelines, conferência visual no navegador, micro-interações, bibliotecas e adaptação pra todo dispositivo.
+- [website-compliance](skills/website-compliance/SKILL.md): revisão antes de publicar site de cliente, LGPD, cookies, termos, acessibilidade e honestidade comercial.
 - [gsap-animation](skills/gsap-animation/SKILL.md): animação JavaScript com GSAP, timelines e ScrollTrigger.
 - [webgl-animation](skills/webgl-animation/SKILL.md): shaders, Three.js e partículas, com limite pra celular fraco.

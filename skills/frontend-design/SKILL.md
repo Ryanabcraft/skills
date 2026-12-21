@@ -1,13 +1,11 @@
 ---
 name: frontend-design
-description: Give a web page a distinctive visual identity with deliberate palette, typography and layout choices, micro-interactions and adaptation to every device. Use when building a new UI or redesign that should not look templated.
+description: Give a web page a distinctive visual identity with art direction, palette, typography and layout, micro-interactions, image-to-code, design guidelines audit, browser visual QA and adaptation to every device. Use when building a new UI or redesign that should not look templated.
 ---
 
 # Frontend Design
 
-Adapted in own words from the Anthropic frontend design skill at https://github.com/anthropics/skills/tree/main/skills/frontend-design
-
-The original skill is Apache 2.0 licensed and gives guidance for distinctive, intentional visual design when building a new UI or reshaping an existing one.
+One strong skill, adapted in own words from: Anthropic frontend-design (Apache 2.0), Leonxlnx/taste-skill (MIT), vercel-labs web-design-guidelines, google-labs-code/stitch-skills design-md (Apache 2.0), and microsoft/playwright-cli (Apache 2.0). Credit stays here, the guidance below is rewritten, not copied.
 
 ## When to use
 
@@ -40,6 +38,62 @@ The original skill is Apache 2.0 licensed and gives guidance for distinctive, in
 - Do not accent a single word in a headline, use numbered markers unless the content is a real sequence, or add motion to every section on load. Use one orchestrated motion moment, and let motion that answers an action show what changed.
 
 - Keep line lengths under 80 characters, use sentence case, name actions by what they do, and write error and empty states as direction, not mood.
+
+## Taste: pick a direction, commit to it
+
+Taste is a chosen direction held consistently, not decoration added at the end. Before building, name one direction and let it decide palette, type, radius, density and motion. Mixing directions is what makes a page read as generated.
+
+- **Taste / editorial:** strong typographic hierarchy, generous space, one dominant idea per screen, restrained color taken from the subject material. Default for portfolios, stores and services that want to look professional.
+- **Brutalist:** raw structure shown on purpose, hard borders, mono or grotesque type, flat color, no soft shadows or rounded cards. Works for tools, music, streetwear and anything that should feel direct. Still needs readable contrast and real hierarchy, raw is not broken.
+- **Minimalist:** few elements, each earning its place, neutral palette, one accent, lots of air. Risk is emptiness, so spacing and type size must carry the design.
+- **Soft:** rounded shapes, pastel or warm tones, gentle shadows, friendly type, springy micro-interactions. Works for food, kids, beauty and community products. Risk is looking like a template, so keep one distinctive element.
+
+- Make the offer and the next step clear in three seconds on the opening screen. One subject or typographic idea dominates, words grouped, at most one short paragraph before the action.
+- Study two or three strong peers past the opening screen and on a phone. Borrow a relationship, spacing rhythm, type contrast, how they handle a price, then close them and build from the brief. Never rebuild a peer pixel for pixel.
+- Critique the biggest issue first when reviewing. One structural fix beats ten cosmetic ones.
+- Skip the routine tells: decorative rules, invented marks, repeated giant names, eyebrow labels, numbered markers with no sequence, card trios, badges and glow.
+
+## DESIGN.md as the brief
+
+When a project will live past one page, or the user points at a reference site, write or read a `DESIGN.md` before coding. It is the design system in plain text an agent can follow across sessions.
+
+- Structure: visual theme and atmosphere in two or three sentences, color palette with roles (background, surface, text, accent, danger), typography rules (families, scale, weights, line height), component styling (buttons, cards, inputs, radius, shadows), layout principles (spacing scale, container widths, breakpoints), and motion rules.
+- Extracting from a reference: name the atmosphere first, then map colors to roles, then geometry and depth. Record values, not vibes. A hex with a role beats "nice blue".
+- Use it as a brief, not a skin. Borrow the discipline, spacing scale, hierarchy, restraint. Do not copy another brand identity onto the user's page, and update the file when the design decision changes so the next session inherits the truth.
+- Library starting points are in the Refero Styles entry below. Adapt the system to the subject before building anything.
+
+## Image to code
+
+When the user sends a screenshot, mockup or reference image and wants it built:
+
+- Read the image in layers before writing code: layout grid and proportions, type sizes and weights relative to each other, color roles, spacing rhythm, then components. Note what is content and what is chrome.
+- Rebuild structure with semantic HTML and the page system, not absolute positioned copies of pixels. The result must survive real text lengths and a 360px phone, which the image never shows.
+- Match relationships, not exact pixels: heading roughly three times body size, card padding consistent, accent used in the same places. Chasing pixel equality wastes time and breaks on real content.
+- Replace demo text and images with the user's real content early, then compare side by side. Differences that remain should be deliberate improvements, named to the user, not accidents.
+- Never lift copyrighted artwork, logos or photos out of a reference image. Rebuild the layout, use licensed or original assets.
+
+## Audit against web design guidelines
+
+Before calling a page done, audit it like the Vercel web interface guidelines. Report findings terse, file and line when reviewing code, biggest issue first.
+
+- Accessibility: semantic elements, labels on every input, alt text that says what the image shows, focus visible, contrast at least 4.5 to 1 for body text, keyboard reaches everything, no hover only actions.
+- Forms: correct input types and autocomplete, errors next to the field in words, submit does not lose typed data, required marked in text not color alone.
+- Animation: transform and opacity only, 150ms to 450ms for UI, reduced motion path, no animation blocking input, interruptible where possible.
+- Typography and content: sentence case, no widows in headings when avoidable, long words wrap, numbers use tabular figures in tables and prices, dates and currency formatted for the locale.
+- Images and performance: dimensions reserved, responsive sizes, lazy below the fold, no layout shift, fonts subset, nothing heavy that only decorates.
+- Navigation and state: URL reflects meaningful state, back button works, current page marked, loading and empty and error states designed, not blank.
+- Touch and layout: targets at least 44px, safe areas respected, no horizontal scroll, dark mode checked if offered, theming through variables not scattered hex values.
+- Anti-patterns to flag on sight: div buttons, placeholder as label, disabled submit with no reason, toast as the only error, carousel hiding the main content, modal for a simple confirm.
+
+## Visual QA in a real browser
+
+A page is not verified because the code looks right. Open it in a real browser, with Playwright CLI or the browser tool the agent has, and look.
+
+- Screenshot desktop and mobile widths, at minimum 1280px, 390px and 360px, plus tablet when the layout has a middle state. Compare against the plan and any reference image.
+- Check the actual pixels for: clipped header, horizontal overflow, overlapping text, images cropped wrong, buttons wrapping badly, empty space where content failed to load, contrast that looked fine in code.
+- Interact, do not just load: open the menu, submit the form empty, toggle the theme, scroll the full page. States break more often than first paint.
+- Read the console. Errors and failed requests are findings, even when the page looks fine.
+- Fix, re-screenshot the same widths, and only then report. When the user sends a phone screenshot that contradicts a clean local check, believe the screenshot and reproduce at that width.
 
 ## Micro-interactions the AI only does when asked
 
