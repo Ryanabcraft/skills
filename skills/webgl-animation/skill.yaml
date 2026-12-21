@@ -1,5 +1,0 @@
-name: "webgl-animation"
-title: "WebGL Animation"
-description: "Build shader, Three.js and particle animation for the web, when Ryan asks for a GLSL background, 3D scene, particles or GPU effect, with mobile performance limits."
-category: "Work and knowledge"
-include_in_prompt: false
