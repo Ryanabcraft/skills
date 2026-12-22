@@ -1,71 +1,216 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>10 micro-interações</title>
+<title>Micro-interações e componentes fluidos</title>
+<script>
+/* 14: escolha salva vence o sistema, lida antes da primeira pintura (sem flash) */
+(function(){try{var t=localStorage.getItem('fd-examples-theme');
+  if(t!=='dark'&&t!=='light'){var m=document.cookie.match(/(?:^|; )fd-examples-theme=(dark|light)/);t=m?m[1]:null}
+  if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  document.documentElement.dataset.theme=t}catch(e){}})();
+</script>
 <style>
-  body{font-family:system-ui,sans-serif;margin:0;padding:24px;background:#f4f4f2;color:#161616}
-  main{max-width:720px;margin:auto;display:grid;gap:20px}
-  section{background:#fff;border:1px solid #ddd;border-radius:16px;padding:20px}
-  h1{font-size:28px} h2{font-size:17px;margin:0 0 14px}
-  button{font:inherit;cursor:pointer}
+  /* Tokens: toda cor sai daqui, nos dois temas. Nada de cor solta em seção. */
+  :root{
+    --bg:#f4f4f2;--surface:#fff;--surface-2:#ececea;--text:#161616;--muted:#55554f;
+    --border:#dddcd6;--accent:#0a7d4f;--accent-ink:#fff;--danger:#b91c1c;--danger-bg:#fff5f5;
+    --sky-a:#7fd4f2;--sky-b:#dff6fd;--sun:#ffd23f;--cloud:#fff;
+    --shadow:0 12px 32px rgb(0 0 0/.14);--ease:cubic-bezier(.22,1,.36,1);
+    --spring:cubic-bezier(.34,1.56,.64,1);color-scheme:light}
+  [data-theme="dark"]{
+    --bg:#101418;--surface:#1a2027;--surface-2:#242c35;--text:#eef2f5;--muted:#a7b3bc;
+    --border:#2e3944;--accent:#2fbf82;--accent-ink:#06281a;--danger:#ff8a8a;--danger-bg:#2b1719;
+    --sky-a:#0b1e3a;--sky-b:#1d3a63;--sun:#f4f1de;--cloud:#33507e;
+    --shadow:0 12px 32px rgb(0 0 0/.5);color-scheme:dark}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:system-ui,sans-serif;margin:0;background:var(--bg);color:var(--text);line-height:1.5}
+  button{font:inherit;cursor:pointer;color:inherit;user-select:none}
+  button:active{transform:scale(.97)}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  main{max-width:760px;margin:auto;padding:24px 16px 64px;display:grid;gap:20px;scroll-margin-top:76px}
+  section{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;scroll-margin-top:84px}
+  h1{font-size:clamp(26px,5vw,36px);margin:8px 0 0} h2{font-size:17px;margin:0 0 6px}
+  .note{color:var(--muted);margin:0 0 14px;font-size:14px}
+
+  /* 13: UMA barra só. Marca, navegação de seção e tema na mesma barra,
+     nunca header + segunda barra empilhada. */
+  .bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;
+    padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--border)}
+  .bar .brand{font-weight:800;white-space:nowrap}
+  .bar nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+  .bar nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:999px;white-space:nowrap;
+    transition:background .18s var(--ease),color .18s var(--ease)}
+  .bar nav a:hover{background:var(--surface-2);color:var(--text)}
+
+  /* 14: toggle céu/noite elástico. A página troca de tema de uma vez só
+     (transição de cor dessincroniza seção fora da tela); só o toggle anima. */
+  .sky-toggle{flex:none;width:78px;height:44px;border:2px solid var(--border);border-radius:999px;
+    position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sky-a),var(--sky-b));
+    transition:transform .15s var(--ease)}
+  .sky-toggle .knob{position:absolute;top:4px;left:4px;width:32px;height:32px;border-radius:999px;
+    background:var(--sun);box-shadow:inset -6px -4px 0 rgb(0 0 0/.08);
+    transition:transform .42s var(--spring),background .3s var(--ease)}
+  .sky-toggle .cloud{position:absolute;width:22px;height:9px;border-radius:999px;background:var(--cloud);
+    transition:transform .38s var(--ease),opacity .3s}
+  .sky-toggle .c1{right:10px;top:10px}.sky-toggle .c2{right:22px;top:22px;width:16px}
+  .sky-toggle .star{position:absolute;width:3px;height:3px;border-radius:999px;background:#fff;opacity:0;
+    transition:opacity .3s .08s}
+  .sky-toggle .s1{left:12px;top:9px}.sky-toggle .s2{left:24px;top:24px}.sky-toggle .s3{left:34px;top:12px}
+  [data-theme="dark"] .sky-toggle .knob{transform:translateX(34px)}
+  [data-theme="dark"] .sky-toggle .cloud{transform:translateX(30px);opacity:0}
+  [data-theme="dark"] .sky-toggle .star{opacity:1}
+  .sky-toggle:active .knob{transform:scaleX(1.3)}
+  [data-theme="dark"] .sky-toggle:active .knob{transform:translateX(27px) scaleX(1.3)}
+  .theme-label{font-size:13px;color:var(--muted);min-width:34px}
+
   /* 1 botão elástico */
-  .toggle{width:72px;height:40px;border:0;border-radius:999px;background:#c9c9c9;position:relative;transition:background .3s}
-  .toggle .knob{position:absolute;top:4px;left:4px;width:32px;height:32px;border-radius:999px;background:#fff;transition:transform .34s cubic-bezier(.34,1.56,.64,1)}
-  .toggle[aria-checked="true"]{background:#22c55e}
-  .toggle[aria-checked="true"] .knob{transform:translateX(32px)}
+  .toggle{width:72px;height:44px;border:0;border-radius:999px;background:var(--surface-2);position:relative;transition:background .3s}
+  .toggle .knob{position:absolute;top:6px;left:6px;width:32px;height:32px;border-radius:999px;background:var(--surface);
+    box-shadow:0 1px 4px rgb(0 0 0/.25);transition:transform .34s var(--spring)}
+  .toggle[aria-checked="true"]{background:var(--accent)}
+  .toggle[aria-checked="true"] .knob{transform:translateX(28px)}
   .toggle:active .knob{transform:scaleX(1.35)}
-  .toggle[aria-checked="true"]:active .knob{transform:translateX(26px) scaleX(1.35)}
+  .toggle[aria-checked="true"]:active .knob{transform:translateX(22px) scaleX(1.35)}
   /* 2 segurar pra confirmar */
-  .hold{position:relative;overflow:hidden;border:1px solid #e5b4b4;background:#fff5f5;color:#b91c1c;border-radius:12px;padding:14px 22px}
-  .hold .fill{position:absolute;inset:0;background:#fecaca;transform:scaleX(0);transform-origin:left}
+  .hold{position:relative;overflow:hidden;border:1px solid var(--danger);background:var(--danger-bg);
+    color:var(--danger);border-radius:12px;padding:14px 22px;min-height:44px}
+  .hold .fill{position:absolute;inset:0;background:var(--danger);opacity:.25;transform:scaleX(0);transform-origin:left}
   .hold span{position:relative}
   /* 3 botão imã */
   .magnet-wrap{display:inline-block;padding:28px}
-  .magnet{background:#161616;color:#fff;border:0;border-radius:999px;padding:14px 28px;transition:transform .2s ease-out}
+  .magnet{background:var(--text);color:var(--bg);border:0;border-radius:999px;padding:14px 28px;min-height:44px;
+    transition:transform .2s ease-out}
   /* 4 aba deslizante */
-  .tabs{position:relative;display:inline-flex;background:#ececea;border-radius:999px;padding:4px}
-  .tabs .pill{position:absolute;top:4px;bottom:4px;left:0;background:#fff;border-radius:999px;box-shadow:0 1px 4px #0002;transition:transform .36s cubic-bezier(.34,1.3,.64,1),width .36s}
-  .tabs button{position:relative;border:0;background:none;padding:8px 18px;border-radius:999px}
-  /* 5 carregar e revelar */
-  .skeleton{height:120px;border-radius:12px;background:linear-gradient(100deg,#e5e5e5 40%,#f5f5f5 50%,#e5e5e5 60%);background-size:200% 100%;animation:shine 1.2s infinite}
+  .tabs{position:relative;display:inline-flex;max-width:100%;overflow-x:auto;background:var(--surface-2);
+    border-radius:999px;padding:4px;scrollbar-width:none}
+  .tabs .pill{position:absolute;top:4px;bottom:4px;left:0;background:var(--surface);border-radius:999px;
+    box-shadow:0 1px 4px rgb(0 0 0/.2);transition:transform .36s cubic-bezier(.34,1.3,.64,1),width .36s var(--ease)}
+  .tabs button{position:relative;border:0;background:none;padding:10px 18px;border-radius:999px;min-height:44px;
+    transition:color .2s}
+  .tabs button[aria-selected="true"]{font-weight:700}
+  /* 5/15 esqueleto no formato exato do conteúdo */
+  .skeleton{display:grid;gap:10px}
+  .skeleton .line{height:16px;border-radius:6px;background:linear-gradient(100deg,var(--surface-2) 40%,var(--border) 50%,var(--surface-2) 60%);
+    background-size:200% 100%;animation:shine 1.2s infinite}
+  .skeleton .line.short{width:55%}
   @keyframes shine{to{background-position:-200% 0}}
-  .revealed{animation:reveal .3s ease-out}
+  .revealed{animation:reveal .3s var(--ease)}
   @keyframes reveal{from{opacity:0;transform:translateY(6px)}}
   /* 6 botão vira progresso */
-  .publish{background:#161616;color:#fff;border:0;border-radius:999px;padding:14px 30px;min-width:180px;position:relative;overflow:hidden}
-  .publish .bar{position:absolute;inset:auto 0 0 0;height:4px;background:#22c55e;transform:scaleX(0);transform-origin:left}
+  .publish{background:var(--text);color:var(--bg);border:0;border-radius:999px;padding:14px 30px;min-width:180px;
+    min-height:44px;position:relative;overflow:hidden}
+  .publish .bar-fill{position:absolute;inset:auto 0 0 0;height:4px;background:var(--accent);
+    transform:scaleX(0);transform-origin:left;transition:transform .15s linear}
   /* 7 menu que nasce do botão */
   .menu-wrap{position:relative;display:inline-block}
-  .menu{position:absolute;right:0;top:44px;background:#fff;border:1px solid #ddd;border-radius:12px;padding:6px;min-width:180px;box-shadow:0 12px 32px #0002;transform-origin:top right;animation:pop .18s ease-out}
-  .menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-radius:8px}
-  .menu button:hover{background:#f0f0ee}
-  @keyframes pop{from{opacity:0;transform:scale(.9)}}
+  .menu{position:absolute;right:0;top:50px;background:var(--surface);border:1px solid var(--border);
+    border-radius:14px;padding:6px;min-width:200px;box-shadow:var(--shadow);transform-origin:top right;z-index:10}
+  .menu.open{animation:pop .2s var(--ease)}
+  .menu button{display:flex;width:100%;min-height:44px;align-items:center;text-align:left;border:0;background:none;
+    padding:9px 12px;border-radius:9px;transition:background .15s}
+  .menu button:hover{background:var(--surface-2)}
+  .menu .danger{color:var(--danger)}
+  .menu hr{border:0;border-top:1px solid var(--border);margin:5px 4px}
+  @keyframes pop{from{opacity:0;transform:scale(.92) translateY(-4px)}}
   /* 8 busca que abre */
-  .search{display:inline-flex;align-items:center;background:#ececea;border-radius:999px;padding:4px}
-  .search input{border:0;background:none;outline:0;width:0;opacity:0;transition:width .3s,opacity .3s;font:inherit}
-  .search.open input{width:180px;opacity:1;padding:0 10px}
-  .search button{border:0;background:none;width:36px;height:36px;border-radius:999px}
+  .search{display:inline-flex;align-items:center;background:var(--surface-2);border-radius:999px;padding:4px}
+  .search input{border:0;background:none;outline:0;width:0;opacity:0;color:var(--text);
+    transition:width .3s var(--ease),opacity .25s;font:inherit}
+  .search.open input{width:min(180px,50vw);opacity:1;padding:0 10px}
+  .search button{border:0;background:none;width:44px;height:44px;border-radius:999px}
   /* 9 balão com peso */
   .slider-wrap{position:relative;padding-top:44px}
-  .balloon{position:absolute;top:0;left:0;background:#161616;color:#fff;border-radius:10px;padding:5px 10px;transform:translateX(-50%);pointer-events:none}
-  input[type=range]{width:100%}
+  .balloon{position:absolute;top:0;left:0;background:var(--text);color:var(--bg);border-radius:10px;
+    padding:5px 10px;transform:translateX(-50%);pointer-events:none}
+  input[type=range]{width:100%;min-height:44px}
   /* 10 coração líquido */
-  .heart{border:0;background:none;font-size:44px;line-height:1;color:#d4d4d4;position:relative}
-  .heart .liquid{position:absolute;inset:0;color:#ef4444;clip-path:inset(100% 0 0 0);transition:clip-path .45s ease-out}
+  .heart{border:0;background:none;font-size:44px;line-height:1;color:var(--border);position:relative;
+    width:56px;height:56px}
+  .heart .liquid{position:absolute;inset:0;color:#ef4444;clip-path:inset(100% 0 0 0);transition:clip-path .45s var(--ease)}
   .heart[aria-pressed="true"] .liquid{clip-path:inset(0 0 0 0)}
   .heart.pop{animation:popheart .5s}
   @keyframes popheart{40%{transform:scale(1.15)}}
+
+  /* 11: accordion fluido. Altura animada + fade + ícone girando no mesmo
+     tempo. Nunca abre seco com display:none puro. */
+  .acc{border-top:1px solid var(--border)}
+  .acc:last-child{border-bottom:1px solid var(--border)}
+  .acc-btn{display:flex;width:100%;min-height:52px;align-items:center;justify-content:space-between;gap:16px;
+    border:0;background:none;padding:14px 4px;text-align:left;font-weight:600}
+  .acc-btn .chev{flex:none;width:28px;height:28px;border:1px solid var(--border);border-radius:999px;
+    display:grid;place-items:center;transition:transform .28s var(--ease),background .2s}
+  .acc-btn[aria-expanded="true"] .chev{transform:rotate(45deg);background:var(--surface-2)}
+  .acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease)}
+  .acc-panel>div{overflow:hidden;min-height:0}
+  .acc-panel p{margin:0;padding:0 4px 16px;color:var(--muted);opacity:0;transform:translateY(-4px);
+    transition:opacity .24s var(--ease),transform .3s var(--ease)}
+  .acc-panel.open{grid-template-rows:1fr}
+  .acc-panel.open p{opacity:1;transform:none}
+
+  /* 12: dropdown desenhado, estilo pull-down/pop-up da Apple.
+     Select nativo em página desenhada é build reprovado. */
+  .dd{position:relative;display:inline-block}
+  .dd-btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 16px;
+    border:1px solid var(--border);border-radius:12px;background:var(--surface-2);font-weight:600}
+  .dd-btn .chev{transition:transform .25s var(--ease)}
+  .dd-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .dd-menu{position:absolute;left:0;top:calc(100% + 8px);z-index:15;min-width:240px;padding:6px;
+    background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);
+    transform-origin:top left}
+  .dd-menu.open{animation:pop .22s var(--ease)}
+  .dd-menu .group{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--muted);padding:8px 12px 4px}
+  .dd-menu [role="option"]{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;
+    border:0;background:none;text-align:left;padding:9px 12px;border-radius:10px;transition:background .15s}
+  .dd-menu [role="option"]:hover,.dd-menu [role="option"].active{background:var(--surface-2)}
+  .dd-menu .check{width:18px;flex:none;color:var(--accent);font-weight:800;visibility:hidden}
+  .dd-menu [role="option"][aria-selected="true"] .check{visibility:visible}
+  .dd-menu [role="option"][aria-selected="true"]{font-weight:700}
+  .dd-menu hr{border:0;border-top:1px solid var(--border);margin:5px 4px}
+
+  /* 15: abas com painel exclusivo + skeleton no formato do painel */
+  .panel{margin-top:16px;min-height:118px}
+  .panel .revealed p{color:var(--muted);margin:6px 0 0}
+
+  /* 16: contadores e barras que assentam no valor final */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+  .stat{background:var(--surface-2);border-radius:14px;padding:16px}
+  .stat .num{font-size:32px;font-weight:800;font-variant-numeric:tabular-nums}
+  .stat .lbl{color:var(--muted);font-size:14px}
+  .bar-row{display:grid;grid-template-columns:52px 1fr 64px;align-items:center;gap:12px;margin-top:12px}
+  .track{height:14px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+  .track .fill{height:100%;width:0;border-radius:999px;background:var(--accent);
+    transition:width .9s var(--ease)}
+  .bar-row .val{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+
+  @media (max-width:560px){.bar .brand{display:none}}
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+    .skeleton .line{animation:none}
   }
 </style>
 </head>
 <body>
+<!-- 13: uma barra só, marca + seções + tema juntos -->
+<header class="bar">
+  <span class="brand">Exemplos</span>
+  <nav aria-label="Seções">
+    <a href="#micro">Micro</a><a href="#accordion">Accordion</a><a href="#dropdown">Dropdown</a>
+    <a href="#abas">Abas</a><a href="#numeros">Números</a>
+  </nav>
+  <span class="theme-label" id="themeLabel">dia</span>
+  <button class="sky-toggle" id="themeToggle" role="switch" aria-checked="false" aria-label="Tema escuro">
+    <span class="star s1"></span><span class="star s2"></span><span class="star s3"></span>
+    <span class="cloud c1"></span><span class="cloud c2"></span><span class="knob"></span>
+  </button>
+</header>
 <main>
-  <h1>10 micro-interações</h1>
-  <section><h2>1. Botão elástico</h2>
+  <div><h1>Micro-interações e componentes fluidos</h1>
+  <p class="note">Exemplos vivos da skill frontend-design. Alterna o tema no topo, fecha e reabre: a escolha fica salva.</p></div>
+
+  <section id="micro"><h2>1. Botão elástico</h2>
     <button class="toggle" role="switch" aria-checked="false" aria-label="Ativar"><span class="knob"></span></button></section>
   <section><h2>2. Segurar pra confirmar</h2>
     <button class="hold" id="hold"><span class="fill"></span><span>Segure pra excluir</span></button>
@@ -73,19 +218,21 @@
   <section><h2>3. Botão imã</h2>
     <span class="magnet-wrap" id="magnetWrap"><button class="magnet" id="magnet">Começar →</button></span></section>
   <section><h2>4. Aba deslizante</h2>
-    <div class="tabs" role="tablist"><span class="pill" id="pill"></span>
+    <div class="tabs" id="tabs1" role="tablist" aria-label="Período"><span class="pill" id="pill"></span>
       <button role="tab" aria-selected="true">Dia</button><button role="tab" aria-selected="false">Semana</button>
       <button role="tab" aria-selected="false">Mês</button><button role="tab" aria-selected="false">Ano</button></div></section>
   <section><h2>5. Carregar e revelar</h2>
-    <div id="card" aria-busy="true"><div class="skeleton"></div></div>
+    <div id="card" aria-busy="true"></div>
     <p><button id="reload">Carregar de novo</button></p></section>
   <section><h2>6. Botão vira progresso</h2>
-    <button class="publish" id="publish"><span id="publish-label">Publicar</span><span class="bar" id="publish-bar"></span></button></section>
+    <button class="publish" id="publish"><span id="publish-label">Publicar</span><span class="bar-fill" id="publish-bar"></span></button></section>
   <section><h2>7. Menu que nasce do botão</h2>
-    <span class="menu-wrap"><button id="menuBtn" aria-haspopup="menu" aria-expanded="false">•••</button>
+    <p class="note">Pull-down de ações: destrutivo vermelho, separado, por último.</p>
+    <span class="menu-wrap"><button id="menuBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Mais ações">•••</button>
       <span class="menu" id="menu" role="menu" hidden>
-        <button>Renomear</button><button>Duplicar</button><button>Compartilhar</button>
-        <button>Mover para...</button><button style="color:#b91c1c">Excluir</button></span></span></section>
+        <button role="menuitem">Renomear</button><button role="menuitem">Duplicar</button>
+        <button role="menuitem">Compartilhar</button><hr>
+        <button role="menuitem" class="danger">Excluir</button></span></span></section>
   <section><h2>8. Busca que abre</h2>
     <span class="search" id="search"><button id="searchBtn" aria-label="Abrir busca">⌕</button>
       <input id="searchInput" type="search" aria-label="Buscar" placeholder="Buscar"></span></section>
@@ -94,14 +241,80 @@
       <input type="range" id="slider" min="0" max="100" value="50" aria-label="Valor"></div></section>
   <section><h2>10. Coração líquido</h2>
     <button class="heart" id="heart" aria-pressed="false" aria-label="Curtir">♥<span class="liquid">♥</span></button></section>
+
+  <section id="accordion"><h2>11. Accordion fluido</h2>
+    <p class="note">Altura, fade e ícone no mesmo tempo. Toca rápido pra inverter sem pulo.</p>
+    <div class="acc"><button class="acc-btn" aria-expanded="false">Quanto custa?<span class="chev">+</span></button>
+      <div class="acc-panel"><div><p>Nada pra começar. Tu paga só o modelo que escolher usar.</p></div></div></div>
+    <div class="acc"><button class="acc-btn" aria-expanded="false">O que sai do meu computador?<span class="chev">+</span></button>
+      <div class="acc-panel"><div><p>Só o que a tarefa precisa, pro provedor que tu escolheu. Nada além disso.</p></div></div></div>
+    <div class="acc"><button class="acc-btn" aria-expanded="false">Posso revisar antes de aplicar?<span class="chev">+</span></button>
+      <div class="acc-panel"><div><p>Pode. Toda ação que não dá pra desfazer pede confirmação antes.</p></div></div></div>
+  </section>
+
+  <section id="dropdown"><h2>12. Dropdown desenhado (pop-up)</h2>
+    <p class="note">Mostra o valor atual, checkmark no selecionado, teclado completo: setas, Home, End, Esc.</p>
+    <span class="dd">
+      <button class="dd-btn" id="ddBtn" aria-haspopup="listbox" aria-expanded="false">
+        <span id="ddValue">Todas as categorias</span><span class="chev">▾</span></button>
+      <span class="dd-menu" id="ddMenu" role="listbox" aria-label="Categoria" hidden>
+        <span class="group">Categorias</span>
+        <button role="option" aria-selected="true"><span class="check">✓</span>Todas as categorias</button>
+        <button role="option" aria-selected="false"><span class="check">✓</span>Programação</button>
+        <button role="option" aria-selected="false"><span class="check">✓</span>Design</button>
+        <hr>
+        <button role="option" aria-selected="false"><span class="check">✓</span>Arquivadas</button>
+      </span>
+    </span>
+    <p id="ddStatus" aria-live="polite"></p>
+  </section>
+
+  <section><h2>13. Uma barra só</h2>
+    <p class="note">A barra do topo desta página: marca, seções e tema numa barra única.
+    Header mais segunda barra empilhada é build reprovado.</p></section>
+
+  <section><h2>14. Toggle céu/noite com tema salvo</h2>
+    <p class="note">O toggle do topo. Escolha explícita vence o sistema e persiste ao recarregar e reabrir.
+    A página inteira troca de uma vez, sem metade claro metade escuro.</p></section>
+
+  <section id="abas"><h2>15. Abas com skeleton</h2>
+    <p class="note">Um painel por vez, inclusive no meio da troca. Skeleton no formato exato do conteúdo.</p>
+    <div class="tabs" role="tablist" aria-label="Recursos"><span class="pill" id="pill2"></span>
+      <button role="tab" aria-selected="true" data-panel="0">História</button>
+      <button role="tab" aria-selected="false" data-panel="1">Recursos</button>
+      <button role="tab" aria-selected="false" data-panel="2">Números</button></div>
+    <div class="panel" id="tabPanel" aria-busy="true"></div>
+  </section>
+
+  <section id="numeros"><h2>16. Contadores e barras</h2>
+    <p class="note">Animam ao entrar na tela e assentam no valor final. Sem script, o valor final já está no HTML.</p>
+    <div class="stats">
+      <div class="stat"><div class="num" data-count="79.8" data-suffix=" bi">79,8 bi</div><div class="lbl">transações no ano (exemplo)</div></div>
+      <div class="stat"><div class="num" data-count="54.7" data-suffix="%">54,7%</div><div class="lbl">do total (exemplo)</div></div>
+      <div class="stat"><div class="num" data-count="190" data-suffix="+">190+</div><div class="lbl">países (exemplo)</div></div>
+    </div>
+    <div class="bar-row"><span>2021</span><div class="track"><div class="fill" data-w="12"></div></div><span class="val">9,4 bi</span></div>
+    <div class="bar-row"><span>2024</span><div class="track"><div class="fill" data-w="80"></div></div><span class="val">63,5 bi</span></div>
+    <div class="bar-row"><span>2025</span><div class="track"><div class="fill" data-w="100"></div></div><span class="val">79,8 bi</span></div>
+  </section>
 </main>
 <script>
-const $=s=>document.querySelector(s);
-// 1
-const toggle=$('.toggle');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* 14: tema salvo, toggle e rótulo sempre concordando com a página */
+const themeToggle=$('#themeToggle'),themeLabel=$('#themeLabel');
+function syncTheme(){const dark=document.documentElement.dataset.theme==='dark';
+  themeToggle.setAttribute('aria-checked',dark);themeLabel.textContent=dark?'noite':'dia'}
+themeToggle.onclick=()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  document.documentElement.dataset.theme=next;syncTheme();
+  try{localStorage.setItem('fd-examples-theme',next)}catch(e){}
+  document.cookie='fd-examples-theme='+next+';path=/;max-age=31536000;SameSite=Lax'};
+syncTheme();
+
+/* 1 */ const toggle=$('.toggle');
 toggle.onclick=()=>toggle.setAttribute('aria-checked',toggle.getAttribute('aria-checked')!=='true');
-// 2
-const hold=$('#hold'),fill=hold.querySelector('.fill'),status=$('#hold-status');
+/* 2 */ const hold=$('#hold'),fill=hold.querySelector('.fill'),status=$('#hold-status');
 let holdStart,holdRaf;
 function holdTick(t){const p=Math.min(1,(t-holdStart)/1100);fill.style.transform=`scaleX(${p})`;
   if(p>=1){status.textContent='Excluído (exemplo).';return} holdRaf=requestAnimationFrame(holdTick)}
@@ -109,48 +322,115 @@ hold.addEventListener('pointerdown',e=>{hold.setPointerCapture(e.pointerId);hold
 ['pointerup','pointercancel'].forEach(ev=>hold.addEventListener(ev,()=>{cancelAnimationFrame(holdRaf);
   fill.style.transition='transform .25s';fill.style.transform='scaleX(0)';
   setTimeout(()=>fill.style.transition='',260)}));
-// 3
-const wrap=$('#magnetWrap'),magnet=$('#magnet');
-wrap.addEventListener('pointermove',e=>{if(matchMedia('(hover: none)').matches)return;
+/* 3 */ const wrap=$('#magnetWrap'),magnet=$('#magnet');
+wrap.addEventListener('pointermove',e=>{if(matchMedia('(hover: none)').matches||reduced)return;
   const r=wrap.getBoundingClientRect();
-  magnet.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.25}px)`});
+  magnet.style.transform=`translate(${Math.max(-10,Math.min(10,(e.clientX-r.left-r.width/2)*.25))}px,${Math.max(-8,Math.min(8,(e.clientY-r.top-r.height/2)*.25))}px)`});
 wrap.addEventListener('pointerleave',()=>magnet.style.transform='');
-// 4
-const pill=$('#pill'),tabs=[...document.querySelectorAll('.tabs button')];
-function movePill(btn){pill.style.width=btn.offsetWidth+'px';pill.style.transform=`translateX(${btn.offsetLeft}px)`;
-  tabs.forEach(b=>b.setAttribute('aria-selected',b===btn))}
-tabs.forEach(b=>b.onclick=()=>movePill(b));movePill(tabs[0]);
-// 5
-const card=$('#card');
-function load(){card.setAttribute('aria-busy','true');card.innerHTML='<div class="skeleton"></div>';
+/* 4 + 15: pill deslizante reutilizável */
+function slidingTabs(pill,tabs,onPick){
+  function move(btn){pill.style.width=btn.offsetWidth+'px';pill.style.transform=`translateX(${btn.offsetLeft}px)`;
+    tabs.forEach(b=>b.setAttribute('aria-selected',b===btn))}
+  tabs.forEach((b,i)=>{b.onclick=()=>{move(b);onPick&&onPick(i,b)};
+    b.addEventListener('keydown',e=>{let j=null;
+      if(e.key==='ArrowRight')j=(i+1)%tabs.length;
+      if(e.key==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;
+      if(j!==null){tabs[j].focus();tabs[j].click()}})});
+  move(tabs[0]);addEventListener('resize',()=>move(tabs.find(b=>b.getAttribute('aria-selected')==='true')||tabs[0]));
+  return move}
+slidingTabs($('#pill'),$$('#tabs1 button'));
+/* 5 */ const card=$('#card');
+const skeletonHTML='<div class="skeleton"><div class="line"></div><div class="line"></div><div class="line short"></div></div>';
+function load(){card.setAttribute('aria-busy','true');card.innerHTML=skeletonHTML;
   setTimeout(()=>{card.setAttribute('aria-busy','false');
-    card.innerHTML='<div class="revealed"><strong>Conteúdo carregado</strong><p>Mesmo tamanho do esqueleto, sem pulo de layout.</p></div>'},1400)}
+    card.innerHTML='<div class="revealed"><strong>Conteúdo carregado</strong><p>Mesmo tamanho do esqueleto, sem pulo de layout.</p></div>'},reduced?50:1400)}
 $('#reload').onclick=load;load();
-// 6
-const publish=$('#publish'),bar=$('#publish-bar'),label=$('#publish-label');
-publish.onclick=()=>{publish.disabled=true;let p=0;label.textContent='Publicando...';
+/* 6 */ const publish=$('#publish'),bar=$('#publish-bar'),label=$('#publish-label');
+publish.onclick=()=>{publish.disabled=true;let p=0;
   const iv=setInterval(()=>{p+=10;bar.style.transform=`scaleX(${p/100})`;label.textContent='Publicando '+p+'%';
     if(p>=100){clearInterval(iv);label.textContent='Publicado ✓';
       setTimeout(()=>{label.textContent='Publicar';bar.style.transform='scaleX(0)';publish.disabled=false},1200)}},120)};
-// 7
-const menuBtn=$('#menuBtn'),menu=$('#menu');
-menuBtn.onclick=()=>{const open=menu.hidden;menu.hidden=!open;menuBtn.setAttribute('aria-expanded',open)};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){menu.hidden=true;menuBtn.focus()}});
-// 8
-const search=$('#search'),searchInput=$('#searchInput');
+/* 7 */ const menuBtn=$('#menuBtn'),menu=$('#menu');
+function setMenu(open){menu.hidden=!open;menu.classList.toggle('open',open);
+  menuBtn.setAttribute('aria-expanded',open);if(!open)menuBtn.focus()}
+menuBtn.onclick=()=>setMenu(menu.hidden);
+document.addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest('.menu-wrap'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden)setMenu(false)});
+/* 8 */ const search=$('#search'),searchInput=$('#searchInput');
 $('#searchBtn').onclick=()=>{search.classList.toggle('open');if(search.classList.contains('open'))searchInput.focus()};
-// 9
-const slider=$('#slider'),balloon=$('#balloon');
+/* 9 */ const slider=$('#slider'),balloon=$('#balloon');
 let bx=50,vel=0;
 function balloonTick(){const target=+slider.value;vel+=(target-bx)*.12;vel*=.72;bx+=vel;
-  const w=slider.offsetWidth;balloon.style.left=(bx/100*w)+'px';
-  balloon.style.transform=`translateX(-50%) rotate(${Math.max(-18,Math.min(18,vel*1.6))}deg)`;
+  balloon.style.left=(bx/100*slider.offsetWidth)+'px';
+  balloon.style.transform=`translateX(-50%) rotate(${reduced?0:Math.max(-18,Math.min(18,vel*1.6))}deg)`;
   balloon.textContent=slider.value;requestAnimationFrame(balloonTick)}
 balloonTick();
-// 10
-const heart=$('#heart');
+/* 10 */ const heart=$('#heart');
 heart.onclick=()=>{const on=heart.getAttribute('aria-pressed')!=='true';
   heart.setAttribute('aria-pressed',on);heart.classList.remove('pop');void heart.offsetWidth;heart.classList.add('pop')};
+
+/* 11: accordion, um aberto por vez, reversível no meio */
+$$('.acc-btn').forEach(btn=>{const panel=btn.nextElementSibling;
+  btn.onclick=()=>{const open=btn.getAttribute('aria-expanded')==='true';
+    $$('.acc-btn').forEach(b=>{b.setAttribute('aria-expanded','false');
+      b.nextElementSibling.classList.remove('open')});
+    if(!open){btn.setAttribute('aria-expanded','true');panel.classList.add('open')}}});
+
+/* 12: dropdown pop-up com teclado completo */
+const ddBtn=$('#ddBtn'),ddMenu=$('#ddMenu'),ddValue=$('#ddValue'),ddStatus=$('#ddStatus');
+const options=$$('#ddMenu [role="option"]');let active=0;
+function setActive(i){active=(i+options.length)%options.length;
+  options.forEach((o,j)=>o.classList.toggle('active',j===active))}
+function openDD(){ddMenu.hidden=false;ddMenu.classList.add('open');
+  ddBtn.setAttribute('aria-expanded','true');
+  setActive(options.findIndex(o=>o.getAttribute('aria-selected')==='true'))}
+function closeDD(focus=true){ddMenu.hidden=true;ddMenu.classList.remove('open');
+  ddBtn.setAttribute('aria-expanded','false');if(focus)ddBtn.focus()}
+function pick(i){options.forEach((o,j)=>o.setAttribute('aria-selected',j===i));
+  ddValue.textContent=options[i].textContent.replace('✓','').trim();
+  ddStatus.textContent='Selecionado: '+ddValue.textContent;closeDD()}
+ddBtn.onclick=()=>ddMenu.hidden?openDD():closeDD(false);
+options.forEach((o,i)=>{o.onclick=()=>pick(i);o.onmouseenter=()=>setActive(i)});
+ddBtn.addEventListener('keydown',e=>{
+  if(ddMenu.hidden){if(['ArrowDown','ArrowUp','Enter',' '].includes(e.key)){e.preventDefault();openDD()}return}
+  if(e.key==='ArrowDown'){e.preventDefault();setActive(active+1)}
+  else if(e.key==='ArrowUp'){e.preventDefault();setActive(active-1)}
+  else if(e.key==='Home'){e.preventDefault();setActive(0)}
+  else if(e.key==='End'){e.preventDefault();setActive(options.length-1)}
+  else if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(active)}
+  else if(e.key==='Escape'||e.key==='Tab')closeDD(e.key==='Escape')});
+document.addEventListener('click',e=>{if(!ddMenu.hidden&&!e.target.closest('.dd'))closeDD(false)});
+
+/* 15: painel exclusivo, skeleton, toque rápido pousa na última aba */
+const panels=[
+  ['História','Começou pequeno, cresceu com o uso real e hoje é o padrão de quem usa.'],
+  ['Recursos','Tudo que a página promete, funcionando de verdade, sem botão decorativo.'],
+  ['Números','Número com fonte e data, conferido antes de publicar.']];
+const tabPanel=$('#tabPanel');let panelToken=0;
+function showPanel(i){const token=++panelToken;
+  tabPanel.setAttribute('aria-busy','true');tabPanel.innerHTML=skeletonHTML;
+  setTimeout(()=>{if(token!==panelToken)return; /* toque antigo não sobrescreve */
+    tabPanel.setAttribute('aria-busy','false');
+    tabPanel.innerHTML=`<div class="revealed"><strong>${panels[i][0]}</strong><p>${panels[i][1]}</p></div>`},
+    reduced?50:650)}
+slidingTabs($('#pill2'),$$('#abas .tabs button'),i=>showPanel(i));
+showPanel(0);
+
+/* 16: contadores e barras, com fallback que nunca deixa invisível */
+function settleStats(){$$('.num').forEach(el=>{const end=parseFloat(el.dataset.count),suf=el.dataset.suffix||'';
+    if(reduced){el.textContent=end.toLocaleString('pt-BR',{minimumFractionDigits:end%1?1:0})+suf;return}
+    const t0=performance.now();
+    (function tick(t){const p=Math.min(1,(t-t0)/900),e=1-Math.pow(1-p,3),v=end*e;
+      el.textContent=v.toLocaleString('pt-BR',{minimumFractionDigits:end%1?1:0,maximumFractionDigits:end%1?1:0})+suf;
+      if(p<1)requestAnimationFrame(tick)})(t0)});
+  $$('.track .fill').forEach(f=>f.style.width=f.dataset.w+'%')}
+const statsEl=$('#numeros');let statsDone=false;
+function runStats(){if(statsDone)return;statsDone=true;settleStats()}
+if('IntersectionObserver' in window){
+  new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){runStats();o.disconnect()}},
+    {threshold:.25}).observe(statsEl);
+  setTimeout(runStats,2500); /* fallback: conteúdo nunca fica esperando */
+}else runStats();
 </script>
 </body>
 </html>
