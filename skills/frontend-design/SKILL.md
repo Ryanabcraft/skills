@@ -526,6 +526,24 @@ Read the HIG page for the component in front of you before building it; each pag
 - Motion is purposeful, brief and precise, follows the gesture that caused it, and never overshadows content. Frequent interactions get the least motion; nobody waits for an animation to finish before acting again, and every animation is interruptible or cancelable. Reduced motion replaces travel, scale and bounce with short fades and keeps every state change readable.
 - Accessible by construction: intuitive familiar interactions, perceivable through more than one sense, adaptable to text size, contrast, transparency and motion settings. Audit with keyboard only, screen reader labels on every control, 200% text, increased contrast and reduced motion before calling a page done, not after a complaint.
 
+### HIG checklist, pass every applicable line
+
+Condensed from the same HIG pages above, in own words. Check each line against the built page; a missed line is a defect, not a preference.
+
+- [ ] Pull-down vs pop-up chosen right: pull-down runs a command tied to its button and closes; pop-up picks one mutually exclusive value and the trigger shows it. Never use one where the other belongs.
+- [ ] Menu has at least three items; fewer is buttons or a toggle, not a menu.
+- [ ] Primary actions stay outside menus, visible in the view. Menus hold secondary items; overflow/More holds the least-used ones.
+- [ ] Destructive items are red, separated, never the default, and confirm after choosing when the result cannot be undone.
+- [ ] Full keyboard path: open, arrows, type-ahead, Enter/Space to choose, Escape closes and returns focus to the trigger. Aria state (`aria-haspopup`, `aria-expanded`, menu/listbox roles, selected/checked) matches the visual state at every frame.
+- [ ] Hit regions at least 44x44px with spacing between neighbors, on every control, not only buttons.
+- [ ] Contrast holds in light, dark and increased-contrast: body text at least 4.5 to 1, large or bold text at least 3 to 1, state never by color alone.
+- [ ] Layout survives 200% text: stacks and drops columns, icons grow with text, truncation is the last resort, nothing clips or overlaps.
+- [ ] Bars stay few: one bar carries brand, navigation and actions; related controls grouped, groups separated by space or hairline; overflow goes to a More menu only when the bar truly cannot fit, never a second stacked strip.
+- [ ] Glass/translucency only on the functional layer: controls and navigation floating over content. Content surfaces stay opaque; legibility checked over the busiest background, opaque fallback present.
+- [ ] Animation has a purpose named before it ships: feedback, spatial consistency, state change or explanation. Interruptible or cancelable, never blocks input, frequent actions get the least. Reduced motion swaps travel/scale/bounce for short fades and keeps every state readable.
+- [ ] Feedback is immediate and complete: press state on pointer-down, progress for anything that takes time, result stated in words. Loading, error and empty states are designed in place, with direction and a retry or next step, never blank space or a bare spinner with no label.
+- [ ] Familiarity and agency: familiar controls do familiar things, labels say what happens, nothing surprising or irreversible without warning. Undo is offered for destructive or mistaken actions wherever the platform allows, instead of a confirm dialog for every small thing.
+
 ## Regression gate: pass before deliver
 
 A new site, redesign or fix must not regress theme or animation. Run this checklist on the built page, in a real browser, before reporting done. Every applicable item must pass; a failed item means fix and re-check, not deliver with a note. Do not report done, ready or verified while any item is unchecked or failing.
