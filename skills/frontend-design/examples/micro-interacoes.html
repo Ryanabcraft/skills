@@ -87,8 +87,9 @@
     transition:transform .2s ease-out}
   /* 4 aba deslizante + drag-selection: segmented/abas NÃO é faixa de
      drag-scroll. Todos os segmentos cabem, a barra nunca anda nem rola;
-     segurar e arrastar move SÓ a pill, que segue o ponteiro e encaixa
-     (snap) no segmento ao soltar. Clique curto e teclado continuam. */
+     segurar e arrastar move SÓ a pill, que segue o ponteiro, o painel
+     troca AO VIVO a cada botão que ela passa e soltar só encaixa (snap)
+     a pill no segmento. Clique curto e teclado continuam. */
   .tabs{position:relative;display:flex;width:min(440px,100%);background:var(--surface-2);
     border-radius:999px;padding:4px;cursor:grab;touch-action:pan-y;user-select:none}
   .tabs .pill{position:absolute;top:4px;bottom:4px;left:0;background:var(--surface);border-radius:999px;
@@ -270,10 +271,11 @@
   <section><h2>3. Botão imã</h2>
     <span class="magnet-wrap" id="magnetWrap"><button class="magnet" id="magnet">Começar →</button></span></section>
   <section><h2>4. Aba deslizante com drag-selection</h2>
-    <p class="note">Segura e arrasta: só a pill segue o mouse/dedo, a seleção troca ao vivo conforme ela passa por cada botão e soltar só encaixa a pill. A barra inteira não anda. Clique curto e setas do teclado continuam valendo.</p>
+    <p class="note">Segura e arrasta: só a pill segue o mouse/dedo, a seleção e o painel abaixo trocam ao vivo conforme ela passa por cada botão e soltar só encaixa a pill. A barra inteira não anda. Clique curto e setas do teclado continuam valendo.</p>
     <div class="tabs" id="tabs1" role="tablist" aria-label="Período" data-drag-selection><span class="pill" id="pill"></span>
       <button role="tab" aria-selected="true">Dia</button><button role="tab" aria-selected="false">Semana</button>
-      <button role="tab" aria-selected="false">Mês</button><button role="tab" aria-selected="false">Ano</button></div></section>
+      <button role="tab" aria-selected="false">Mês</button><button role="tab" aria-selected="false">Ano</button></div>
+    <div class="panel" id="periodPanel" style="min-height:0"></div></section>
   <section><h2>5. Carregar e revelar</h2>
     <div id="card" aria-busy="true"></div>
     <p><button id="reload">Carregar de novo</button></p></section>
@@ -352,7 +354,7 @@
   </section>
 
   <section id="arrastar"><h2>17. Drag-scroll em rail com overflow + scrollbar fina</h2>
-    <p class="note">Isto é uma faixa de chips que transborda, não um segmented: aqui segurar e arrastar rola o conteúdo, grudado no ponto, com embalo ao soltar, e arrastar por cima não seleciona chip nenhum. Clique curto seleciona. Segmented/abas (exemplos 4 e 15) é o contrário: a barra fica, a pill anda. A barra da página e a da caixa de código são finas, arredondadas e nos dois temas.</p>
+    <p class="note">Isto é uma faixa de chips que transborda, não um segmented: aqui segurar e arrastar rola o conteúdo, grudado no ponto, com embalo ao soltar, e arrastar por cima não seleciona chip nenhum. Clique curto seleciona. Segmented/abas (exemplos 4 e 15) é o contrário: a barra fica, a pill anda e o painel troca ao vivo a cada botão que ela passa, soltar só encaixa. A barra da página e a da caixa de código são finas, arredondadas e nos dois temas.</p>
     <div class="drag-wrap" id="dragWrap">
       <div class="drag-strip" id="dragStrip" data-drag-scroll role="group" aria-label="Categorias">
         <div class="drag-track" id="dragTrack">
@@ -370,7 +372,8 @@ rail.addEventListener('pointerdown', segurar);
 rail.addEventListener('pointermove', arrastar); // 1:1, grudado, só se transborda
 rail.addEventListener('pointerup', soltar);     // embalo ao soltar
 // clique curto ativa o chip, arrastar nunca ativa
-// segmented/abas: data-drag-selection, pill segue e encaixa, barra parada
+// segmented/abas: data-drag-selection, pill segue, painel troca ao vivo
+// a cada botão que ela passa, soltar só encaixa, barra parada
 // scrollbar fina nos tokens, claro e escuro
 // linha extra pra rolar dentro da caixa
 // linha extra pra rolar dentro da caixa
@@ -468,7 +471,15 @@ function slidingTabs(pill,tabs,onPick){
   select(current,false);
   addEventListener('resize',()=>{if(!dragging)place(tabs[current])});
   return select}
-slidingTabs($('#pill'),$$('#tabs1 button'));
+const periods=[['Dia','O painel do dia, trocado ao vivo ainda com o dedo na pill.'],
+  ['Semana','O painel da semana entra assim que a pill passa pelo botão.'],
+  ['Mês','O painel do mês, sem esperar soltar pra aparecer.'],
+  ['Ano','O painel do ano. Soltar agora só encaixa a pill aqui.']];
+const periodPanel=$('#periodPanel');
+function showPeriod(i){periodPanel.innerHTML=
+  `<div class="revealed"><strong>${periods[i][0]}</strong><p>${periods[i][1]}</p></div>`}
+slidingTabs($('#pill'),$$('#tabs1 button'),i=>showPeriod(i));
+showPeriod(0);
 /* 5 */ const card=$('#card');
 const skeletonHTML='<div class="skeleton"><div class="line"></div><div class="line"></div><div class="line short"></div></div>';
 function load(){card.setAttribute('aria-busy','true');card.innerHTML=skeletonHTML;
