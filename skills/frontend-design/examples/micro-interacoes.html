@@ -112,10 +112,10 @@
   .revealed{animation:reveal .3s var(--ease)}
   @keyframes reveal{from{opacity:0;transform:translateY(6px)}}
   /* 6 botão vira progresso */
-  .publish{background:var(--text);color:var(--bg);border:0;border-radius:999px;padding:14px 30px;min-width:180px;
+  .publish{background:var(--text);color:var(--bg);border:0;border-radius:999px;padding:14px 30px;min-width:180px;font-variant-numeric:tabular-nums;
     min-height:44px;position:relative;overflow:hidden}
   .publish .bar-fill{position:absolute;inset:auto 0 0 0;height:4px;background:var(--accent);
-    transform:scaleX(0);transform-origin:left;transition:transform .15s linear}
+    transform:scaleX(0);transform-origin:left;will-change:transform}
   /* 7 menu que nasce do botão */
   .menu-wrap{position:relative;display:inline-block}
   .menu{position:absolute;right:0;top:50px;background:var(--surface);border:1px solid var(--border);
@@ -194,8 +194,8 @@
   .stat .lbl{color:var(--muted);font-size:14px}
   .bar-row{display:grid;grid-template-columns:52px 1fr 64px;align-items:center;gap:12px;margin-top:12px}
   .track{height:14px;border-radius:999px;background:var(--surface-2);overflow:hidden}
-  .track .fill{height:100%;width:0;border-radius:999px;background:var(--accent);
-    transition:width .9s var(--ease)}
+  .track .fill{height:100%;width:100%;border-radius:999px;background:var(--accent);
+    transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease)}
   .bar-row .val{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
 
 
@@ -461,7 +461,7 @@
     transition:border-color .2s,background .2s}
   .drop.over{border-color:var(--accent);background:var(--surface-2)}
   .up-bar{height:10px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin-top:14px}
-  .up-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s linear}
+  .up-bar i{display:block;height:100%;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;will-change:transform}
   /* 37 OTP */
   .otp2{display:flex;gap:8px;flex-wrap:wrap}
   .otp2 input{width:52px;height:60px;text-align:center;font-size:24px;font-weight:800;
@@ -1133,11 +1133,20 @@ function load(){card.setAttribute('aria-busy','true');card.innerHTML=skeletonHTM
   setTimeout(()=>{card.setAttribute('aria-busy','false');
     card.innerHTML='<div class="revealed"><strong>Conteúdo carregado</strong><p>Mesmo tamanho do esqueleto, sem pulo de layout.</p></div>'},reduced?50:1400)}
 $('#reload').onclick=load;load();
-/* 6 */ const publish=$('#publish'),bar=$('#publish-bar'),label=$('#publish-label');
-publish.onclick=()=>{publish.disabled=true;let p=0;
-  const iv=setInterval(()=>{p+=10;bar.style.transform=`scaleX(${p/100})`;label.textContent='Publicando '+p+'%';
-    if(p>=100){clearInterval(iv);label.textContent='Publicado ✓';
-      setTimeout(()=>{label.textContent='Publicar';bar.style.transform='scaleX(0)';publish.disabled=false},1200)}},120)};
+/* 6: enchimento fluido, interpolado por frame entre checkpoints,
+   nunca teleporte de 10 em 10. Demo simulado. */
+const publish=$('#publish'),bar=$('#publish-bar'),label=$('#publish-label');
+publish.onclick=()=>{if(publish.disabled)return;publish.disabled=true;
+  const checkpoints=[0,18,37,58,79,100],dur=reduced?60:1400,t0=performance.now();
+  (function tick(t){const p=Math.min(1,(t-t0)/dur);
+    const seg=p*(checkpoints.length-1),i=Math.min(checkpoints.length-2,Math.floor(seg)),f=seg-i;
+    const v=checkpoints[i]+(checkpoints[i+1]-checkpoints[i])*(f*f*(3-2*f));
+    bar.style.transform='scaleX('+(v/100)+')';
+    label.textContent='Publicando '+Math.round(v)+'%';
+    if(p<1){requestAnimationFrame(tick);return}
+    bar.style.transform='scaleX(1)';label.textContent='Publicado ✓';
+    setTimeout(()=>{label.textContent='Publicar';bar.style.transform='scaleX(0)';publish.disabled=false},1200);
+  })(t0)};
 /* 7 */ const menuBtn=$('#menuBtn'),menu=$('#menu');
 function setMenu(open){menu.hidden=!open;menu.classList.toggle('open',open);
   menuBtn.setAttribute('aria-expanded',open);if(!open)menuBtn.focus()}
@@ -1217,7 +1226,7 @@ function settleStats(){$$('.num').forEach(el=>{const end=parseFloat(el.dataset.c
     (function tick(t){const p=Math.min(1,(t-t0)/900),e=1-Math.pow(1-p,3),v=end*e;
       el.textContent=v.toLocaleString('pt-BR',{minimumFractionDigits:end%1?1:0,maximumFractionDigits:end%1?1:0})+suf;
       if(p<1)requestAnimationFrame(tick)})(t0)});
-  $$('.track .fill').forEach(f=>f.style.width=f.dataset.w+'%')}
+  $$('.track .fill').forEach(f=>f.style.transform='scaleX('+(f.dataset.w/100)+')')}
 const statsEl=$('#numeros');let statsDone=false;
 function runStats(){if(statsDone)return;statsDone=true;settleStats()}
 if('IntersectionObserver' in window){
@@ -1594,16 +1603,19 @@ $('#emptyBtn').onclick=()=>{
   $('#emptyStatus').textContent='Primeira foto no lugar (exemplo).';
 };
 /* 36: upload honesto, exemplo rotulado */
-const drop=$('#drop');let upTimer=null;
+const drop=$('#drop');let upRaf=null;
 function fakeUpload(name){
-  clearInterval(upTimer);let p=0;
+  cancelAnimationFrame(upRaf);
+  const checkpoints=[0,22,45,71,88,100],dur=reduced?60:1300,t0=performance.now();
   $('#upStatus').textContent='Enviando '+name+' (exemplo)… 0%';
-  upTimer=setInterval(()=>{p=Math.min(100,p+14);
-    $('#upFill').style.width=p+'%';
-    $('#upStatus').textContent=p<100?'Enviando '+name+' (exemplo)… '+p+'%'
+  (function tick(t){const p=Math.min(1,(t-t0)/dur);
+    const seg=p*(checkpoints.length-1),i=Math.min(checkpoints.length-2,Math.floor(seg)),f=seg-i;
+    const v=checkpoints[i]+(checkpoints[i+1]-checkpoints[i])*(f*f*(3-2*f));
+    $('#upFill').style.transform='scaleX('+(v/100)+')';
+    $('#upStatus').textContent=p<1?'Enviando '+name+' (exemplo)… '+Math.round(v)+'%'
       :'Enviado e confirmado (exemplo): '+name;
-    if(p>=100)clearInterval(upTimer);
-  },160);
+    if(p<1)upRaf=requestAnimationFrame(tick);
+  })(t0);
 }
 $('#dropBtn').onclick=()=>$('#dropInput').click();
 $('#dropInput').onchange=e=>{if(e.target.files[0])fakeUpload(e.target.files[0].name)};
