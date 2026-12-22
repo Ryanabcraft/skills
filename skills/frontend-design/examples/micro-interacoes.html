@@ -1038,12 +1038,16 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
    vence rola a página na mão, 1:1, com embalo ao soltar. */
 function ownGesture(el){
   el.addEventListener('contextmenu',e=>e.preventDefault());
-  el.addEventListener('touchmove',e=>{if(el.dataset.gestureLock)e.preventDefault()},{passive:false})}
+  el.addEventListener('touchmove',e=>{if(el.dataset.gestureLock&&e.cancelable)e.preventDefault()},{passive:false})}
+let pageMomentumRaf=0; /* embalo manual nunca briga com a mão: touchstart/wheel cancela */
+addEventListener('touchstart',()=>cancelAnimationFrame(pageMomentumRaf),{passive:true});
+addEventListener('wheel',()=>cancelAnimationFrame(pageMomentumRaf),{passive:true});
 function pageMomentum(v){ /* v em px/ms, sinal do dedo */
   if(reduced||Math.abs(v)<0.02)return;let last=performance.now();
+  cancelAnimationFrame(pageMomentumRaf);
   (function step(t){const dt=Math.min(50,t-last);last=t;
-    scrollBy(0,-v*dt);v*=Math.pow(0.998,dt);
-    if(Math.abs(v)>0.02)requestAnimationFrame(step)})(last)}
+    scrollBy({top:-v*dt,behavior:'instant'});v*=Math.pow(0.998,dt);
+    if(Math.abs(v)>0.02)pageMomentumRaf=requestAnimationFrame(step)})(last)}
 const lockDir=(dx,dy)=>Math.abs(dx)>Math.abs(dy)*0.6?'x':'y'; /* diagonal trava horizontal */
 
 /* 14: tema salvo, toggle e rótulo sempre concordando com a página */
@@ -1184,7 +1188,7 @@ function slidingTabs(pill,tabs,onPick){
     if(!lock&&Math.max(Math.abs(dx),Math.abs(dy))>5){lock=lockDir(dx,dy);
       bar.dataset.gestureLock=lock;
       try{bar.setPointerCapture(e.pointerId)}catch(_){}}
-    if(lock==='y'){scrollTo(0,startScrollY-dy); /* vertical vence: página rola 1:1, seleção intacta */
+    if(lock==='y'){scrollTo({top:startScrollY-dy,behavior:'instant'}); /* vertical vence: página rola 1:1, seleção intacta */
       const now=performance.now();histY.push([e.clientY,now]);
       histY=histY.filter(h=>now-h[1]<100);return}
     if(lock!=='x')return;
@@ -1364,7 +1368,7 @@ function dragScroll(el,inner,onScroll){
     if(!lock&&Math.max(Math.abs(dx),Math.abs(dy))>5){lock=lockDir(dx,dy);
       el.dataset.gestureLock=lock;
       try{el.setPointerCapture(e.pointerId)}catch(_){}}
-    if(lock==='y'){scrollTo(0,startScrollY-dy); /* vertical vence: página 1:1, rail intacto */
+    if(lock==='y'){scrollTo({top:startScrollY-dy,behavior:'instant'}); /* vertical vence: página 1:1, rail intacto */
       const now=performance.now();histY.push([e.clientY,now]);
       histY=histY.filter(h=>now-h[1]<100);return}
     if(lock!=='x')return;
@@ -1452,7 +1456,7 @@ thumb.addEventListener('pointermove',e=>{if(!slideDrag)return;
   if(!slideDrag.lock&&Math.max(Math.abs(dx),Math.abs(dy))>5){slideDrag.lock=lockDir(dx,dy);
     slide.dataset.gestureLock=slideDrag.lock;
     try{thumb.setPointerCapture(e.pointerId)}catch(_){}}
-  if(slideDrag.lock==='y'){scrollTo(0,slideDrag.startScrollY-dy);
+  if(slideDrag.lock==='y'){scrollTo({top:slideDrag.startScrollY-dy,behavior:'instant'});
     const now=performance.now();slideDrag.histY.push([e.clientY,now]);
     slideDrag.histY=slideDrag.histY.filter(h=>now-h[1]<100);return}
   if(slideDrag.lock==='x')slideSet(slideDrag.from+dx)});
@@ -1686,7 +1690,7 @@ swipeFront.addEventListener('pointermove',e=>{if(swipeX===null)return;
   if(!swipeLock&&Math.max(Math.abs(dx),Math.abs(dy))>5){swipeLock=lockDir(dx,dy);
     swipeFront.dataset.gestureLock=swipeLock;
     try{swipeFront.setPointerCapture(e.pointerId)}catch(_){}swipeFront.style.transition='none'}
-  if(swipeLock==='y'){scrollTo(0,swipeScrollY-dy);
+  if(swipeLock==='y'){scrollTo({top:swipeScrollY-dy,behavior:'instant'});
     const now=performance.now();swipeHistY.push([e.clientY,now]);
     swipeHistY=swipeHistY.filter(h=>now-h[1]<100);return}
   if(swipeLock!=='x')return;
