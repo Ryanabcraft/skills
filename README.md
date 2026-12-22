@@ -43,7 +43,7 @@ npx -y skills@latest add Ryanabcraft/skills -g --skill '*' -y
 
 ## Skills
 
-- [frontend-design](skills/frontend-design/SKILL.md): one strong design skill: taste direction, DESIGN.md brief, image to code, guidelines audit, browser visual QA, Apple-style fluid motion and loading, micro-interactions, libraries, and adaptation to every device.
+- [frontend-design](skills/frontend-design/SKILL.md): one strong design skill: taste direction, DESIGN.md brief, image to code, guidelines audit, browser visual QA, Apple-style fluid motion and loading, micro-interactions and button patterns that answer every action, libraries, and adaptation to every device.
 - [website-compliance](skills/website-compliance/SKILL.md): pre-publish review for client sites and apps, LGPD, cookies, terms, payments done right (Pix, gateway, webhook, refunds), accessibility, and commercial honesty.
 - [gsap-animation](skills/gsap-animation/SKILL.md): JavaScript animation with GSAP, timelines, and ScrollTrigger.
 - [webgl-animation](skills/webgl-animation/SKILL.md): shaders, Three.js, and particles, with limits for weak phones.

@@ -240,6 +240,112 @@
     border-radius:12px;padding:12px 16px;background:var(--surface-2);
     font-family:ui-monospace,monospace;font-size:13px;white-space:pre}
 
+  /* 18-25: botões que respondem. Estado na própria caixa, palavra junto,
+     sucesso só depois do resultado real (aqui é exemplo rotulado). */
+  .btn-primary{background:var(--text);color:var(--bg);border:0;border-radius:999px;
+    padding:14px 28px;min-width:min(280px,100%);min-height:52px;font-weight:700;
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    transition:background .25s var(--ease),color .25s var(--ease),transform .15s var(--ease)}
+  .btn-primary.done{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary[aria-disabled="true"]{background:var(--surface-2);color:var(--muted);cursor:not-allowed}
+  .btn-primary[aria-disabled="true"]:active{transform:none}
+  .spinner{width:18px;height:18px;flex:none;border-radius:999px;
+    border:2.5px solid currentColor;border-top-color:transparent;animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .check-draw{width:20px;height:20px;flex:none}
+  .check-draw path{stroke:currentColor;stroke-width:3;fill:none;stroke-linecap:round;
+    stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24}
+  .done .check-draw path{animation:draw .3s var(--ease) forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  /* 19 arrasta pra confirmar: thumb grudado, clamp dentro do track */
+  .slide-confirm{position:relative;width:min(360px,100%);height:60px;border-radius:999px;
+    background:var(--surface-2);border:1px solid var(--border);overflow:hidden;
+    touch-action:pan-y;user-select:none}
+  .slide-confirm .slide-fill{position:absolute;inset:0;background:var(--accent);
+    transform:scaleX(0);transform-origin:left}
+  .slide-confirm .slide-label{position:absolute;inset:0;display:grid;place-items:center;
+    font-weight:700;pointer-events:none;padding-left:56px}
+  .slide-confirm .slide-thumb{position:absolute;top:4px;left:4px;width:52px;height:52px;
+    border-radius:999px;border:0;background:var(--surface);color:var(--text);
+    box-shadow:0 2px 10px rgb(0 0 0/.25);font-size:20px;cursor:grab;z-index:2}
+  .slide-confirm.dragging .slide-thumb{cursor:grabbing}
+  .slide-confirm.done{background:var(--accent);color:var(--accent-ink)}
+  .slide-confirm.done .slide-label{padding-left:0}
+  /* 20 treme no erro, com palavra junto */
+  .otp{display:flex;gap:8px;flex-wrap:wrap}
+  .otp input{width:52px;height:60px;text-align:center;font-size:24px;font-weight:700;
+    border:2px solid var(--border);border-radius:14px;background:var(--surface);
+    color:var(--text);font-family:inherit}
+  .otp input[aria-invalid="true"]{border-color:var(--danger)}
+  .shake{animation:shake .35s var(--ease)}
+  @keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}
+    60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+  .field-error{color:var(--danger);font-weight:600;margin:10px 0 0;min-height:24px}
+  /* 21 copiado por 1 segundo */
+  .copy-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .copy-code{font-family:ui-monospace,monospace;font-weight:700;letter-spacing:.08em;
+    background:var(--surface-2);border:1px dashed var(--border);border-radius:12px;
+    padding:13px 18px;user-select:all}
+  /* 22 cinza que explica */
+  .form-demo{display:grid;gap:12px;max-width:420px}
+  .form-demo label{font-weight:600;font-size:14px;display:grid;gap:6px}
+  .form-demo input{min-height:52px;border:2px solid var(--border);border-radius:14px;
+    background:var(--surface);color:var(--text);padding:0 14px;font:inherit}
+  .form-demo input.missing{border-color:#d97706}
+  .reason{margin:0;font-weight:600;min-height:24px}
+  /* 23 mais que abre 3 ações */
+  .dial-stage{position:relative;min-height:308px;border:1px solid var(--border);
+    border-radius:16px;background:var(--surface-2);overflow:hidden}
+  .dial-scrim{position:absolute;inset:0;background:rgb(0 0 0/.45);opacity:0;
+    pointer-events:none;transition:opacity .25s var(--ease)}
+  .dial-stage.open .dial-scrim{opacity:1;pointer-events:auto}
+  .dial-actions{position:absolute;right:18px;bottom:92px;display:grid;gap:10px;justify-items:end}
+  .dial-actions button{min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid var(--border);
+    background:var(--surface);font-weight:700;box-shadow:var(--shadow);
+    opacity:0;transform:translateY(12px) scale(.95);pointer-events:none;
+    transition:opacity .22s var(--ease),transform .22s var(--spring)}
+  .dial-stage.open .dial-actions button{opacity:1;transform:none;pointer-events:auto}
+  .dial-stage.open .dial-actions button:nth-child(3){transition-delay:0ms}
+  .dial-stage.open .dial-actions button:nth-child(2){transition-delay:30ms}
+  .dial-stage.open .dial-actions button:nth-child(1){transition-delay:60ms}
+  .dial-fab{position:absolute;right:18px;bottom:18px;width:60px;height:60px;border-radius:999px;
+    border:0;background:#ea580c;color:#fff;font-size:30px;line-height:1;
+    box-shadow:0 10px 24px rgb(0 0 0/.3);transition:transform .3s var(--spring)}
+  .dial-stage.open .dial-fab{transform:rotate(45deg)}
+  .dial-note{position:absolute;left:18px;top:14px;color:var(--muted);font-size:14px;max-width:60%}
+  /* 24 cresce na próxima tela */
+  .grow-card{border:1px solid var(--border);border-radius:16px;overflow:hidden;max-width:420px;
+    background:var(--surface)}
+  .grow-media{height:150px;background:linear-gradient(160deg,#7dd3fc,#0369a1 55%,#0c4a6e);
+    transition:height .42s var(--ease)}
+  .grow-body{padding:16px;display:grid;gap:6px}
+  .grow-body strong{font-size:18px}.grow-body span{color:var(--muted)}
+  .grow-detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s var(--ease)}
+  .grow-detail>div{overflow:hidden;min-height:0}
+  .grow-detail p{margin:0;color:var(--muted)}
+  .grow-card.open .grow-media{height:230px}
+  .grow-card.open .grow-detail{grid-template-rows:1fr}
+  /* 25 vidro sobre mídia: blur + saturação + borda + brilho interno.
+     Nada de refração/distorção frágil. */
+  .glass-stage{position:relative;border-radius:16px;overflow:hidden;min-height:260px;
+    background:linear-gradient(200deg,#a5f3fc,#0891b2 45%,#164e63 80%);
+    display:grid;place-items:center;color:#fff}
+  .glass-stage .glass-title{position:absolute;left:18px;top:14px;font-weight:800;
+    text-shadow:0 1px 8px rgb(0 0 0/.45)}
+  .glass-stage .glass-sub{position:absolute;left:18px;top:40px;font-size:14px;
+    text-shadow:0 1px 8px rgb(0 0 0/.45)}
+  .glass-btn{width:84px;height:84px;border-radius:999px;color:#fff;font-size:30px;
+    background:rgb(255 255 255/.18);border:1px solid rgb(255 255 255/.55);
+    box-shadow:inset 0 1px 0 rgb(255 255 255/.7),inset 0 -12px 24px rgb(255 255 255/.12),
+      0 16px 36px rgb(0 0 0/.35);
+    backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);
+    transition:transform .18s var(--spring),background .2s var(--ease)}
+  .glass-btn:active{transform:scale(.94);background:rgb(255 255 255/.28)}
+  @supports not (backdrop-filter:blur(1px)){
+    .glass-btn{background:rgb(8 47 73/.72)}}
+  .like-row{display:inline-flex;align-items:center;gap:4px}
+  .like-count{font-weight:700;font-variant-numeric:tabular-nums}
+
   @media (max-width:560px){.bar .brand{display:none}}
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -254,6 +360,7 @@
   <nav aria-label="Seções" data-drag-scroll>
     <a href="#micro">Micro</a><a href="#accordion">Accordion</a><a href="#dropdown">Dropdown</a>
     <a href="#abas">Abas</a><a href="#numeros">Números</a><a href="#arrastar">Arrastar</a>
+    <a href="#botoes">Botões</a>
   </nav>
   <span class="theme-label" id="themeLabel">dia</span>
   <button class="sky-toggle" id="themeToggle" role="switch" aria-checked="false" aria-label="Tema escuro">
@@ -268,7 +375,8 @@
   <section id="micro"><h2>1. Botão elástico</h2>
     <button class="toggle" role="switch" aria-checked="false" aria-label="Ativar"><span class="knob"></span></button></section>
   <section><h2>2. Segurar pra confirmar</h2>
-    <button class="hold" id="hold"><span class="fill"></span><span>Segure pra excluir</span></button>
+    <p class="note">Só pra ação com consequência: excluir, pagar. Enche com a porcentagem à vista, soltar antes não faz nada. Segurar Enter ou Espaço também enche.</p>
+    <button class="hold" id="hold" aria-label="Segure pra excluir"><span class="fill"></span><span id="hold-label">Segure pra excluir</span></button>
     <p id="hold-status" aria-live="polite"></p></section>
   <section><h2>3. Botão imã</h2>
     <span class="magnet-wrap" id="magnetWrap"><button class="magnet" id="magnet">Começar →</button></span></section>
@@ -297,7 +405,9 @@
     <div class="slider-wrap"><span class="balloon" id="balloon">50</span>
       <input type="range" id="slider" min="0" max="100" value="50" aria-label="Valor"></div></section>
   <section><h2>10. Coração líquido</h2>
-    <button class="heart" id="heart" aria-pressed="false" aria-label="Curtir">♥<span class="liquid">♥</span></button></section>
+    <p class="note">Enche, pula e a contagem sobe no mesmo instante. Vibração curtinha só onde o aparelho suporta, nunca sozinha.</p>
+    <span class="like-row"><button class="heart" id="heart" aria-pressed="false" aria-label="Curtir, 2.184 curtidas">♥<span class="liquid">♥</span></button>
+    <span class="like-count" id="likeCount">2.184</span></span></section>
 
   <section id="accordion"><h2>11. Accordion fluido</h2>
     <p class="note">Altura, fade e ícone no mesmo tempo. Toca rápido pra inverter sem pulo.</p>
@@ -381,6 +491,93 @@ rail.addEventListener('pointerup', soltar);     // embalo ao soltar
 // linha extra pra rolar dentro da caixa
 // linha extra pra rolar dentro da caixa</div>
   </section>
+
+  <section id="botoes"><h2>18. Carregando → check</h2>
+    <p class="note">O botão carrega o estado na própria caixa: spinner com o verbo, depois check desenhado com a palavra. Sucesso só depois do resultado real; aqui a espera é simulada, exemplo rotulado.</p>
+    <button class="btn-primary" id="reserveBtn"><span id="reserveLabel">Reservar mesa</span></button>
+    <p class="note" id="reserveStatus" aria-live="polite" style="margin:12px 0 0"></p>
+  </section>
+
+  <section><h2>19. Arrasta pra confirmar</h2>
+    <p class="note">Pra passo com consequência, check-in, pagar. Arrasta até o fim pra confirmar, soltar antes volta e nada acontece. Teclado: setas ou Enter também confirmam.</p>
+    <div class="slide-confirm" id="slideConfirm">
+      <span class="slide-fill" id="slideFill"></span>
+      <span class="slide-label" id="slideLabel">Arraste pra confirmar</span>
+      <button class="slide-thumb" id="slideThumb" aria-label="Arraste pra confirmar o check-in. Use as setas ou Enter pelo teclado.">→</button>
+    </div>
+    <p class="note" id="slideStatus" aria-live="polite" style="margin:12px 0 0"></p>
+  </section>
+
+  <section><h2>20. Treme no erro, com palavra</h2>
+    <p class="note">Código de exemplo: 123456. Erra pra ver tremer uma vez, com o erro escrito e anunciado. Tremida ou vermelho sozinhos não são mensagem.</p>
+    <div class="otp" id="otp">
+      <input inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Dígito 1">
+      <input inputmode="numeric" maxlength="1" aria-label="Dígito 2">
+      <input inputmode="numeric" maxlength="1" aria-label="Dígito 3">
+      <input inputmode="numeric" maxlength="1" aria-label="Dígito 4">
+      <input inputmode="numeric" maxlength="1" aria-label="Dígito 5">
+      <input inputmode="numeric" maxlength="1" aria-label="Dígito 6">
+    </div>
+    <p class="field-error" id="otpError" role="alert"></p>
+    <p><button class="btn-primary" id="otpBtn" style="min-width:200px">Confirmar código</button></p>
+  </section>
+
+  <section><h2>21. “Copiado” por 1 segundo</h2>
+    <p class="note">Copia de verdade, vira check com a palavra por um segundo e volta. Se a cópia falhar, ele diz que falhou.</p>
+    <div class="copy-row">
+      <span class="copy-code" id="copyCode">CAFE-7Q4K</span>
+      <button class="btn-primary" id="copyBtn" style="min-width:200px"><span id="copyLabel">Copiar código</span></button>
+    </div>
+    <p class="note" id="copyStatus" aria-live="polite" style="margin:12px 0 0"></p>
+  </section>
+
+  <section><h2>22. Cinza que explica</h2>
+    <p class="note">O botão cinza não é beco sem saída: toca nele que ele diz o que falta e leva o foco pro campo.</p>
+    <form class="form-demo" id="signupForm" novalidate>
+      <label>Nome <input id="fName" autocomplete="name" value="Marina Souza"></label>
+      <label>E-mail <input id="fEmail" type="email" autocomplete="email" placeholder="voce@exemplo.com"></label>
+      <button class="btn-primary" id="continueBtn" type="submit" aria-disabled="true" aria-describedby="continueReason">Continuar</button>
+      <p class="reason" id="continueReason" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section><h2>23. Mais que abre 3 ações</h2>
+    <p class="note">Um botão de criar que abre nota, foto e áudio com rótulo, fundo escurecido e o mais virando fechar. Esc fecha e devolve o foco.</p>
+    <div class="dial-stage" id="dialStage">
+      <span class="dial-note">Seu diário<br>Treino de perna · Ideias pra lançamento</span>
+      <span class="dial-scrim" id="dialScrim"></span>
+      <span class="dial-actions" id="dialActions">
+        <button type="button">Nota</button>
+        <button type="button">Foto</button>
+        <button type="button">Áudio</button>
+      </span>
+      <button class="dial-fab" id="dialFab" aria-expanded="false" aria-label="Criar novo">+</button>
+    </div>
+    <p class="note" id="dialStatus" aria-live="polite" style="margin:12px 0 0"></p>
+  </section>
+
+  <section><h2>24. Cresce na próxima tela</h2>
+    <p class="note">O cartão cresce pra virar o detalhe, mesma imagem e título viajando junto. Voltar refaz o caminho.</p>
+    <div class="grow-card" id="growCard">
+      <div class="grow-media" role="img" aria-label="Casa com piscina, foto de exemplo"></div>
+      <div class="grow-body">
+        <strong>Casa Limone</strong>
+        <span>Florianópolis · 2 quartos · piscina</span>
+        <div class="grow-detail"><div><p>Detalhe da casa: quartos, piscina, regras e datas livres, tudo no lugar onde o cartão cresceu. O foco vai pro título do detalhe e volta pro cartão ao fechar.</p></div></div>
+        <p style="margin:8px 0 0"><button class="btn-primary" id="growBtn" aria-expanded="false" style="min-width:200px">Ver quartos</button></p>
+      </div>
+    </div>
+  </section>
+
+  <section><h2>25. Vidro sobre mídia (opcional)</h2>
+    <p class="note">Opcional, nunca padrão: só quando o usuário ou a marca pede, ou a mídia atrás merece. Vidro premium sem refração frágil: blur, saturação, borda clara e brilho interno. Um controle só, com rótulo em palavras, e um botão sólido serve igual.</p>
+    <div class="glass-stage">
+      <span class="glass-title">Oceano ao amanhecer</span>
+      <span class="glass-sub">Sons pra dormir · 45 min (exemplo)</span>
+      <button class="glass-btn" id="glassBtn" aria-label="Tocar Oceano ao amanhecer" aria-pressed="false">▶</button>
+    </div>
+    <p class="note" id="glassStatus" aria-live="polite" style="margin:12px 0 0"></p>
+  </section>
 </main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -398,14 +595,26 @@ syncTheme();
 
 /* 1 */ const toggle=$('.toggle');
 toggle.onclick=()=>toggle.setAttribute('aria-checked',toggle.getAttribute('aria-checked')!=='true');
-/* 2 */ const hold=$('#hold'),fill=hold.querySelector('.fill'),status=$('#hold-status');
-let holdStart,holdRaf;
-function holdTick(t){const p=Math.min(1,(t-holdStart)/1100);fill.style.transform=`scaleX(${p})`;
-  if(p>=1){status.textContent='Excluído (exemplo).';return} holdRaf=requestAnimationFrame(holdTick)}
-hold.addEventListener('pointerdown',e=>{hold.setPointerCapture(e.pointerId);holdStart=performance.now();holdRaf=requestAnimationFrame(holdTick)});
-['pointerup','pointercancel'].forEach(ev=>hold.addEventListener(ev,()=>{cancelAnimationFrame(holdRaf);
+/* 2: segurar enche com porcentagem à vista; soltar antes não faz nada.
+   Teclado segura Enter/Espaço do mesmo jeito, sem repetir pelo keydown. */
+const hold=$('#hold'),fill=hold.querySelector('.fill'),status=$('#hold-status'),holdLabel=$('#hold-label');
+let holdStart,holdRaf,holdDone=false;
+function holdTick(t){const p=Math.min(1,(t-holdStart)/1300);fill.style.transform=`scaleX(${p})`;
+  holdLabel.textContent='Segurando… '+Math.round(p*100)+'%';
+  if(p>=1){holdDone=true;holdLabel.textContent='Excluído ✓';status.textContent='Excluído (exemplo).';
+    setTimeout(()=>{holdDone=false;holdLabel.textContent='Segure pra excluir';
+      fill.style.transform='scaleX(0)';status.textContent=''},1600);return}
+  holdRaf=requestAnimationFrame(holdTick)}
+function holdBegin(){if(holdDone||holdRaf)return;holdStart=performance.now();holdRaf=requestAnimationFrame(holdTick)}
+function holdEnd(){if(holdDone)return;cancelAnimationFrame(holdRaf);holdRaf=0;
+  holdLabel.textContent='Segure pra excluir';
   fill.style.transition='transform .25s';fill.style.transform='scaleX(0)';
-  setTimeout(()=>fill.style.transition='',260)}));
+  setTimeout(()=>fill.style.transition='',260)}
+hold.addEventListener('pointerdown',e=>{try{hold.setPointerCapture(e.pointerId)}catch(_){}holdBegin()});
+['pointerup','pointercancel'].forEach(ev=>hold.addEventListener(ev,holdEnd));
+hold.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();holdBegin()}});
+hold.addEventListener('keyup',e=>{if(e.key==='Enter'||e.key===' ')holdEnd()});
+hold.addEventListener('click',e=>e.preventDefault());
 /* 3 */ const wrap=$('#magnetWrap'),magnet=$('#magnet');
 wrap.addEventListener('pointermove',e=>{if(matchMedia('(hover: none)').matches||reduced)return;
   const r=wrap.getBoundingClientRect();
@@ -560,9 +769,14 @@ function balloonTick(){const target=+slider.value;vel+=(target-bx)*.12;vel*=.72;
   balloon.style.transform=`translateX(-50%) rotate(${reduced?0:Math.max(-18,Math.min(18,vel*1.6))}deg)`;
   balloon.textContent=slider.value;requestAnimationFrame(balloonTick)}
 balloonTick();
-/* 10 */ const heart=$('#heart');
+/* 10: enche, pula, contagem sobe junto; vibração só onde suporta */
+const heart=$('#heart'),likeCount=$('#likeCount');let likes=2184;
 heart.onclick=()=>{const on=heart.getAttribute('aria-pressed')!=='true';
-  heart.setAttribute('aria-pressed',on);heart.classList.remove('pop');void heart.offsetWidth;heart.classList.add('pop')};
+  heart.setAttribute('aria-pressed',on);likes+=on?1:-1;
+  likeCount.textContent=likes.toLocaleString('pt-BR');
+  heart.setAttribute('aria-label',(on?'Descurtir, ':'Curtir, ')+likes.toLocaleString('pt-BR')+' curtidas');
+  heart.classList.remove('pop');void heart.offsetWidth;heart.classList.add('pop');
+  if(on&&navigator.vibrate)navigator.vibrate(10)};
 
 /* 11: accordion, um aberto por vez, reversível no meio */
 $$('.acc-btn').forEach(btn=>{const panel=btn.nextElementSibling;
@@ -686,6 +900,134 @@ $$('#dragTrack button').forEach(btn=>btn.onclick=()=>{
   dragStatus.textContent='Selecionado: '+btn.textContent;
   dragStrip.scrollTo({left:Math.max(0,btn.offsetLeft-16),behavior:reduced?'auto':'smooth'})});
 dragScroll($('.bar nav'),null,null); /* nav com overflow também é rail */
+
+/* 18: carregando → check na própria caixa. Check só depois do resultado;
+   aqui a espera é simulada e rotulada como exemplo na nota da seção. */
+const reserveBtn=$('#reserveBtn'),reserveLabel=$('#reserveLabel'),reserveStatus=$('#reserveStatus');
+reserveBtn.onclick=()=>{if(reserveBtn.disabled)return;reserveBtn.disabled=true;
+  reserveBtn.classList.remove('done');reserveStatus.textContent='';
+  reserveBtn.innerHTML='<span class="spinner" aria-hidden="true"></span><span>Reservando…</span>';
+  setTimeout(()=>{reserveBtn.classList.add('done');
+    reserveBtn.innerHTML='<svg class="check-draw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 L10 18 L20 6"/></svg><span>Reservado</span>';
+    reserveStatus.textContent='Mesa reservada (exemplo).';
+    setTimeout(()=>{reserveBtn.classList.remove('done');reserveBtn.disabled=false;
+      reserveBtn.innerHTML='<span>Reservar mesa</span>';reserveStatus.textContent=''},1600)},
+    reduced?200:1200)};
+
+/* 19: arrasta pra confirmar. Thumb grudado 1:1, clamp dentro do track,
+   soltar antes de ~85% volta e nada acontece. Teclado confirma também. */
+const slide=$('#slideConfirm'),thumb=$('#slideThumb'),slideFill=$('#slideFill'),
+  slideLabel=$('#slideLabel'),slideStatus=$('#slideStatus');
+let slideDone=false,slideDrag=null;
+function slideMax(){return slide.clientWidth-60} /* 52 thumb + 4+4 inset */
+function slideSet(x){const max=slideMax(),cx=Math.max(0,Math.min(max,x));
+  thumb.style.transform=`translateX(${cx}px)`;
+  slideFill.style.transform=`scaleX(${max?cx/max:0})`;
+  slideLabel.style.opacity=1-(max?cx/max:0)*.85;return cx}
+function slideComplete(){if(slideDone)return;slideDone=true;
+  thumb.style.transition='transform .3s var(--spring)';slideSet(slideMax());
+  slide.classList.add('done');slideLabel.textContent='Check-in confirmado ✓';
+  slideLabel.style.opacity=1;thumb.textContent='✓';
+  slideStatus.textContent='Check-in confirmado (exemplo).';
+  if(navigator.vibrate)navigator.vibrate(10);
+  setTimeout(()=>{slideDone=false;slide.classList.remove('done');
+    slideLabel.textContent='Arraste pra confirmar';thumb.textContent='→';
+    slideSet(0);slideStatus.textContent='';
+    setTimeout(()=>thumb.style.transition='',320)},1800)}
+thumb.addEventListener('pointerdown',e=>{if(slideDone)return;
+  slideDrag={startX:e.clientX,from:thumb.getBoundingClientRect().left-slide.getBoundingClientRect().left-4};
+  slide.classList.add('dragging');thumb.style.transition='';
+  try{thumb.setPointerCapture(e.pointerId)}catch(_){}});
+thumb.addEventListener('pointermove',e=>{if(!slideDrag)return;
+  slideSet(slideDrag.from+(e.clientX-slideDrag.startX))});
+function slideRelease(){if(!slideDrag)return;slideDrag=null;slide.classList.remove('dragging');
+  const x=thumb.getBoundingClientRect().left-slide.getBoundingClientRect().left-4;
+  if(x>=slideMax()*.85)slideComplete();
+  else{thumb.style.transition='transform .35s var(--spring)';slideSet(0);
+    slideFill.style.transition='transform .35s var(--spring)';
+    setTimeout(()=>{thumb.style.transition='';slideFill.style.transition=''},360)}}
+thumb.addEventListener('pointerup',slideRelease);
+thumb.addEventListener('pointercancel',slideRelease);
+thumb.addEventListener('keydown',e=>{
+  if(['Enter',' ','ArrowRight','End'].includes(e.key)){e.preventDefault();slideComplete()}});
+thumb.addEventListener('click',e=>e.preventDefault());
+
+/* 20: treme uma vez no erro, erro escrito e anunciado junto */
+const otpInputs=$$('#otp input'),otpError=$('#otpError');
+otpInputs.forEach((inp,i)=>{inp.addEventListener('input',()=>{
+    inp.value=inp.value.replace(/\D/g,'').slice(0,1);
+    inp.removeAttribute('aria-invalid');otpError.textContent='';
+    if(inp.value&&i<5)otpInputs[i+1].focus()});
+  inp.addEventListener('keydown',e=>{
+    if(e.key==='Backspace'&&!inp.value&&i>0)otpInputs[i-1].focus()})});
+$('#otpBtn').onclick=()=>{const code=otpInputs.map(i=>i.value).join('');
+  if(code==='123456'){otpError.textContent='';otpError.style.color='var(--accent)';
+    otpError.textContent='Código certo (exemplo).';return}
+  otpError.style.color='';otpInputs.forEach(i=>i.setAttribute('aria-invalid','true'));
+  otpError.textContent='Código errado. Confere e tenta de novo.';
+  const box=$('#otp');box.classList.remove('shake');void box.offsetWidth;
+  if(!reduced)box.classList.add('shake');
+  otpInputs.forEach(i=>i.value='');otpInputs[0].focus()};
+
+/* 21: copiado por 1 segundo, só em sucesso real */
+const copyBtn=$('#copyBtn'),copyLabel=$('#copyLabel'),copyStatus=$('#copyStatus');
+let copyTimer=0;
+copyBtn.onclick=async()=>{clearTimeout(copyTimer);
+  const text=$('#copyCode').textContent.trim();let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true}catch(_){
+    const ta=document.createElement('textarea');ta.value=text;
+    ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);
+    ta.select();try{ok=document.execCommand('copy')}catch(_){}ta.remove()}
+  if(ok){copyBtn.classList.add('done');copyLabel.textContent='Copiado!';
+    copyStatus.textContent='Código copiado.'}
+  else{copyLabel.textContent='Não copiou';copyStatus.textContent='A cópia falhou. Seleciona o código e copia na mão.'}
+  copyTimer=setTimeout(()=>{copyBtn.classList.remove('done');
+    copyLabel.textContent='Copiar código';copyStatus.textContent=''},1000)};
+
+/* 22: cinza que explica. Alcançável por toque e teclado, diz o que falta
+   e leva o foco pro campo. Válido, vira botão normal. */
+const fName=$('#fName'),fEmail=$('#fEmail'),continueBtn=$('#continueBtn'),
+  continueReason=$('#continueReason');
+function missing(){if(!fName.value.trim())return{el:fName,msg:'Falta preencher o nome pra continuar.'};
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(fEmail.value.trim()))
+    return{el:fEmail,msg:'Falta preencher o e-mail pra continuar.'};return null}
+function syncContinue(){const m=missing();
+  continueBtn.setAttribute('aria-disabled',!!m);
+  [fName,fEmail].forEach(el=>el.classList.toggle('missing',!!m&&m.el===el&&continueReason.textContent!==''))}
+[fName,fEmail].forEach(el=>el.addEventListener('input',()=>{continueReason.textContent='';syncContinue()}));
+$('#signupForm').addEventListener('submit',e=>{e.preventDefault();const m=missing();
+  if(m){continueReason.textContent=m.msg;syncContinue();m.el.focus();return}
+  continueReason.textContent='Conta criada (exemplo).'});
+continueBtn.addEventListener('mouseenter',()=>{const m=missing();
+  if(m)continueReason.textContent=m.msg});
+syncContinue();
+
+/* 23: mais que abre 3 ações, Esc fecha e devolve o foco */
+const dialStage=$('#dialStage'),dialFab=$('#dialFab'),dialStatus=$('#dialStatus');
+function setDial(open){dialStage.classList.toggle('open',open);
+  dialFab.setAttribute('aria-expanded',open);
+  dialFab.setAttribute('aria-label',open?'Fechar ações de criação':'Criar novo');
+  $$('#dialActions button').forEach(b=>b.tabIndex=open?0:-1);
+  if(!open)dialFab.focus()}
+dialFab.onclick=()=>setDial(!dialStage.classList.contains('open'));
+$('#dialScrim').onclick=()=>setDial(false);
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&dialStage.classList.contains('open'))setDial(false)});
+$$('#dialActions button').forEach(b=>{b.tabIndex=-1;b.onclick=()=>{
+  dialStatus.textContent=b.textContent+' nova (exemplo).';setDial(false)}});
+
+/* 24: cresce na próxima tela, voltar refaz o caminho */
+const growCard=$('#growCard'),growBtn=$('#growBtn');
+growBtn.onclick=()=>{const open=growCard.classList.toggle('open');
+  growBtn.setAttribute('aria-expanded',open);
+  growBtn.textContent=open?'Voltar':'Ver quartos'};
+
+/* 25: vidro sobre mídia, blur + saturação + borda + brilho, sem refração */
+const glassBtn=$('#glassBtn'),glassStatus=$('#glassStatus');
+glassBtn.onclick=()=>{const on=glassBtn.getAttribute('aria-pressed')!=='true';
+  glassBtn.setAttribute('aria-pressed',on);glassBtn.textContent=on?'❚❚':'▶';
+  glassBtn.setAttribute('aria-label',(on?'Pausar ':'Tocar ')+'Oceano ao amanhecer');
+  glassStatus.textContent=on?'Tocando (exemplo).':'Pausado.'};
 </script>
 </body>
 </html>
