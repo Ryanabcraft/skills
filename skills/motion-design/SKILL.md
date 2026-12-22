@@ -1,6 +1,6 @@
 ---
 name: motion-design
-description: Professional motion graphics and motion design for video (MP4) and animated interfaces: director's brief, beat grid, storyboard, easing and springs, kinetic type, choreography, sound sync, deterministic render, and frame QA. Use when making a motion graphics video, logo animation, product film, social clip, animated explainer, or judging whether animation looks professional.
+description: "Professional motion graphics and motion design for video (MP4) and animated interfaces: director's brief, beat grid, storyboard, easing and springs, kinetic type, choreography, sound sync, deterministic render, and frame QA. Use when making a motion graphics video, logo animation, product film, social clip, animated explainer, or judging whether animation looks professional."
 ---
 
 # Motion Design
