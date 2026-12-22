@@ -8,19 +8,35 @@ As skills são escritas em inglês. Este README tem versão em português també
 
 ## Instalar
 
-Todas as skills:
+Um comando só. Ele detecta os agentes da tua máquina (Claude Code, OpenCode, Codex, Cursor e outros) e instala todas as skills em todos eles. Nada pra selecionar.
+
+Linux, macOS, Termux:
 
 ```sh
-npx skills@latest add Ryanabcraft/skills
+curl -fsSL https://raw.githubusercontent.com/Ryanabcraft/skills/main/install.sh -o install.sh && sh install.sh
 ```
 
-Uma só:
+Windows (PowerShell):
+
+```powershell
+irm https://raw.githubusercontent.com/Ryanabcraft/skills/main/install.ps1 -OutFile install.ps1; powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+Ele pergunta uma coisa só: global (padrão, todo projeto) ou projeto (só esta pasta). Enter é global. Pula a pergunta com `sh install.sh --global`, `sh install.sh --project` ou `sh install.sh --yes`.
+
+Atualizar: roda de novo. Sempre instala a versão mais nova, skill nova incluída.
 
 ```sh
-npx skills@latest add Ryanabcraft/skills --skill=frontend-design
+sh install.sh --update
 ```
 
-O instalador detecta os agentes da máquina. Use `--agent '*'` para instalar em todos.
+Sem Node.js? O instalador baixa as skills direto.
+
+Prefere a CLI skills na mão? Todas as skills, global, sem menu, pros agentes que ela detectar:
+
+```sh
+npx -y skills@latest add Ryanabcraft/skills -g --skill '*' -y
+```
 
 ## Skills
 
