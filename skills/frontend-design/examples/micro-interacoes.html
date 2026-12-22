@@ -10,6 +10,62 @@
   if(t!=='dark'&&t!=='light'){var m=document.cookie.match(/(?:^|; )fd-examples-theme=(dark|light)/);t=m?m[1]:null}
   if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
   document.documentElement.dataset.theme=t}catch(e){}})();
+
+/* 17: segurar e arrastar pra rolar + embalo. Mouse/caneta no custom,
+   toque continua nativo. Limiar clique x arrastar ~5px: arrastou,
+   o clique do fim é suprimido uma vez e nenhuma aba ativa. */
+function dragScroll(el,inner,onScroll){
+  let down=false,dragged=false,startX=0,startScroll=0,hist=[],raf=0,over=0;
+  el.querySelectorAll('a,img').forEach(n=>n.draggable=false);
+  el.addEventListener('dragstart',e=>e.preventDefault());
+  function setOver(v){over=v;if(inner)inner.style.transform=v?`translateX(${v}px)`:''}
+  function glide(v){ /* embalo: desaceleração ~0.998/ms, agarra de novo interrompe */
+    if(reduced||Math.abs(v)<0.02)return;let last=performance.now();
+    (function step(t){const dt=Math.min(50,t-last);last=t;
+      el.scrollLeft-=v*dt;v*=Math.pow(0.998,dt);
+      if(Math.abs(v)>0.02&&el.scrollLeft>0&&el.scrollLeft<el.scrollWidth-el.clientWidth)
+        raf=requestAnimationFrame(step);onScroll&&onScroll()})(last)}
+  el.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='touch')return; /* toque: rolagem nativa, sem brigar */
+    cancelAnimationFrame(raf);down=true;dragged=false;
+    startX=e.clientX;startScroll=el.scrollLeft;hist=[[e.clientX,performance.now()]];
+    el.setPointerCapture(e.pointerId)});
+  el.addEventListener('pointermove',e=>{
+    if(!down)return;const dx=e.clientX-startX;
+    if(!dragged&&Math.abs(dx)>5){dragged=true;el.classList.add('dragging')}
+    if(!dragged)return;
+    const target=startScroll-dx,max=el.scrollWidth-el.clientWidth;
+    if(target<0)setOver(-target*0.35),el.scrollLeft=0;          /* elástico nas bordas */
+    else if(target>max)setOver(-(target-max)*0.35),el.scrollLeft=max;
+    else setOver(0),el.scrollLeft=target;                       /* 1:1 grudado */
+    const now=performance.now();hist.push([e.clientX,now]);
+    hist=hist.filter(h=>now-h[1]<100);onScroll&&onScroll()});
+  function release(){
+    if(!down)return;down=false;el.classList.remove('dragging');
+    if(over){const from=over,t0=performance.now(); /* volta elástica pra borda */
+      (function back(t){const p=reduced?1:Math.min(1,(t-t0)/260);
+        setOver(from*(1-p)*(1-p));if(p<1)raf=requestAnimationFrame(back)})(t0)}
+    if(dragged){
+      const [x0,t0]=hist[0],[x1,t1]=hist[hist.length-1];
+      glide(t1>t0?(x1-x0)/(t1-t0):0);
+      el.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()},
+        {capture:true,once:true}); /* arrastar nunca ativa a aba debaixo */
+    }}
+  el.addEventListener('pointerup',release);
+  el.addEventListener('pointercancel',release);
+}
+const dragStrip=$('#dragStrip'),dragWrap=$('#dragWrap'),dragStatus=$('#dragStatus');
+function dragFades(){const max=dragStrip.scrollWidth-dragStrip.clientWidth;
+  dragWrap.classList.toggle('can-left',dragStrip.scrollLeft>4);
+  dragWrap.classList.toggle('can-right',dragStrip.scrollLeft<max-4)}
+dragScroll(dragStrip,$('#dragTrack'),dragFades);
+dragStrip.addEventListener('scroll',dragFades,{passive:true});
+addEventListener('resize',dragFades);dragFades();
+$$('#dragTrack button').forEach(btn=>btn.onclick=()=>{
+  $$('#dragTrack button').forEach(b=>b.setAttribute('aria-selected',b===btn));
+  dragStatus.textContent='Selecionado: '+btn.textContent;
+  dragStrip.scrollTo({left:Math.max(0,btn.offsetLeft-16),behavior:reduced?'auto':'smooth'})});
+dragScroll($('.bar nav'),null,null); /* nav da barra também arrasta */
 </script>
 <style>
   /* Tokens: toda cor sai daqui, nos dois temas. Nada de cor solta em seção. */
@@ -18,12 +74,14 @@
     --border:#dddcd6;--accent:#0a7d4f;--accent-ink:#fff;--danger:#b91c1c;--danger-bg:#fff5f5;
     --sky-a:#7fd4f2;--sky-b:#dff6fd;--sun:#ffd23f;--cloud:#fff;
     --shadow:0 12px 32px rgb(0 0 0/.14);--ease:cubic-bezier(.22,1,.36,1);
+    --scroll-thumb:rgb(22 22 22/.28);--scroll-thumb-hover:rgb(22 22 22/.45);
     --spring:cubic-bezier(.34,1.56,.64,1);color-scheme:light}
   [data-theme="dark"]{
     --bg:#101418;--surface:#1a2027;--surface-2:#242c35;--text:#eef2f5;--muted:#a7b3bc;
     --border:#2e3944;--accent:#2fbf82;--accent-ink:#06281a;--danger:#ff8a8a;--danger-bg:#2b1719;
     --sky-a:#0b1e3a;--sky-b:#1d3a63;--sun:#f4f1de;--cloud:#33507e;
-    --shadow:0 12px 32px rgb(0 0 0/.5);color-scheme:dark}
+    --shadow:0 12px 32px rgb(0 0 0/.5);color-scheme:dark;
+    --scroll-thumb:rgb(238 242 245/.3);--scroll-thumb-hover:rgb(238 242 245/.5)}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{font-family:system-ui,sans-serif;margin:0;background:var(--bg);color:var(--text);line-height:1.5}
   button{font:inherit;cursor:pointer;color:inherit;user-select:none}
@@ -185,6 +243,48 @@
     transition:width .9s var(--ease)}
   .bar-row .val{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
 
+
+  /* 17: scrollbar fina estilo Apple, overlay, nos tokens dos dois temas.
+     Página e áreas internas (menu, modal, código, tabela). Nunca a barra
+     grossa cinza padrão, nunca barra clara no tema escuro. */
+  html{scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) transparent}
+  *{scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) transparent}
+  ::-webkit-scrollbar{width:9px;height:9px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:var(--scroll-thumb);border-radius:999px;
+    border:2px solid transparent;background-clip:padding-box}
+  ::-webkit-scrollbar-thumb:hover{background:var(--scroll-thumb-hover);
+    border:2px solid transparent;background-clip:padding-box}
+  /* faixa de abas/nav esconde a barra e usa arrastar + fade na borda */
+  .tabs,.bar nav,.drag-strip{scrollbar-width:none}
+  .tabs::-webkit-scrollbar,.bar nav::-webkit-scrollbar,
+  .drag-strip::-webkit-scrollbar{display:none}
+
+  /* 17: segurar e arrastar pra rolar. Cursor grab/grabbing, fade na borda
+     que ainda tem conteúdo, item espiando cortado. */
+  .drag-wrap{position:relative}
+  .drag-wrap::before,.drag-wrap::after{content:"";position:absolute;top:0;bottom:0;
+    width:36px;z-index:2;pointer-events:none;opacity:0;transition:opacity .2s}
+  .drag-wrap::before{left:0;background:linear-gradient(90deg,var(--surface),transparent)}
+  .drag-wrap::after{right:0;background:linear-gradient(-90deg,var(--surface),transparent)}
+  .drag-wrap.can-left::before,.drag-wrap.can-right::after{opacity:1}
+  .drag-strip{overflow-x:auto;cursor:grab;touch-action:pan-x pan-y;
+    -webkit-overflow-scrolling:touch}
+  .drag-strip.dragging{cursor:grabbing;user-select:none}
+  .drag-strip.dragging *{pointer-events:none}
+  .drag-track{display:flex;gap:8px;width:max-content;padding:4px}
+  .drag-track button{flex:none;min-height:44px;padding:10px 18px;border-radius:999px;
+    border:1px solid var(--border);background:var(--surface-2);font-weight:600;
+    transition:background .18s var(--ease),color .18s var(--ease)}
+  .drag-track button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);
+    border-color:transparent}
+  .bar nav{cursor:grab}
+  .bar nav.dragging{cursor:grabbing;user-select:none}
+  /* área interna com a barra fina visível (código/tabela/menu) */
+  .scroll-box{margin-top:14px;max-height:120px;overflow:auto;border:1px solid var(--border);
+    border-radius:12px;padding:12px 16px;background:var(--surface-2);
+    font-family:ui-monospace,monospace;font-size:13px;white-space:pre}
+
   @media (max-width:560px){.bar .brand{display:none}}
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -196,9 +296,9 @@
 <!-- 13: uma barra só, marca + seções + tema juntos -->
 <header class="bar">
   <span class="brand">Exemplos</span>
-  <nav aria-label="Seções">
+  <nav aria-label="Seções" data-drag-scroll>
     <a href="#micro">Micro</a><a href="#accordion">Accordion</a><a href="#dropdown">Dropdown</a>
-    <a href="#abas">Abas</a><a href="#numeros">Números</a>
+    <a href="#abas">Abas</a><a href="#numeros">Números</a><a href="#arrastar">Arrastar</a>
   </nav>
   <span class="theme-label" id="themeLabel">dia</span>
   <button class="sky-toggle" id="themeToggle" role="switch" aria-checked="false" aria-label="Tema escuro">
@@ -296,6 +396,31 @@
     <div class="bar-row"><span>2021</span><div class="track"><div class="fill" data-w="12"></div></div><span class="val">9,4 bi</span></div>
     <div class="bar-row"><span>2024</span><div class="track"><div class="fill" data-w="80"></div></div><span class="val">63,5 bi</span></div>
     <div class="bar-row"><span>2025</span><div class="track"><div class="fill" data-w="100"></div></div><span class="val">79,8 bi</span></div>
+  </section>
+
+  <section id="arrastar"><h2>17. Segurar e arrastar + scrollbar fina</h2>
+    <p class="note">Segura com o mouse e arrasta a faixa: anda grudado no ponto, solta com embalo e arrastar por cima das abas não ativa nenhuma. Clique curto ativa. A barra da página e a da caixa de código são finas, arredondadas e nos dois temas.</p>
+    <div class="drag-wrap" id="dragWrap">
+      <div class="drag-strip" id="dragStrip" data-drag-scroll role="tablist" aria-label="Categorias">
+        <div class="drag-track" id="dragTrack">
+          <button role="tab" aria-selected="true">Início</button><button role="tab" aria-selected="false">História</button>
+          <button role="tab" aria-selected="false">Recursos</button><button role="tab" aria-selected="false">Preços</button>
+          <button role="tab" aria-selected="false">Depoimentos</button><button role="tab" aria-selected="false">Perguntas</button>
+          <button role="tab" aria-selected="false">Suporte</button><button role="tab" aria-selected="false">Comunidade</button>
+          <button role="tab" aria-selected="false">Blog</button><button role="tab" aria-selected="false">Contato</button>
+        </div>
+      </div>
+    </div>
+    <p class="note" id="dragStatus" aria-live="polite" style="margin:12px 0 0">Selecionado: Início</p>
+    <div class="scroll-box" tabindex="0" aria-label="Código de exemplo com rolagem">const faixa = document.querySelector('.drag-strip');
+faixa.addEventListener('pointerdown', segurar);
+faixa.addEventListener('pointermove', arrastar); // 1:1, grudado
+faixa.addEventListener('pointerup', soltar);     // embalo ao soltar
+// clique curto ativa a aba, arrastar nunca ativa
+// scrollbar fina nos tokens, claro e escuro
+// linha extra pra rolar dentro da caixa
+// linha extra pra rolar dentro da caixa
+// linha extra pra rolar dentro da caixa</div>
   </section>
 </main>
 <script>
