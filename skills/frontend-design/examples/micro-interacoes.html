@@ -92,11 +92,13 @@
      a pill no segmento. Clique curto e teclado continuam. */
   .tabs{position:relative;display:flex;width:min(440px,100%);background:var(--surface-2);
     border-radius:999px;padding:4px;cursor:grab;touch-action:pan-y;user-select:none}
+  /* pill sem transition CSS: quem anima é o JS, clampando a borda a cada
+     frame. Transition com overshoot empurraria a pill pra fora do track
+     ao encaixar no primeiro/último segmento. */
   .tabs .pill{position:absolute;top:4px;bottom:4px;left:0;background:var(--surface);border-radius:999px;
-    box-shadow:0 1px 4px rgb(0 0 0/.2);pointer-events:none;
-    transition:transform .36s cubic-bezier(.34,1.3,.64,1),width .36s var(--ease)}
+    box-shadow:0 1px 4px rgb(0 0 0/.2);pointer-events:none}
   .tabs.drag-selecting{cursor:grabbing}
-  .tabs.drag-selecting .pill{transition:width .18s var(--ease);box-shadow:0 4px 14px rgb(0 0 0/.25)}
+  .tabs.drag-selecting .pill{box-shadow:0 4px 14px rgb(0 0 0/.25)}
   .tabs.drag-selecting button{pointer-events:none}
   .tabs button{position:relative;flex:1 1 0;border:0;background:none;padding:10px 8px;border-radius:999px;
     min-height:44px;cursor:inherit;transition:color .2s}
@@ -418,12 +420,44 @@ function slidingTabs(pill,tabs,onPick){
   const bar=pill.parentElement;
   let current=tabs.findIndex(b=>b.getAttribute('aria-selected')==='true');
   if(current<0)current=0;
-  function place(btn){pill.style.width=btn.offsetWidth+'px';
-    pill.style.transform=`translateX(${btn.offsetLeft}px)`}
+  /* Contenção dura, estilo Apple: a pill fica SEMPRE dentro do track, com
+     o padding interno (inset) dos dois lados, em todo frame: arrastando
+     além do primeiro/último segmento, com a largura mudando (morph),
+     no snap com overshoot, no clique e no resize. Clampar só o centro
+     nos centros dos segmentos das pontas não basta: com a pill mais
+     larga que o segmento da ponta, a borda vaza. O clamp é pela borda,
+     recalculado com a largura atual a cada frame:
+     inset <= left e left + largura <= larguraDoTrack - inset. */
+  const inset=()=>parseFloat(getComputedStyle(bar).paddingLeft)||0;
+  const clampLeft=(left,w)=>{const p=inset(),max=bar.offsetWidth-p-w;
+    return Math.max(p,Math.min(Math.max(p,max),left))};
+  const fitW=w=>Math.min(w,Math.max(0,bar.offsetWidth-2*inset()));
+  function apply(left,w){w=fitW(w);
+    pill.style.width=w+'px';
+    pill.style.transform=`translateX(${clampLeft(left,w)}px)`;
+    return w}
+  let raf=0;
+  function place(btn){cancelAnimationFrame(raf);raf=0;
+    apply(btn.offsetLeft,btn.offsetWidth)}
+  /* snap/clique animado no JS: o overshoot elástico existe, mas cada
+     frame passa pelo clamp, então a borda nunca sai do inset. */
+  function animateTo(btn){cancelAnimationFrame(raf);
+    if(reduced){place(btn);return}
+    const r0=pill.getBoundingClientRect(),rb=bar.getBoundingClientRect();
+    const fromL=r0.left-rb.left,fromW=r0.width;
+    const toW=fitW(btn.offsetWidth),toL=clampLeft(btn.offsetLeft,toW);
+    const t0=performance.now(),dur=360;
+    const ease=t=>{const c=1.2;return 1+ (c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+    const step=now=>{const t=Math.min(1,(now-t0)/dur),e=ease(t);
+      apply(fromL+(toL-fromL)*e,fromW+(toW-fromW)*e);
+      raf=t<1?requestAnimationFrame(step):0};
+    raf=requestAnimationFrame(step)}
   function setSelected(i,notify,viaDrag){const changed=i!==current;current=i;
     tabs.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
     if(notify&&changed&&onPick)onPick(i,tabs[i],viaDrag)}
-  function select(i,notify=true,viaDrag=false){setSelected(i,notify,viaDrag);place(tabs[i])}
+  function select(i,notify=true,viaDrag=false,instant=false){
+    setSelected(i,notify,viaDrag);
+    if(instant)place(tabs[i]);else animateTo(tabs[i])}
   tabs.forEach((b,i)=>{b.onclick=()=>select(i);
     b.addEventListener('keydown',e=>{let j=null;
       if(e.key==='ArrowRight')j=(i+1)%tabs.length;
@@ -432,19 +466,28 @@ function slidingTabs(pill,tabs,onPick){
       if(e.key==='End')j=tabs.length-1;
       if(j!==null){e.preventDefault();tabs[j].focus();select(j)}})});
   /* drag-selection: mouse, caneta e toque (touch-action:pan-y deixa a
-     página rolar na vertical). A pill segue o centro do ponteiro,
-     limitada aos centros do primeiro/último segmento. */
+     página rolar na vertical). O ponteiro pode ir além do track; a pill
+     não: o centro desejado é limitado pelas bordas com a largura atual,
+     e a resistência nas pontas é só a pill parar no inset (sem vazar). */
   let down=false,dragging=false,startX=0,from=current,hist=[];
+  let dragCenter=0,dragW=0,dragRaf=0;
   const center=b=>b.offsetLeft+b.offsetWidth/2;
   function nearest(x){let best=0,bd=1e9;
     tabs.forEach((b,i)=>{const d=Math.abs(center(b)-x);if(d<bd){bd=d;best=i}});return best}
+  function dragFrame(){if(!dragging){dragRaf=0;return}
+    const selX=Math.max(center(tabs[0]),
+      Math.min(center(tabs[tabs.length-1]),dragCenter));
+    const nearIdx=nearest(selX),near=tabs[nearIdx];
+    dragW=reduced?fitW(near.offsetWidth):dragW+(fitW(near.offsetWidth)-dragW)*.35; /* morph da largura */
+    if(Math.abs(fitW(near.offsetWidth)-dragW)<.5)dragW=fitW(near.offsetWidth);
+    apply(dragCenter-dragW/2,dragW); /* clamp pela borda, todo frame */
+    if(nearIdx!==current)setSelected(nearIdx,true,true); /* painel ao vivo */
+    dragRaf=requestAnimationFrame(dragFrame)}
   function follow(clientX){const r=bar.getBoundingClientRect();
-    const x=Math.max(center(tabs[0]),Math.min(center(tabs[tabs.length-1]),clientX-r.left));
-    const nearIdx=nearest(x),near=tabs[nearIdx];
-    pill.style.width=near.offsetWidth+'px'; /* largura vira a do segmento */
-    pill.style.transform=`translateX(${x-near.offsetWidth/2}px)`;
-    if(nearIdx!==current)setSelected(nearIdx,true,true); /* painel troca ao vivo */
-    return x}
+    dragCenter=clientX-r.left;
+    if(!dragRaf){dragW=pill.getBoundingClientRect().width;
+      cancelAnimationFrame(raf);raf=0;
+      dragRaf=requestAnimationFrame(dragFrame)}}
   bar.addEventListener('pointerdown',e=>{if(e.button>0)return;
     down=true;dragging=false;from=current;startX=e.clientX;
     hist=[[e.clientX,performance.now()]];try{bar.setPointerCapture(e.pointerId)}catch(_){}});
@@ -456,9 +499,9 @@ function slidingTabs(pill,tabs,onPick){
     const now=performance.now();hist.push([e.clientX,now]);
     hist=hist.filter(h=>now-h[1]<100)});
   function release(cancelled){if(!down)return;down=false;
-    pill.getBoundingClientRect(); /* fixa a posição atual: snap parte dela */
     bar.classList.remove('drag-selecting');
     if(!dragging)return; /* clique curto: o click normal seleciona */
+    dragging=false;cancelAnimationFrame(dragRaf);dragRaf=0;
     bar.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation()},
       {capture:true,once:true}); /* arrastar não dispara clique no fim */
     if(cancelled){select(from,true,true);return} /* cancelou: volta seleção e painel */
@@ -468,8 +511,10 @@ function slidingTabs(pill,tabs,onPick){
     select(nearest(projected-bar.getBoundingClientRect().left),true,true)} /* soltar só encaixa */
   bar.addEventListener('pointerup',()=>release(false));
   bar.addEventListener('pointercancel',()=>release(true));
-  select(current,false);
+  select(current,false,false,true);
   addEventListener('resize',()=>{if(!dragging)place(tabs[current])});
+  /* resize no meio do drag/snap: o dragFrame/animateTo recalcula o clamp
+     com a largura nova do track a cada frame, a pill nunca fica fora. */
   return select}
 const periods=[['Dia','O painel do dia, trocado ao vivo ainda com o dedo na pill.'],
   ['Semana','O painel da semana entra assim que a pill passa pelo botão.'],
