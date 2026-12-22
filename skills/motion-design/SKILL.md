@@ -1,6 +1,6 @@
 ---
 name: motion-design
-description: "Code-rendered motion graphics and motion design for video (MP4) and animated interfaces, in the style of the viral Opus 5.5 showreels: one HTML file, seek(t) as a pure function of time, closed-form springs, beat grid, one-shape UI morphs, kinetic type, subframe motion blur, headless-browser frame capture, FFmpeg encode, contact-sheet critique. Use when making a motion graphics video, showreel, logo animation, product launch film, social clip, animated explainer, UI morph loop, or judging whether animation looks professional."
+description: "Code-rendered motion graphics and motion design for video (MP4) and animated interfaces, in the style of the viral Opus 5.5 showreels: one HTML file, seek(t) as a pure function of time, closed-form springs, beat grid, one-shape UI morphs, fluid overlapping choreography, kinetic type, subframe motion blur, headless-browser frame capture, FFmpeg encode, contact-sheet critique. Use when making a motion graphics video, showreel, logo animation, product launch film, social clip, animated explainer, UI morph loop, or judging whether animation looks professional."
 ---
 
 # Motion Design
@@ -151,6 +151,7 @@ Rules that make it feel right:
 
 ## 5. Choreography, type, and composition
 
+- Overlap exits and entrances, always: the next card, line of type, or scene starts entering while the previous is still leaving. No dead gap, no hard cut where a morph preserves identity, no settle-then-next. A scene that fully settles, pauses, then cuts reads dead. Overlap is the fluid signature: outgoing slides/blurs/scales away as incoming rises into the same space, shared elements carry across, background texture persists so scenes feel like one space, not slides.
 - One hero action at a time. Elements enter in hierarchy order, staggered, never everything fading in together. Everything-at-once is the amateur tell. Stagger by distributing a fixed total duration across elements; do not let each added element extend the sequence, and verify each still registers.
 - Animate the important thing more than everything around it. Blur, transparency, and lower contrast push secondary material back; contrast, sharpness, and motion pull attention forward. Peripheral motion attracts disproportionate attention: keep sustained important content near the center, slightly below the natural sightline; large moving objects get more translucent and lower contrast.
 - Move the composition between shots (left, right, center, scale change) so each moment is a new shot, not a static slide with things wiggling. Negative space and a plain background make type and illustration pop. Dot-grids, hairline rules, and data-viz fields are the showreel texture of this style; use them as structure, not decoration.
@@ -187,7 +188,7 @@ json.dump({"bpm": float(np.atleast_1d(tempo)[0]), "beats": beats,
 - Cue list: every SFX written in the timing chart with its beat and peak time before mixing. Mix to about -14 LUFS (`ffmpeg -i mix.wav -af loudnorm=I=-14:TP=-1.5:LRA=11 out/audio.m4a`), then mux: `ffmpeg -i out/silent.mp4 -i out/audio.m4a -c:v copy -c:a aac -shortest -movflags +faststart out/final.mp4`.
 - Voice, when used, is soft, human, well paced, aligned with animation, never fighting it. Flat generic AI voiceover kills perceived quality. The piece must still read muted, because most feeds autoplay muted; captions for any spoken words; important information never depends on motion or sound alone.
 
-## 7. Three executable templates
+## 7. Four executable templates
 
 Pick the template in the brief. Each has a timing chart; fill the chart with the real subject before coding. Durations are integral beats: 128 BPM x 32 beats = 15.0s; 120 BPM x 28 beats (7 bars) = 14.0s; 120 BPM x 40 beats = 20.0s.
 
@@ -243,6 +244,40 @@ Genre: showreel energy, real product. 15-20s (120 BPM, 30-40 beats), format per 
 
 Longer films (30s+): write a director's brief first (film in one line, references, look with banned looks, beat sheet with payoff every 3-5s, workflow gates, deliverables), split chapters only after a shared animation guide exists so every part codes in the same style.
 
+### D. Brand film with fluid overlapping choreography (worked example in repo)
+
+Genre: an 18s product/brand film where cards and kinetic text flow into each
+other, one thing leaving while the next already enters. Worked example shipped
+with this skill: `examples/motion-design/strava-motion-example.mp4` with
+`strava-motion-contact-sheet.png` and `strava-motion-timing-chart.md` (repo
+root `examples/motion-design/`). Study its choreography, never its palette or
+branding: the accent color is the subject's own identity, orange there is only
+that subject's accent, never a default, and its full-frame color flood is an
+optional example-specific transition, not a core rule. Never reuse a
+reference brand's logo, name, copy, or assets unless the user owns the rights.
+
+Structure (18s, adapt beats to the track): logo mark draws on over one
+continuous textured ground; kinetic claim lines replace each other with
+overlap, accent underline/pill drawing under the key word in the subject's
+color; product in action (path/route draws itself, camera follows, HUD
+numbers count fluidly, markers pop as the line reaches them); social-proof
+card floats in while the previous scene is still leaving, like count pops;
+leaderboard/list rows FLIP-reorder with the hero row highlighted, one
+celebration burst at the climax only; data grid/heatmap fills with a fluid
+total, then its cells gather and morph into the logo; end card lockup +
+tagline held clean.
+
+Build rules: every transition is a morph, slide, scale, or camera move with
+overlapping exit/entrance windows in the timing chart (write both windows;
+incoming starts before outgoing ends); cards float with depth and arrive from
+shared elements, never pop from nothing; every number is one interpolated
+value counting fluidly, tabular, never teleporting in steps; text lines enter
+with blur resolving plus underline draw, exit sliding/blurring as the next
+line enters; celebration rationed to the single climax; final hold is
+stillness after motion. Gate addition: sample frames mid-transition and
+confirm outgoing and incoming coexist; a settled empty gap between scenes
+fails.
+
 ## 8. Render, motion blur, and finish
 
 - Subframe motion blur is not optional for fast motion: render SUB steps per output frame and blend. Default SUB=4 at 60fps for UI morphs (render.mjs above, `tmix` then keep 1 in SUB). Fast kinetic type may need up to 8-10 averaged subframes; 5 can show stepped ghosting on the fastest moves. Check a strip of frames around the fastest moment; if ghosts step, raise SUB. Slow premium pieces can use SUB=2. State SUB in the render contract.
@@ -261,7 +296,7 @@ These bans apply in the brief, the templates, the critique scoring, and the gate
 1. Centered title on a gradient with everything fading in. This is the exact failure professional work is defined against.
 2. Corner labels, frame borders, and HUD clutter that exists to look technical. A minimal timecode in a showreel is a deliberate signature; decorative labels are banned.
 3. Glow on UI, gradients on UI chrome, generic particle bursts, mismatched icon strokes.
-4. Bouncy easing on UI, dead time (a beat with nothing happening), template look, same entrance for every element, no stagger, no hierarchy order.
+4. Bouncy easing on UI, dead time (a beat with nothing happening, a settled gap between scenes, settle-then-next instead of overlapping exit/entrance), template look, same entrance for every element, no stagger, no hierarchy order.
 5. Invented UI, invented numbers, invented screens, invented testimonials, default model palette and type because no brand was supplied.
 6. Over-animation: effects competing with the message. A different effect on every element. Clarity is the design principle, especially for complex or regulated topics.
 7. Text walls, small type, no read-time holds, type illegible at phone size.
@@ -292,7 +327,7 @@ Never present a first render. Never waste a full render before stills pass. The 
    - `ffmpeg -i out/final.mp4 -vf "fps=2,scale=270:-1,tile=6x5" -frames:v 1 out/contact.png` (from a render) or the same tiling from seek() stills before it.
    - `ffmpeg -i out/final.mp4 -vf "fps=1,scale=360:-1,tile=5x3" -frames:v 1 out/phone.png`
    - `ffmpeg -ss 4.1 -i out/final.mp4 -vf "scale=320:-1,tile=12x1" -frames:v 1 out/strip.png` (adjust the timestamp to the fast moment)
-3. Score 1-10, in writing: hook in first 2s, hierarchy, type legibility at phone size, choreography/variety (new thing every 2-4s or state every 1-2 beats), easing/spring feel, transitions, brand accuracy, sound sync, comfort, ending/signature. Hunt specifically for ban-list violations, overlapping text during swaps, sliding instead of springing, blurry scaled text, dead beats, loop-seam stutter.
+3. Score 1-10, in writing: hook in first 2s, hierarchy, type legibility at phone size, choreography/variety (new thing every 2-4s or state every 1-2 beats), easing/spring feel, transitions, brand accuracy, sound sync, comfort, ending/signature. Hunt specifically for ban-list violations, settled gaps where exit and entrance should overlap, overlapping text during swaps, sliding instead of springing, blurry scaled text, dead beats, loop-seam stutter.
 4. Fix only the three worst problems, with timestamps. Re-render stills (or affected seconds). Repeat at least 3 rounds, until every category is at least 8 (7-8 minimum for a quick social cut). Log scores and fixes in `docs/review_log.md` for longer pieces.
 5. Scan for one-frame pops/flashes (frame-difference spikes outside declared cuts) and fix them; a single bad frame reads as a glitch even when stills pass.
 6. Full render with subframe motion blur, then extract frames from the actual MP4 (not the source) at each beat and inspect: no black or broken frames, no clipped type, no element escaping its container, settled final frame clean, loop seam invisible when looping (`ffmpeg -stream_loop 1 -i out/final.mp4 -c copy out/loop_check.mp4` and watch the seam).
@@ -318,5 +353,6 @@ A piece that skips the timing chart, the contact sheet, the scored critique, or 
 - Howseen (Raphael Aubry), claude-motion-design harness (MIT; beat map, pop scan, log-space camera, SFX by peak), adapted with credit: https://github.com/howseen-ai/claude-motion-design
 - Muhammad Abubakr, product-launch-motion (MIT; one-shape launch taste system), and hculap, skill-motion-graphic (MIT), compared and adapted with credit.
 - HeyGen HyperFrames (Apache-2.0) and GreenSock GSAP skills (MIT): framework routes, install from source, not vendored.
+- Worked example in this repo, `examples/motion-design/` (18s brand film supplied by the user; choreography reference only, branding not to reuse): fluid overlapping cards/type, route draw with counting HUD, FLIP leaderboard, heatmap morphing into logo. Timing chart beside the video.
 - Lukas Margerie, How to Make Insane Motion Graphics With Opus 5.5: https://www.youtube.com/watch?v=4wk7nTZler4
 - Felipe Borges / Fala IA!, Como Fazer Motion Graphics INSANOS com Opus 5.5: https://www.youtube.com/watch?v=747ZnEtsRbg
