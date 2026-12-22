@@ -216,7 +216,14 @@ Every state change the user can see moves smoothly. An element that snaps from c
 
 ## Micro-interactions the AI only does when asked
 
-Working snippets in examples/micro-interacoes.html.
+Working snippets in examples/micro-interacoes.html: the ten below, plus six component examples in the same file, all theme-token driven in light and dark.
+
+11. Fluid accordion: animated height (grid 0fr to 1fr) plus fade plus icon rotating in the same timing, one open at a time, rapid re-tap reverses from the current height with no jump, aria-expanded immediate. Never an abrupt display none snap.
+12. Custom dropdown, Apple pull-down/pop-up style: pop-up shows the current value, checkmark on the selected item, grouped items, menu growing from the trigger, full keyboard (arrows, Home, End, Esc, Enter) with focus returned to the trigger. Native select on a designed page is a failed build.
+13. Single bar: brand, section navigation and theme in one top bar. Header plus a second stacked bar is a failed build, merge them or use a bottom bar on mobile.
+14. Elastic sky/night theme toggle with persistence: explicit choice beats the system, saved in localStorage with cookie fallback, read before first paint so reopening never flashes the wrong theme, label and aria-checked always agreeing with the settled page. The page swaps theme in one frame, only the toggle animates, so no section settles half light half dark.
+15. Tabs with skeleton panels: exactly one panel visible at any frame, skeleton in the exact shape of the panel content, rapid taps land on the last tab because stale timers are cancelled by token.
+16. Counters and bars: animate on entering the viewport and settle on the final value, final value already in the HTML so no-script and reduced motion still show the real number, timed fallback so content never waits invisible.
 
 General rules for all ten:
 
