@@ -99,7 +99,7 @@
   .tabs.drag-selecting button{pointer-events:none}
   .tabs button{position:relative;flex:1 1 0;border:0;background:none;padding:10px 8px;border-radius:999px;
     min-height:44px;cursor:inherit;transition:color .2s}
-  .tabs button[aria-selected="true"],.tabs button.preview{font-weight:700}
+  .tabs button[aria-selected="true"]{font-weight:700}
   /* 5/15 esqueleto no formato exato do conteúdo */
   .skeleton{display:grid;gap:10px}
   .skeleton .line{height:16px;border-radius:6px;background:linear-gradient(100deg,var(--surface-2) 40%,var(--border) 50%,var(--surface-2) 60%);
@@ -270,7 +270,7 @@
   <section><h2>3. Botão imã</h2>
     <span class="magnet-wrap" id="magnetWrap"><button class="magnet" id="magnet">Começar →</button></span></section>
   <section><h2>4. Aba deslizante com drag-selection</h2>
-    <p class="note">Segura e arrasta: só a pill segue o mouse/dedo e encaixa no segmento ao soltar. A barra inteira não anda. Clique curto e setas do teclado continuam valendo.</p>
+    <p class="note">Segura e arrasta: só a pill segue o mouse/dedo, a seleção troca ao vivo conforme ela passa por cada botão e soltar só encaixa a pill. A barra inteira não anda. Clique curto e setas do teclado continuam valendo.</p>
     <div class="tabs" id="tabs1" role="tablist" aria-label="Período" data-drag-selection><span class="pill" id="pill"></span>
       <button role="tab" aria-selected="true">Dia</button><button role="tab" aria-selected="false">Semana</button>
       <button role="tab" aria-selected="false">Mês</button><button role="tab" aria-selected="false">Ano</button></div></section>
@@ -331,7 +331,7 @@
     A página inteira troca de uma vez, sem metade claro metade escuro.</p></section>
 
   <section id="abas"><h2>15. Abas com skeleton</h2>
-    <p class="note">Um painel por vez, inclusive no meio da troca. Skeleton no formato exato do conteúdo. Arrastar move a pill e o painel troca uma vez, no encaixe ao soltar.</p>
+    <p class="note">Um painel por vez, inclusive no meio da troca. Skeleton no formato exato do conteúdo. Arrastar move a pill e o painel troca ao vivo, conforme ela passa por cada aba; soltar só encaixa.</p>
     <div class="tabs" role="tablist" aria-label="Recursos" data-drag-selection><span class="pill" id="pill2"></span>
       <button role="tab" aria-selected="true" data-panel="0">História</button>
       <button role="tab" aria-selected="false" data-panel="1">Recursos</button>
@@ -408,7 +408,8 @@ wrap.addEventListener('pointermove',e=>{if(matchMedia('(hover: none)').matches||
 wrap.addEventListener('pointerleave',()=>magnet.style.transform='');
 /* 4 + 15: pill deslizante com drag-selection. Segmented/abas: a barra
    NUNCA anda nem rola. Segurar e arrastar move só a pill, grudada no
-   ponteiro; soltar encaixa (snap) no segmento e troca o painel uma vez.
+   ponteiro, e seleção + painel trocam AO VIVO conforme a pill passa
+   por cada botão; soltar só encaixa (snap) a pill no segmento.
    Clique curto (<6px) seleciona o segmento tocado, setas/Home/End idem. */
 function slidingTabs(pill,tabs,onPick){
   const bar=pill.parentElement;
@@ -416,10 +417,10 @@ function slidingTabs(pill,tabs,onPick){
   if(current<0)current=0;
   function place(btn){pill.style.width=btn.offsetWidth+'px';
     pill.style.transform=`translateX(${btn.offsetLeft}px)`}
-  function select(i,notify=true){const changed=i!==current;current=i;
-    tabs.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);
-      b.tabIndex=j===i?0:-1;b.classList.remove('preview')});
-    place(tabs[i]);if(notify&&changed&&onPick)onPick(i,tabs[i])}
+  function setSelected(i,notify,viaDrag){const changed=i!==current;current=i;
+    tabs.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+    if(notify&&changed&&onPick)onPick(i,tabs[i],viaDrag)}
+  function select(i,notify=true,viaDrag=false){setSelected(i,notify,viaDrag);place(tabs[i])}
   tabs.forEach((b,i)=>{b.onclick=()=>select(i);
     b.addEventListener('keydown',e=>{let j=null;
       if(e.key==='ArrowRight')j=(i+1)%tabs.length;
@@ -436,10 +437,11 @@ function slidingTabs(pill,tabs,onPick){
     tabs.forEach((b,i)=>{const d=Math.abs(center(b)-x);if(d<bd){bd=d;best=i}});return best}
   function follow(clientX){const r=bar.getBoundingClientRect();
     const x=Math.max(center(tabs[0]),Math.min(center(tabs[tabs.length-1]),clientX-r.left));
-    const near=tabs[nearest(x)];
+    const nearIdx=nearest(x),near=tabs[nearIdx];
     pill.style.width=near.offsetWidth+'px'; /* largura vira a do segmento */
     pill.style.transform=`translateX(${x-near.offsetWidth/2}px)`;
-    tabs.forEach(b=>b.classList.toggle('preview',b===near));return x}
+    if(nearIdx!==current)setSelected(nearIdx,true,true); /* painel troca ao vivo */
+    return x}
   bar.addEventListener('pointerdown',e=>{if(e.button>0)return;
     down=true;dragging=false;from=current;startX=e.clientX;
     hist=[[e.clientX,performance.now()]];try{bar.setPointerCapture(e.pointerId)}catch(_){}});
@@ -451,15 +453,16 @@ function slidingTabs(pill,tabs,onPick){
     const now=performance.now();hist.push([e.clientX,now]);
     hist=hist.filter(h=>now-h[1]<100)});
   function release(cancelled){if(!down)return;down=false;
+    pill.getBoundingClientRect(); /* fixa a posição atual: snap parte dela */
     bar.classList.remove('drag-selecting');
     if(!dragging)return; /* clique curto: o click normal seleciona */
     bar.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation()},
       {capture:true,once:true}); /* arrastar não dispara clique no fim */
-    if(cancelled){select(from,false);return} /* cancelou: volta, sem painel */
+    if(cancelled){select(from,true,true);return} /* cancelou: volta seleção e painel */
     const [x0,t0]=hist[0],[x1,t1]=hist[hist.length-1];
     const vel=t1>t0?(x1-x0)/(t1-t0):0;
     const projected=x1+Math.max(-60,Math.min(60,vel*90)); /* embalo curto */
-    select(nearest(projected-bar.getBoundingClientRect().left))}
+    select(nearest(projected-bar.getBoundingClientRect().left),true,true)} /* soltar só encaixa */
   bar.addEventListener('pointerup',()=>release(false));
   bar.addEventListener('pointercancel',()=>release(true));
   select(current,false);
@@ -534,13 +537,14 @@ const panels=[
   ['Recursos','Tudo que a página promete, funcionando de verdade, sem botão decorativo.'],
   ['Números','Número com fonte e data, conferido antes de publicar.']];
 const tabPanel=$('#tabPanel');let panelToken=0;
-function showPanel(i){const token=++panelToken;
+function showPanel(i,instant=false){const token=++panelToken;
+  const render=()=>{tabPanel.setAttribute('aria-busy','false');
+    tabPanel.innerHTML=`<div class="revealed"><strong>${panels[i][0]}</strong><p>${panels[i][1]}</p></div>`};
+  if(instant){render();return} /* arrastando: painel troca ao vivo, sem skeleton */
   tabPanel.setAttribute('aria-busy','true');tabPanel.innerHTML=skeletonHTML;
   setTimeout(()=>{if(token!==panelToken)return; /* toque antigo não sobrescreve */
-    tabPanel.setAttribute('aria-busy','false');
-    tabPanel.innerHTML=`<div class="revealed"><strong>${panels[i][0]}</strong><p>${panels[i][1]}</p></div>`},
-    reduced?50:650)}
-slidingTabs($('#pill2'),$$('#abas .tabs button'),i=>showPanel(i));
+    render()},reduced?50:650)}
+slidingTabs($('#pill2'),$$('#abas .tabs button'),(i,b,viaDrag)=>showPanel(i,viaDrag));
 showPanel(0);
 
 /* 16: contadores e barras, com fallback que nunca deixa invisível */
