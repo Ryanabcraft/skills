@@ -28,3 +28,4 @@ The installer detects the agents on the machine. Use `--agent '*'` to install fo
 - [website-compliance](skills/website-compliance/SKILL.md): pre-publish review for client sites, LGPD, cookies, terms, accessibility, and commercial honesty.
 - [gsap-animation](skills/gsap-animation/SKILL.md): JavaScript animation with GSAP, timelines, and ScrollTrigger.
 - [webgl-animation](skills/webgl-animation/SKILL.md): shaders, Three.js, and particles, with limits for weak phones.
+- [debugging](skills/debugging/SKILL.md): find the real cause before fixing: tight reproduction loop, ranked hypotheses, one change at a time, regression proof.

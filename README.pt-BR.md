@@ -28,3 +28,4 @@ O instalador detecta os agentes da máquina. Use `--agent '*'` para instalar em 
 - [website-compliance](skills/website-compliance/SKILL.md): revisão antes de publicar site de cliente, LGPD, cookies, termos, acessibilidade e honestidade comercial.
 - [gsap-animation](skills/gsap-animation/SKILL.md): animação JavaScript com GSAP, timelines e ScrollTrigger.
 - [webgl-animation](skills/webgl-animation/SKILL.md): shaders, Three.js e partículas, com limite pra celular fraco.
+- [debugging](skills/debugging/SKILL.md): achar a causa de verdade antes de corrigir: reprodução apertada, hipóteses ranqueadas, uma mudança por vez, prova de regressão.
