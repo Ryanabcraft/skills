@@ -8,14 +8,26 @@
 #   sh install.sh --project    install into the current project folder
 #   sh install.sh --update     update to the latest version (same as re-running)
 #   sh install.sh --yes        never ask, use global
+#   sh install.sh --no-auto-update
+#                              turn off the silent login auto-update (and
+#                              remove it if it was registered before)
 #
 # Re-running this script always installs the latest version, including any
 # new skills added to the repo. That is the update command.
+#
+# A global install also registers a silent auto-update at login (systemd
+# user service or XDG autostart on Linux, LaunchAgent on macOS): every time
+# you turn the PC on and log in, it quietly installs the latest global
+# skills in the background. No window, no prompt, one small log file at
+# ~/.local/share/ryanabcraft-skills/auto-update.log
 set -eu
 
 REPO="Ryanabcraft/skills"
 SCOPE=""
 ASSUME_YES=0
+AUTO_UPDATE=1
+# Set by the login auto-update script itself, so it does not re-register.
+AUTO_UPDATE_RUN="${RYAN_SKILLS_AUTO_UPDATE_RUN:-0}"
 
 for arg in "$@"; do
   case "$arg" in
@@ -23,12 +35,15 @@ for arg in "$@"; do
     -p|--project) SCOPE="project" ;;
     --update|update) ;; # updating is just installing the latest again
     -y|--yes) ASSUME_YES=1 ;;
+    --auto-update) AUTO_UPDATE=1 ;;
+    --no-auto-update) AUTO_UPDATE=0 ;;
     -h|--help)
-      echo "Usage: sh install.sh [--global|--project] [--update] [--yes]"
+      echo "Usage: sh install.sh [--global|--project] [--update] [--yes] [--no-auto-update]"
       echo "  --global   install for your whole machine (default)"
       echo "  --project  install into the current project folder"
       echo "  --update   update to the latest version"
       echo "  --yes      never ask, use global"
+      echo "  --no-auto-update  turn off the silent login auto-update"
       exit 0 ;;
     *) echo "Unknown option: $arg (try --help)" >&2; exit 2 ;;
   esac
@@ -131,6 +146,178 @@ else
   echo "Installed to:$DESTS"
 fi
 
+# --- Silent auto-update at login (global installs only) --------------------
+AU_DIR="$HOME/.local/share/ryanabcraft-skills"
+AU_SCRIPT="$AU_DIR/auto-update.sh"
+AU_LOG="$AU_DIR/auto-update.log"
+AU_UNIT="$HOME/.config/systemd/user/ryanabcraft-skills-auto-update.service"
+AU_DESKTOP="$HOME/.config/autostart/ryanabcraft-skills-auto-update.desktop"
+AU_PLIST="$HOME/Library/LaunchAgents/com.ryanabcraft.skills-auto-update.plist"
+AU_MSG=""
+
+write_auto_update_script() {
+  mkdir -p "$AU_DIR"
+  cat > "$AU_SCRIPT" <<'EOS'
+#!/bin/sh
+# Ryanabcraft/skills silent auto-update. Runs at login, updates the global
+# skills to the latest version, writes only to the log next to this file.
+# Turn it off with: sh install.sh --no-auto-update
+AU_DIR="$HOME/.local/share/ryanabcraft-skills"
+mkdir -p "$AU_DIR"
+# Keep the log small: last 200 lines once it passes ~256 KB.
+if [ -f "$AU_DIR/auto-update.log" ]; then
+  size="$(wc -c < "$AU_DIR/auto-update.log" 2>/dev/null || echo 0)"
+  if [ "$size" -gt 262144 ] 2>/dev/null; then
+    tail -n 200 "$AU_DIR/auto-update.log" > "$AU_DIR/.log.tmp" 2>/dev/null \
+      && mv "$AU_DIR/.log.tmp" "$AU_DIR/auto-update.log"
+  fi
+fi
+exec >> "$AU_DIR/auto-update.log" 2>&1
+echo "[$(date '+%Y-%m-%d %H:%M:%S')] auto-update start"
+# Login environments have a minimal PATH; add the usual places node lives.
+PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
+for d in "$HOME"/.nvm/versions/node/*/bin; do
+  [ -d "$d" ] && PATH="$d:$PATH"
+done
+export PATH
+# Give the network a moment after login, then retry a few times.
+sleep 15
+TMP="$(mktemp -d)" || exit 0
+trap 'rm -rf "$TMP"' EXIT
+attempt=1
+while [ "$attempt" -le 5 ]; do
+  if command -v curl >/dev/null 2>&1; then
+    curl -fsSL https://raw.githubusercontent.com/Ryanabcraft/skills/main/install.sh \
+      -o "$TMP/install.sh" && DL=1 || DL=0
+  elif command -v wget >/dev/null 2>&1; then
+    wget -q https://raw.githubusercontent.com/Ryanabcraft/skills/main/install.sh \
+      -O "$TMP/install.sh" && DL=1 || DL=0
+  else
+    echo "no curl or wget, cannot auto-update"
+    exit 0
+  fi
+  if [ "$DL" = "1" ] && RYAN_SKILLS_AUTO_UPDATE_RUN=1 sh "$TMP/install.sh" --global --yes; then
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] auto-update done"
+    exit 0
+  fi
+  echo "attempt $attempt failed, retrying in 60s"
+  attempt=$((attempt + 1))
+  sleep 60
+done
+echo "[$(date '+%Y-%m-%d %H:%M:%S')] auto-update gave up after 5 attempts"
+exit 0
+EOS
+  chmod +x "$AU_SCRIPT"
+}
+
+remove_auto_update() {
+  if command -v systemctl >/dev/null 2>&1; then
+    systemctl --user disable ryanabcraft-skills-auto-update.service \
+      >/dev/null 2>&1 || true
+    systemctl --user daemon-reload >/dev/null 2>&1 || true
+  fi
+  if command -v launchctl >/dev/null 2>&1; then
+    launchctl bootout "gui/$(id -u)/com.ryanabcraft.skills-auto-update" \
+      >/dev/null 2>&1 || true
+    launchctl unload "$AU_PLIST" >/dev/null 2>&1 || true
+  fi
+  rm -f "$AU_UNIT" "$AU_DESKTOP" "$AU_PLIST" "$AU_SCRIPT"
+}
+
+register_auto_update() {
+  case "${PREFIX:-}" in
+    *com.termux*)
+      AU_MSG="Auto-update: not registered (Termux has no login service here)."
+      return ;;
+  esac
+  write_auto_update_script
+  case "$(uname -s)" in
+    Darwin)
+      mkdir -p "$(dirname "$AU_PLIST")"
+      cat > "$AU_PLIST" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.ryanabcraft.skills-auto-update</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>$AU_SCRIPT</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>$AU_LOG</string>
+  <key>StandardErrorPath</key>
+  <string>$AU_LOG</string>
+</dict>
+</plist>
+EOF
+      if command -v launchctl >/dev/null 2>&1; then
+        launchctl bootout "gui/$(id -u)/com.ryanabcraft.skills-auto-update" \
+          >/dev/null 2>&1 || true
+        launchctl bootstrap "gui/$(id -u)" "$AU_PLIST" >/dev/null 2>&1 \
+          || launchctl load "$AU_PLIST" >/dev/null 2>&1 || true
+      fi
+      AU_MSG="Auto-update: ON, silent at every login (macOS LaunchAgent)." ;;
+    Linux)
+      if command -v systemctl >/dev/null 2>&1 \
+         && systemctl --user show-environment >/dev/null 2>&1; then
+        mkdir -p "$(dirname "$AU_UNIT")"
+        cat > "$AU_UNIT" <<EOF
+[Unit]
+Description=Ryanabcraft skills silent auto-update
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh $AU_SCRIPT
+
+[Install]
+WantedBy=default.target
+EOF
+        systemctl --user daemon-reload >/dev/null 2>&1 || true
+        if systemctl --user enable ryanabcraft-skills-auto-update.service \
+             >/dev/null 2>&1; then
+          AU_MSG="Auto-update: ON, silent at every login (systemd user service)."
+        else
+          AU_MSG="Auto-update: service written but enable failed; check: systemctl --user status ryanabcraft-skills-auto-update"
+        fi
+      else
+        mkdir -p "$(dirname "$AU_DESKTOP")"
+        cat > "$AU_DESKTOP" <<EOF
+[Desktop Entry]
+Type=Application
+Name=Ryanabcraft skills auto-update
+Exec=/bin/sh $AU_SCRIPT
+X-GNOME-Autostart-enabled=true
+NoDisplay=true
+EOF
+        AU_MSG="Auto-update: ON, silent at every login (XDG autostart)."
+      fi ;;
+    *)
+      AU_MSG="Auto-update: not registered (unsupported system: $(uname -s))." ;;
+  esac
+}
+
+if [ "$AUTO_UPDATE" = "0" ]; then
+  remove_auto_update
+  AU_MSG="Auto-update: OFF (removed)."
+elif [ "$AUTO_UPDATE_RUN" = "1" ]; then
+  AU_MSG="Auto-update: ON (this run came from it)."
+elif [ "$SCOPE" != "global" ]; then
+  AU_MSG="Auto-update: only registered on global installs, skipped."
+else
+  register_auto_update
+fi
+
 echo ""
 echo "Done. All skills installed ($SCOPE). Update anytime by running this again:"
 echo "  sh install.sh --update"
+[ -n "$AU_MSG" ] && echo "$AU_MSG"
+if [ "$AUTO_UPDATE" = "1" ] && [ "$SCOPE" = "global" ]; then
+  echo "Turn auto-update off with: sh install.sh --no-auto-update"
+fi

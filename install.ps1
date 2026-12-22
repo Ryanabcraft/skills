@@ -7,15 +7,26 @@
 #   .\install.ps1 -Project   install into the current project folder
 #   .\install.ps1 -Update    update to the latest version (same as re-running)
 #   .\install.ps1 -Yes       never ask, use global
+#   .\install.ps1 -NoAutoUpdate
+#                            turn off the silent logon auto-update (and
+#                            remove it if it was registered before)
 #
 # Re-running this script always installs the latest version, including any
 # new skills added to the repo. That is the update command.
+#
+# A global install also registers a silent auto-update at logon (hidden
+# scheduled task): every time you turn the PC on and log in, it quietly
+# installs the latest global skills in the background. No window, no
+# prompt, one small log file at ~\.ryanabcraft-skills\auto-update.log
 param(
   [switch]$Global,
   [switch]$Project,
   [switch]$Update,
-  [switch]$Yes
+  [switch]$Yes,
+  [switch]$NoAutoUpdate
 )
+# Set by the logon auto-update script itself, so it does not re-register.
+$AutoUpdateRun = $env:RYAN_SKILLS_AUTO_UPDATE_RUN -eq "1"
 $ErrorActionPreference = "Stop"
 $Repo = "Ryanabcraft/skills"
 
@@ -98,6 +109,110 @@ if (Get-Command npx -ErrorAction SilentlyContinue) {
   }
 }
 
+# --- Silent auto-update at logon (global installs only) --------------------
+$AuDir = Join-Path $HOME ".ryanabcraft-skills"
+$AuScript = Join-Path $AuDir "auto-update.ps1"
+$AuLog = Join-Path $AuDir "auto-update.log"
+$AuTask = "RyanabcraftSkillsAutoUpdate"
+$AuStartupVbs = Join-Path ([Environment]::GetFolderPath("Startup")) "RyanabcraftSkillsAutoUpdate.vbs"
+$AuMsg = ""
+
+function Write-AutoUpdateScript {
+  New-Item -ItemType Directory -Force -Path $AuDir | Out-Null
+  $body = @'
+# Ryanabcraft/skills silent auto-update. Runs at logon, updates the global
+# skills to the latest version, writes only to the log next to this file.
+# Turn it off with: .\install.ps1 -NoAutoUpdate
+$ErrorActionPreference = "Continue"
+$AuDir = Join-Path $HOME ".ryanabcraft-skills"
+$AuLog = Join-Path $AuDir "auto-update.log"
+New-Item -ItemType Directory -Force -Path $AuDir | Out-Null
+# Keep the log small: last 200 lines once it passes ~256 KB.
+if ((Test-Path $AuLog) -and (Get-Item $AuLog).Length -gt 262144) {
+  Get-Content $AuLog -Tail 200 | Set-Content $AuLog
+}
+function Log($msg) {
+  "[$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')] $msg" |
+    Out-File -FilePath $AuLog -Append -Encoding utf8
+}
+Log "auto-update start"
+# Give the network a moment after logon, then retry a few times.
+Start-Sleep -Seconds 15
+$tmp = Join-Path $env:TEMP ("ryan-skills-autoupdate-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $tmp | Out-Null
+try {
+  $installer = Join-Path $tmp "install.ps1"
+  foreach ($attempt in 1..5) {
+    try {
+      Invoke-WebRequest "https://raw.githubusercontent.com/Ryanabcraft/skills/main/install.ps1" -OutFile $installer
+      $env:RYAN_SKILLS_AUTO_UPDATE_RUN = "1"
+      & powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File $installer -Global -Yes *>> $AuLog
+      if ($LASTEXITCODE -eq 0) { Log "auto-update done"; exit 0 }
+      Log "installer exited with code $LASTEXITCODE"
+    } catch {
+      Log "attempt $attempt failed: $($_.Exception.Message)"
+    }
+    if ($attempt -lt 5) { Start-Sleep -Seconds 60 }
+  }
+  Log "auto-update gave up after 5 attempts"
+} finally {
+  Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
+}
+exit 0
+'@
+  Set-Content -Path $AuScript -Value $body -Encoding utf8
+}
+
+function Remove-AutoUpdate {
+  try {
+    Unregister-ScheduledTask -TaskName $AuTask -Confirm:$false -ErrorAction Stop
+  } catch { }
+  Remove-Item $AuStartupVbs -Force -ErrorAction SilentlyContinue
+  Remove-Item $AuScript -Force -ErrorAction SilentlyContinue
+}
+
+function Register-AutoUpdate {
+  Write-AutoUpdateScript
+  try {
+    $action = New-ScheduledTaskAction -Execute "powershell.exe" `
+      -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$AuScript`""
+    $trigger = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
+    $settings = New-ScheduledTaskSettingsSet -Hidden -StartWhenAvailable `
+      -ExecutionTimeLimit (New-TimeSpan -Minutes 30) `
+      -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
+    Register-ScheduledTask -TaskName $AuTask -Action $action -Trigger $trigger `
+      -Settings $settings -Description "Ryanabcraft skills silent auto-update at logon" `
+      -Force | Out-Null
+    Remove-Item $AuStartupVbs -Force -ErrorAction SilentlyContinue
+    return "Auto-update: ON, silent at every logon (hidden scheduled task)."
+  } catch {
+    # Fallback: a hidden launcher in the Startup folder.
+    try {
+      $vbs = "CreateObject(`"WScript.Shell`").Run " +
+        "`"powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"`"$AuScript`"`"`", 0, False"
+      Set-Content -Path $AuStartupVbs -Value $vbs -Encoding ascii
+      return "Auto-update: ON, silent at every logon (Startup folder fallback)."
+    } catch {
+      return "Auto-update: could not register ($($_.Exception.Message))."
+    }
+  }
+}
+
+if ($NoAutoUpdate) {
+  Remove-AutoUpdate
+  $AuMsg = "Auto-update: OFF (removed)."
+} elseif ($AutoUpdateRun) {
+  $AuMsg = "Auto-update: ON (this run came from it)."
+} elseif ($Scope -ne "global") {
+  $AuMsg = "Auto-update: only registered on global installs, skipped."
+} else {
+  $AuMsg = Register-AutoUpdate
+}
+
 Write-Host ""
 Write-Host "Done. All skills installed ($Scope). Update anytime by running this again:"
 Write-Host "  .\install.ps1 -Update"
+if ($AuMsg) { Write-Host $AuMsg }
+if (-not $NoAutoUpdate -and $Scope -eq "global") {
+  Write-Host "Turn auto-update off with: .\install.ps1 -NoAutoUpdate"
+}

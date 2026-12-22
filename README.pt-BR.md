@@ -31,6 +31,8 @@ Atualizar: roda de novo. Sempre instala a versão mais nova, skill nova incluíd
 sh install.sh --update
 ```
 
+Auto-update: a instalação global também registra uma atualização silenciosa a cada login (systemd ou autostart no Linux, LaunchAgent no macOS, tarefa oculta no Windows). Ligou o PC, logou, as skills globais atualizam quietinhas em segundo plano. Sem janela, sem pergunta. Log: `~/.local/share/ryanabcraft-skills/auto-update.log` (Windows: `~\.ryanabcraft-skills\auto-update.log`). Desliga com `sh install.sh --no-auto-update` (Windows: `.\install.ps1 -NoAutoUpdate`).
+
 Sem Node.js? O instalador baixa as skills direto.
 
 Prefere a CLI skills na mão? Todas as skills, global, sem menu, pros agentes que ela detectar:
