@@ -95,7 +95,7 @@
      troca AO VIVO a cada botão que ela passa e soltar só encaixa (snap)
      a pill no segmento. Clique curto e teclado continuam. */
   .tabs{position:relative;display:flex;width:min(440px,100%);background:var(--surface-2);
-    border-radius:999px;padding:4px;cursor:grab;touch-action:pan-y;user-select:none}
+    border-radius:999px;padding:4px;cursor:grab;touch-action:none;-webkit-touch-callout:none;user-select:none}
   /* pill sem transition CSS: quem anima é o JS, clampando a borda a cada
      frame. Transition com overshoot empurraria a pill pra fora do track
      ao encaixar no primeiro/último segmento. */
@@ -105,7 +105,7 @@
   .tabs.drag-selecting .pill{box-shadow:0 4px 14px rgb(0 0 0/.25)}
   .tabs.drag-selecting button{pointer-events:none}
   .tabs button{position:relative;flex:1 1 0;border:0;background:none;padding:10px 8px;border-radius:999px;
-    min-height:44px;cursor:inherit;transition:color .2s}
+    min-height:44px;cursor:inherit;transition:color .2s;touch-action:none;-webkit-touch-callout:none}
   .tabs button[aria-selected="true"]{font-weight:700}
   /* 5/15 esqueleto no formato exato do conteúdo */
   .skeleton{display:grid;gap:10px}
@@ -230,17 +230,18 @@
   .drag-wrap::before{left:0;background:linear-gradient(90deg,var(--surface),transparent)}
   .drag-wrap::after{right:0;background:linear-gradient(-90deg,var(--surface),transparent)}
   .drag-wrap.can-left::before,.drag-wrap.can-right::after{opacity:1}
-  .drag-strip{overflow-x:auto;cursor:grab;touch-action:pan-x pan-y;
+  .drag-strip{overflow-x:auto;cursor:grab;touch-action:none;-webkit-touch-callout:none;
     -webkit-overflow-scrolling:touch}
   .drag-strip.dragging{cursor:grabbing;user-select:none}
   .drag-strip.dragging *{pointer-events:none}
   .drag-track{display:flex;gap:8px;width:max-content;padding:4px}
-  .drag-track button{flex:none;min-height:44px;padding:10px 18px;border-radius:999px;
+  .drag-track button{flex:none;min-height:44px;padding:10px 18px;border-radius:999px;touch-action:none;-webkit-touch-callout:none;
     border:1px solid var(--border);background:var(--surface-2);font-weight:600;
     transition:background .18s var(--ease),color .18s var(--ease)}
   .drag-track button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);
     border-color:transparent}
-  .bar nav{cursor:grab}
+  .bar nav{cursor:grab;touch-action:none;-webkit-touch-callout:none}
+  .bar nav a{touch-action:none;-webkit-touch-callout:none}
   .bar nav.dragging{cursor:grabbing;user-select:none}
   /* área interna com a barra fina visível (código/tabela/menu) */
   .scroll-box{margin-top:14px;max-height:120px;overflow:auto;border:1px solid var(--border);
@@ -267,7 +268,8 @@
   /* 19 arrasta pra confirmar: thumb grudado, clamp dentro do track */
   .slide-confirm{position:relative;width:min(360px,100%);height:60px;border-radius:999px;
     background:var(--surface-2);border:1px solid var(--border);overflow:hidden;
-    touch-action:pan-y;user-select:none}
+    touch-action:none;-webkit-touch-callout:none;user-select:none}
+  .slide-confirm .slide-thumb{touch-action:none;-webkit-touch-callout:none}
   .slide-confirm .slide-fill{position:absolute;inset:0;background:var(--accent);
     transform:scaleX(0);transform-origin:left}
   .slide-confirm .slide-label{position:absolute;inset:0;display:grid;place-items:center;
@@ -437,7 +439,8 @@
   .swipe-actions button{border:0;background:var(--danger);color:#fff;font-weight:800;
     min-width:96px;min-height:60px}
   .swipe-front{position:relative;display:flex;align-items:center;gap:12px;background:var(--surface);
-    padding:10px 12px;min-height:60px;touch-action:pan-y;transition:transform .3s var(--ease)}
+    padding:10px 12px;min-height:60px;touch-action:none;-webkit-touch-callout:none;transition:transform .3s var(--ease)}
+  .swipe-front button{touch-action:none;-webkit-touch-callout:none}
   .swipe-front .grow{flex:1;min-width:0}
   .swipe-front button{border:1px solid var(--border);background:var(--surface-2);
     border-radius:9px;min-height:44px;padding:8px 12px;font-weight:700}
@@ -1028,6 +1031,20 @@ rail.addEventListener('pointerup', soltar);     // embalo ao soltar
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* gesto próprio, nunca alugado do navegador: touch-action:none no
+   trilho E nos filhos + trava de direção com viés horizontal. Com
+   pan-y, o dedo real em diagonal faz o navegador roubar o gesto
+   (pointercancel) e a pill não arrasta no celular. Vertical que
+   vence rola a página na mão, 1:1, com embalo ao soltar. */
+function ownGesture(el){
+  el.addEventListener('contextmenu',e=>e.preventDefault());
+  el.addEventListener('touchmove',e=>{if(el.dataset.gestureLock)e.preventDefault()},{passive:false})}
+function pageMomentum(v){ /* v em px/ms, sinal do dedo */
+  if(reduced||Math.abs(v)<0.02)return;let last=performance.now();
+  (function step(t){const dt=Math.min(50,t-last);last=t;
+    scrollBy(0,-v*dt);v*=Math.pow(0.998,dt);
+    if(Math.abs(v)>0.02)requestAnimationFrame(step)})(last)}
+const lockDir=(dx,dy)=>Math.abs(dx)>Math.abs(dy)*0.6?'x':'y'; /* diagonal trava horizontal */
 
 /* 14: tema salvo, toggle e rótulo sempre concordando com a página */
 const themeToggle=$('#themeToggle'),themeLabel=$('#themeLabel');
@@ -1133,11 +1150,13 @@ function slidingTabs(pill,tabs,onPick){
       if(e.key==='Home')j=0;
       if(e.key==='End')j=tabs.length-1;
       if(j!==null){e.preventDefault();tabs[j].focus({preventScroll:true});select(j)}})});
-  /* drag-selection: mouse, caneta e toque (touch-action:pan-y deixa a
-     página rolar na vertical). O ponteiro pode ir além do track; a pill
+  /* drag-selection: mouse, caneta e toque com gesto próprio
+     (touch-action:none + trava de direção; vertical rola a página
+     na mão). O ponteiro pode ir além do track; a pill
      não: o centro desejado é limitado pelas bordas com a largura atual,
      e a resistência nas pontas é só a pill parar no inset (sem vazar). */
-  let down=false,dragging=false,startX=0,from=current,hist=[];
+  let down=false,dragging=false,startX=0,startY=0,startScrollY=0,lock=null,from=current,hist=[],histY=[];
+  ownGesture(bar);
   let dragCenter=0,dragW=0,dragRaf=0;
   const center=b=>b.offsetLeft+b.offsetWidth/2;
   function nearest(x){let best=0,bd=1e9;
@@ -1157,18 +1176,30 @@ function slidingTabs(pill,tabs,onPick){
       cancelAnimationFrame(raf);raf=0;
       dragRaf=requestAnimationFrame(dragFrame)}}
   bar.addEventListener('pointerdown',e=>{if(e.button>0)return;
-    down=true;dragging=false;from=current;startX=e.clientX;
-    hist=[[e.clientX,performance.now()]]}); /* captura só depois do limiar: clique no filho vive */
+    down=true;dragging=false;lock=null;from=current;startX=e.clientX;startY=e.clientY;
+    startScrollY=scrollY;
+    hist=[[e.clientX,performance.now()]];histY=[[e.clientY,performance.now()]]}); /* captura só depois do limiar: clique no filho vive */
   bar.addEventListener('pointermove',e=>{if(!down)return;
-    if(!dragging&&Math.abs(e.clientX-startX)>5){dragging=true;
-      try{bar.setPointerCapture(e.pointerId)}catch(_){}
-      bar.classList.add('drag-selecting')}
-    if(!dragging)return;
+    const dx=e.clientX-startX,dy=e.clientY-startY;
+    if(!lock&&Math.max(Math.abs(dx),Math.abs(dy))>5){lock=lockDir(dx,dy);
+      bar.dataset.gestureLock=lock;
+      try{bar.setPointerCapture(e.pointerId)}catch(_){}}
+    if(lock==='y'){scrollTo(0,startScrollY-dy); /* vertical vence: página rola 1:1, seleção intacta */
+      const now=performance.now();histY.push([e.clientY,now]);
+      histY=histY.filter(h=>now-h[1]<100);return}
+    if(lock!=='x')return;
+    if(!dragging){dragging=true;bar.classList.add('drag-selecting')}
     follow(e.clientX);
     const now=performance.now();hist.push([e.clientX,now]);
     hist=hist.filter(h=>now-h[1]<100)});
   function release(cancelled){if(!down)return;down=false;
-    bar.classList.remove('drag-selecting');
+    bar.classList.remove('drag-selecting');delete bar.dataset.gestureLock;
+    if(lock==='y'){lock=null; /* rolou a página: embalo, sem trocar seleção, sem clique */
+      const [y0,t0]=histY[0],[y1,t1]=histY[histY.length-1];
+      if(!cancelled)pageMomentum(t1>t0?(y1-y0)/(t1-t0):0);
+      bar.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation()},
+        {capture:true,once:true});return}
+    lock=null;
     if(!dragging)return; /* clique curto: o click normal seleciona */
     dragging=false;cancelAnimationFrame(dragRaf);dragRaf=0;
     bar.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation()},
@@ -1176,7 +1207,8 @@ function slidingTabs(pill,tabs,onPick){
     if(cancelled){select(from,true,true);return} /* cancelou: volta seleção e painel */
     const [x0,t0]=hist[0],[x1,t1]=hist[hist.length-1];
     const vel=t1>t0?(x1-x0)/(t1-t0):0;
-    const projected=x1+Math.max(-60,Math.min(60,vel*90)); /* embalo curto */
+    const cap=Math.min(28,tabs[current].offsetWidth*0.35); /* projeção limitada: encaixa, não joga pra próxima aba */
+    const projected=x1+Math.max(-cap,Math.min(cap,vel*90));
     select(nearest(projected-bar.getBoundingClientRect().left),true,true)} /* soltar só encaixa */
   bar.addEventListener('pointerup',()=>release(false));
   bar.addEventListener('pointercancel',()=>release(true));
@@ -1306,11 +1338,14 @@ if('IntersectionObserver' in window){
 
 /* 17: drag-scroll SÓ em rail que transborda (nav da barra, chips,
    carrossel). Segmented/abas fica fora: lá é drag-selection (acima).
-   Mouse/caneta no custom, toque continua nativo. Limiar ~5px: arrastou,
+   Gesto próprio também no toque (nunca ignorar touch, nunca pan-x
+   pan-y alugado): trava de direção, vertical rola a página na mão.
+   Limiar ~5px: arrastou,
    o clique do fim é suprimido uma vez e nada ativa. Rail que cabe não
    arrasta: sem overflow, sem gesto. */
 function dragScroll(el,inner,onScroll){
-  let down=false,dragged=false,startX=0,startScroll=0,hist=[],raf=0,over=0;
+  let down=false,dragged=false,startX=0,startY=0,startScroll=0,startScrollY=0,lock=null,hist=[],histY=[],raf=0,over=0;
+  ownGesture(el);
   el.querySelectorAll('a,img').forEach(n=>n.draggable=false);
   el.addEventListener('dragstart',e=>e.preventDefault());
   function setOver(v){over=v;if(inner)inner.style.transform=v?`translateX(${v}px)`:''}
@@ -1320,15 +1355,21 @@ function dragScroll(el,inner,onScroll){
       el.scrollLeft-=v*dt;v*=Math.pow(0.998,dt);
       if(Math.abs(v)>0.02&&el.scrollLeft>0&&el.scrollLeft<el.scrollWidth-el.clientWidth)
         raf=requestAnimationFrame(step);onScroll&&onScroll()})(last)}
-  el.addEventListener('pointerdown',e=>{
-    if(e.pointerType==='touch')return; /* toque: rolagem nativa, sem brigar */
-    if(el.scrollWidth<=el.clientWidth)return; /* cabe: não é rail, não arrasta */
-    cancelAnimationFrame(raf);down=true;dragged=false;
-    startX=e.clientX;startScroll=el.scrollLeft;hist=[[e.clientX,performance.now()]]});
+  el.addEventListener('pointerdown',e=>{if(e.button>0)return;
+    cancelAnimationFrame(raf);down=true;dragged=false;lock=null;
+    startX=e.clientX;startY=e.clientY;startScroll=el.scrollLeft;startScrollY=scrollY;
+    hist=[[e.clientX,performance.now()]];histY=[[e.clientY,performance.now()]]});
   el.addEventListener('pointermove',e=>{
-    if(!down)return;const dx=e.clientX-startX;
-    if(!dragged&&Math.abs(dx)>5){dragged=true;try{el.setPointerCapture(e.pointerId)}catch(_){}el.classList.add('dragging')}
-    if(!dragged)return;
+    if(!down)return;const dx=e.clientX-startX,dy=e.clientY-startY;
+    if(!lock&&Math.max(Math.abs(dx),Math.abs(dy))>5){lock=lockDir(dx,dy);
+      el.dataset.gestureLock=lock;
+      try{el.setPointerCapture(e.pointerId)}catch(_){}}
+    if(lock==='y'){scrollTo(0,startScrollY-dy); /* vertical vence: página 1:1, rail intacto */
+      const now=performance.now();histY.push([e.clientY,now]);
+      histY=histY.filter(h=>now-h[1]<100);return}
+    if(lock!=='x')return;
+    if(el.scrollWidth<=el.clientWidth)return; /* cabe: não é rail, não arrasta */
+    if(!dragged){dragged=true;el.classList.add('dragging')}
     const target=startScroll-dx,max=el.scrollWidth-el.clientWidth;
     if(target<0)setOver(-target*0.35),el.scrollLeft=0;          /* elástico nas bordas */
     else if(target>max)setOver(-(target-max)*0.35),el.scrollLeft=max;
@@ -1336,7 +1377,13 @@ function dragScroll(el,inner,onScroll){
     const now=performance.now();hist.push([e.clientX,now]);
     hist=hist.filter(h=>now-h[1]<100);onScroll&&onScroll()});
   function release(){
-    if(!down)return;down=false;el.classList.remove('dragging');
+    if(!down)return;down=false;el.classList.remove('dragging');delete el.dataset.gestureLock;
+    if(lock==='y'){lock=null;
+      const [y0,t0]=histY[0],[y1,t1]=histY[histY.length-1];
+      pageMomentum(t1>t0?(y1-y0)/(t1-t0):0);
+      el.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()},
+        {capture:true,once:true});return}
+    lock=null;
     if(over){const from=over,t0=performance.now(); /* volta elástica pra borda */
       (function back(t){const p=reduced?1:Math.min(1,(t-t0)/260);
         setOver(from*(1-p)*(1-p));if(p<1)raf=requestAnimationFrame(back)})(t0)}
@@ -1395,13 +1442,24 @@ function slideComplete(){if(slideDone)return;slideDone=true;
     slideLabel.textContent='Arraste pra confirmar';thumb.textContent='→';
     slideSet(0);slideStatus.textContent='';
     setTimeout(()=>thumb.style.transition='',320)},1800)}
-thumb.addEventListener('pointerdown',e=>{if(slideDone)return;
-  slideDrag={startX:e.clientX,from:thumb.getBoundingClientRect().left-slide.getBoundingClientRect().left-4};
-  slide.classList.add('dragging');thumb.style.transition='';
-  try{thumb.setPointerCapture(e.pointerId)}catch(_){}});
+ownGesture(slide);
+thumb.addEventListener('pointerdown',e=>{if(slideDone||e.button>0)return;
+  slideDrag={startX:e.clientX,startY:e.clientY,startScrollY:scrollY,lock:null,histY:[[e.clientY,performance.now()]],
+    from:thumb.getBoundingClientRect().left-slide.getBoundingClientRect().left-4};
+  slide.classList.add('dragging');thumb.style.transition=''});
 thumb.addEventListener('pointermove',e=>{if(!slideDrag)return;
-  slideSet(slideDrag.from+(e.clientX-slideDrag.startX))});
-function slideRelease(){if(!slideDrag)return;slideDrag=null;slide.classList.remove('dragging');
+  const dx=e.clientX-slideDrag.startX,dy=e.clientY-slideDrag.startY;
+  if(!slideDrag.lock&&Math.max(Math.abs(dx),Math.abs(dy))>5){slideDrag.lock=lockDir(dx,dy);
+    slide.dataset.gestureLock=slideDrag.lock;
+    try{thumb.setPointerCapture(e.pointerId)}catch(_){}}
+  if(slideDrag.lock==='y'){scrollTo(0,slideDrag.startScrollY-dy);
+    const now=performance.now();slideDrag.histY.push([e.clientY,now]);
+    slideDrag.histY=slideDrag.histY.filter(h=>now-h[1]<100);return}
+  if(slideDrag.lock==='x')slideSet(slideDrag.from+dx)});
+function slideRelease(){if(!slideDrag)return;const wasY=slideDrag.lock==='y',hy=slideDrag.histY;
+  slideDrag=null;slide.classList.remove('dragging');delete slide.dataset.gestureLock;
+  if(wasY){const [y0,t0]=hy[0],[y1,t1]=hy[hy.length-1];
+    pageMomentum(t1>t0?(y1-y0)/(t1-t0):0);return}
   const x=thumb.getBoundingClientRect().left-slide.getBoundingClientRect().left-4;
   if(x>=slideMax()*.85)slideComplete();
   else{thumb.style.transition='transform .35s var(--spring)';slideSet(0);
@@ -1613,19 +1671,32 @@ document.addEventListener('keydown',e=>{
 });
 $('#tipBtn').onclick=()=>{$('#paletteStatus').textContent='A dica só explica; a ação mora no botão.'};
 /* 32: swipe com botão visível */
-const swipeFront=$('#swipeFront');let swipeX=null,swipeDX=0;
+const swipeFront=$('#swipeFront');let swipeX=null,swipeY=0,swipeScrollY=0,swipeLock=null,swipeHistY=[],swipeDX=0;
+ownGesture(swipeFront);
 function swipeDelete(){
   $('#swipeRow').style.display='none';
   $('#swipeStatus').textContent='Mensagem excluída (exemplo).';
 }
 $('#swipeBtn').onclick=swipeDelete;$('#swipeDelete').onclick=swipeDelete;
-swipeFront.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;
-  swipeX=e.clientX;swipeDX=0}); /* captura só depois do limiar */
+swipeFront.addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.button>0)return;
+  swipeX=e.clientX;swipeY=e.clientY;swipeScrollY=scrollY;swipeLock=null;swipeDX=0;
+  swipeHistY=[[e.clientY,performance.now()]]}); /* captura só depois do limiar */
 swipeFront.addEventListener('pointermove',e=>{if(swipeX===null)return;
-  if(Math.abs(e.clientX-swipeX)>5){try{swipeFront.setPointerCapture(e.pointerId)}catch(_){}swipeFront.style.transition='none'}
-  swipeDX=Math.max(-110,Math.min(0,e.clientX-swipeX));
+  const dx=e.clientX-swipeX,dy=e.clientY-swipeY;
+  if(!swipeLock&&Math.max(Math.abs(dx),Math.abs(dy))>5){swipeLock=lockDir(dx,dy);
+    swipeFront.dataset.gestureLock=swipeLock;
+    try{swipeFront.setPointerCapture(e.pointerId)}catch(_){}swipeFront.style.transition='none'}
+  if(swipeLock==='y'){scrollTo(0,swipeScrollY-dy);
+    const now=performance.now();swipeHistY.push([e.clientY,now]);
+    swipeHistY=swipeHistY.filter(h=>now-h[1]<100);return}
+  if(swipeLock!=='x')return;
+  swipeDX=Math.max(-110,Math.min(0,dx));
   swipeFront.style.transform='translateX('+swipeDX+'px)'});
-function swipeEnd(){if(swipeX===null)return;swipeX=null;
+function swipeEnd(){if(swipeX===null)return;swipeX=null;delete swipeFront.dataset.gestureLock;
+  if(swipeLock==='y'){swipeLock=null;swipeFront.style.transition='';swipeFront.style.transform='';
+    const [y0,t0]=swipeHistY[0],[y1,t1]=swipeHistY[swipeHistY.length-1];
+    pageMomentum(t1>t0?(y1-y0)/(t1-t0):0);swipeDX=0;return}
+  swipeLock=null;
   swipeFront.style.transition='';
   swipeFront.style.transform=swipeDX<-70?'translateX(-96px)':'';
   if(swipeDX<-70)$('#swipeStatus').textContent='Excluir revelado. Toca em Excluir pra confirmar.';
