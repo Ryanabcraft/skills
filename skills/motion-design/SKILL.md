@@ -1,13 +1,13 @@
 ---
 name: motion-design
-description: "Code-rendered motion graphics and motion design for video (MP4) and animated interfaces, in the style of the viral Opus 5.5 showreels: one HTML file, seek(t) as a pure function of time, closed-form springs, beat grid, one-shape UI morphs, fluid overlapping choreography, kinetic type, subframe motion blur, headless-browser frame capture, FFmpeg encode, contact-sheet critique. Use when making a motion graphics video, showreel, logo animation, product launch film, social clip, animated explainer, UI morph loop, or judging whether animation looks professional."
+description: "Code-rendered motion graphics and motion design for video (MP4) and animated interfaces, in the style of the viral Opus 5.5 showreels and fluid social motion (cards and kinetic text, one thing leaving while the next already enters): one HTML file, seek(t) as a pure function of time, closed-form springs, beat grid, one-shape UI morphs, overlapping choreography with measured numeric defaults, kinetic type at speaking pace, camera travelling between UI rooms, subframe motion blur, headless-browser frame capture, FFmpeg encode, contact-sheet critique. Use when making a motion graphics video, showreel, logo animation, product launch film, TikTok/Reels brand clip, animated explainer, UI morph loop, or judging whether animation looks professional."
 ---
 
 # Motion Design
 
 Code-rendered motion, the way the viral Opus 5.5 pieces were made: no video model, no After Effects. The agent writes a program, a headless browser paints every frame, FFmpeg encodes the MP4. Any coding agent can follow this; nothing here needs a specific model.
 
-Adapted in own words from public sources, credited at the end: the Opus 5.5 motion corpus indexed at claudevideo.org (357 motion-graphics examples, incl. @stephanlivera's viral 15s showreel, @twoclipping's one-shape UI morph with its open-sourced prompt template, @ajith_io's showreel), Crewmark's 43 Opus 5.5 examples with prompts, Ray Fu's motion-design-studio harness guide, Apple Human Interface Guidelines (Motion) and WWDC motion sessions, and two workflow videos (Lukas Margerie; Felipe Borges / Fala IA!). Take the grammar, never a reference's content, logos, characters, or text.
+Adapted in own words from public sources, credited at the end: the Opus 5.5 motion corpus indexed at claudevideo.org (357 motion-graphics examples, incl. @stephanlivera's viral 15s showreel, @twoclipping's one-shape UI morph with its open-sourced prompt template, @ajith_io's showreel), Crewmark's 43 Opus 5.5 examples with prompts, Ray Fu's motion-design-studio harness guide, Apple Human Interface Guidelines (Motion) and WWDC motion sessions, two workflow videos (Lukas Margerie; Felipe Borges / Fala IA!), and a 19-video frame-by-frame analysis of TikTok creator @mpz_criativo's fluid social motion (reference corpus shipped in `examples/motion-design/mpz-criativo/`, section 5A). Take the grammar, never a reference's content, logos, characters, or text.
 
 The core truth: quality is 10% prompt, 90% harness. "Make a dynamic 15-second motion graphics video, go all out" only worked on top of a deterministic renderer, house rules that ban the AI look, a beat grid, and a loop where the agent looks at its own frames and fixes them. A skill that only lists principles produces centered text on a gradient. This skill is the harness: recipe, code skeletons, timing charts, templates, and a gate. Follow the gate or do not claim the piece is done.
 
@@ -161,6 +161,95 @@ Rules that make it feel right:
 - Depth cues agree: relative size, occlusion, shadow, texture density, blur, familiar size, and motion imply the same depth. Glass/translucency only on a functional layer over content, with a solid fallback. Blur is a hierarchy tool, not decoration everywhere.
 - Interface motion (when the deliverable is UI, not video): purposeful and interruptible, start/reverse/cancel midway without broken state; reduce or remove animation on actions repeated often (100+/day, keyboard paths); reduced-motion fallback replaces travel/scale with a short crossfade and keeps final state and meaning.
 
+## 5A. Fluid social motion: the measured grammar (19-video corpus)
+
+What separates professional social motion from the amateur AI look is not
+effects, it is hand-off discipline. These defaults were measured frame by
+frame across 19 reference videos by @mpz_criativo (616s total, 4fps extraction
+plus 10fps transition strips; corpus and pattern counts in
+`examples/motion-design/mpz-criativo/README.md`). Start from these numbers,
+then tune to the brief; do not start from zero and eyeball.
+
+### The one-canvas world
+
+Build one continuous world, not a slide deck. Scenes are rooms placed in world
+coordinates (type block here, phone card there, chat stack further on); a
+camera (`track()` on x/y/log-zoom, section 4) travels between rooms. This is
+the code equivalent of the null + camera rig the reference tutorials show on
+screen, and it is why their cuts disappear: the camera move, velocity, and
+blur hide the seam. A surviving anchor sells the same space: a pill, mascot,
+status bar, chat bubble, or anchor word that stays while everything around it
+changes (13/19 videos). Give every piece one anchor and never cut it away
+without a morph.
+
+### Numeric defaults (measured, then tune)
+
+| Knob | Default | Measured range / notes |
+|---|---|---|
+| Exit/entrance overlap | 300ms | 200-500ms standard; morphs 400-900ms; hero type up to ~1s. Zero overlap only as deliberate punctuation (inversion, gag), never by accident |
+| Entrance duration | 450ms | 350-600ms, extreme ease-out `cubic-bezier(.16,1,.3,1)` or spring k 170-260; most distance covered in the first third |
+| Exit duration | 320ms | 250-450ms, ease-in `cubic-bezier(.7,0,.84,0)`, accelerates away; exit direction = entrance direction of the next element |
+| Word stagger | 140ms | 80-250ms; with voiceover follow speaking pace 150-400ms, text lands 200-400ms before the spoken word finishes |
+| Letter stagger (hero word only) | 45ms | 30-60ms, random order allowed; sentences animate by word/line, almost never by letter |
+| Card/notification stagger | 260ms | 200-500ms, each card slightly rotated/offset so the pile reads as depth |
+| Readable hold | 0.7s | 0.5-1.0s normal beat; punchline/end card 1.5-2.5s; hook readable inside the first 0.5-1.0s |
+| Entrance blur | 12px at 1080 wide | 8-16px resolving to 0 as it settles; sharp = settled, blurred = in transit. Blur is the transition glue, not decoration |
+| Entrance scale | from 0.94 | 0.92-1.08 for cards/type; hero moments enter giant and blurred (1.5-3x) and shrink to rest |
+| Rotation settle | 3deg | 2-6deg initial tilt un-rotating to 0; cards in a pile keep 1-4deg residual tilt |
+| Overshoot | 3% | 2-5% on pops/counters, none on body type; bounce easing still banned |
+| Hold drift | scale 1.00→1.03 | slow push/pan/parallax through every hold; a frozen hold is a dead frame |
+| Near-static frames | under 5% | frame-diff measured 2-4% in the best pieces; a tutorial-style 23% reads as sagging |
+| New visual beat | every 0.7-2s | social pieces change something at least every 2s; a 5s static stretch fails |
+| Sound hit vs visual landing | within 50ms | hits land on arrivals, not departures |
+
+### Choreography rules from the corpus
+
+- Overlap is the transition (19/19). Incoming starts before outgoing ends;
+  mid-transition frames show both. Write both windows in the timing chart.
+  A white/black gap beat, a settled pause, then a cut is the amateur tell.
+- Couple the properties: blur + scale + rotation + opacity + offset move as
+  one physical event with the same easing family. One property animating alone
+  (a plain fade, a plain slide) reads cheap.
+- Kinetic type at speaking pace (15/19): word by word, lowercase bold is the
+  house voice of this style, keyword in the single accent color, sentence
+  edited in place around an anchor word that never moves ("qualidade ≠
+  resolução" becoming "qualidade de um filme"). Ghost echo: an oversized,
+  near-background copy of the word behind the small sharp one. Self-drawing
+  underline, arrow, or ring under/around the keyword, drawn in 300-500ms.
+- Small type, huge negative space (14/19): kinetic body type about 3-6% of
+  frame height in 16:9, 4-7% in 9:16; hero word 10-20%. Hierarchy by size and
+  opacity, not by boxes. But legibility floor: if it cannot be read at phone
+  size, it is too small, however stylish. Safe margins about 6-8% of width;
+  in 9:16 keep meaning out of the top 8% and bottom 18% (platform UI).
+- Real UI is the stage (15/19): app screens, chat bubbles, notifications,
+  editor timelines, tilted 3D phone. Camera travels over the UI; pull-back
+  turns a screen into a floating card; cards stack and pile with stagger
+  (notifications accumulating is a story beat, not clutter). State changes
+  tell the story: badge counts 3→99+, call declined, price clicked, ring
+  fills and turns green. Counters count fluidly, one interpolated value.
+- Scale is the transition (10/19): card shrinks into an app icon, pill becomes
+  an avatar, balloon becomes the sentence, logo enters giant-blurred and
+  shrinks to rest. Match-cut morphs beat fades whenever identity survives.
+- Cursor/hand is an actor (11/19): it clicks, drags the crop, highlights the
+  word, and its arrival is the sound hit. A cursor that only points is dead.
+- One accent at a time (16/19) over black, white, or a void ground; color is
+  state (accent = new/active, neutral = settled). Oversized blurred shapes
+  cropped by the frame edge give parallax depth cheaply.
+- Fluidity is not fps: reference pieces at 12-18fps read fluid because of
+  overlap + directional motion blur + extreme easing. Render 30fps default,
+  60 for fast type, but never expect fps to rescue zero overlap or linear
+  easing. Deliberate low-fps (quantized time, wiggle) is a style only with
+  blur carrying it.
+- Loop with a hidden seam: status bar, anchor, or a black frame covers the
+  join; first and last frames match including drift velocity.
+
+### Anti-patterns measured in the corpus (do not copy)
+
+Dead black/white tails, strobe frames, typos in hero text, a repeated
+showcase loop as filler, a silent padding tail, a sagging middle with hard
+meme cuts, white-gap beats, phone-illegible type. Proofread hero text like
+code; trim the tail; every second earns its place or is cut.
+
 ## 6. Sound: measured, placed by peak, same beat table
 
 Music, effects, and picture are scored to one beat grid. Two routes, both measured, never eyeballed:
@@ -188,7 +277,7 @@ json.dump({"bpm": float(np.atleast_1d(tempo)[0]), "beats": beats,
 - Cue list: every SFX written in the timing chart with its beat and peak time before mixing. Mix to about -14 LUFS (`ffmpeg -i mix.wav -af loudnorm=I=-14:TP=-1.5:LRA=11 out/audio.m4a`), then mux: `ffmpeg -i out/silent.mp4 -i out/audio.m4a -c:v copy -c:a aac -shortest -movflags +faststart out/final.mp4`.
 - Voice, when used, is soft, human, well paced, aligned with animation, never fighting it. Flat generic AI voiceover kills perceived quality. The piece must still read muted, because most feeds autoplay muted; captions for any spoken words; important information never depends on motion or sound alone.
 
-## 7. Four executable templates
+## 7. Seven executable templates
 
 Pick the template in the brief. Each has a timing chart; fill the chart with the real subject before coding. Durations are integral beats: 128 BPM x 32 beats = 15.0s; 120 BPM x 28 beats (7 bars) = 14.0s; 120 BPM x 40 beats = 20.0s.
 
@@ -278,6 +367,43 @@ stillness after motion. Gate addition: sample frames mid-transition and
 confirm outgoing and incoming coexist; a settled empty gap between scenes
 fails.
 
+### E. Vertical social brand/app clip (9:16, 14-30s)
+
+Genre: the @mpz_criativo format. One-canvas world, camera travelling between
+rooms, kinetic type at speaking pace, real UI cards piling and morphing,
+anchor surviving every hand-off. 1080x1920, 30fps (60 if type is fast),
+section 5A numeric defaults throughout.
+
+Structure: hook word/question readable in the first second, small type in a
+void or ghost-echo hero word; the subject's UI/phone card un-rotates in while
+the hook still holds; three to five beats, each a state change or proof
+accumulating beside a still hero (badge counting, ring filling, rows
+reordering, notifications piling); sentence edited in place around an anchor
+word for the claim; mascot/logo punctuation; end card with one CTA held
+1.5-2.5s, or a hidden-seam loop back to the hook. Voiceover optional; if
+present, words land just before they are spoken; if absent, hits land on
+arrivals. Keep meaning out of the top 8% and bottom 18%.
+
+### F. Kinetic-type explainer / tutorial (20-60s)
+
+Genre: teach one idea with the motion itself. Landscape or vertical,
+voiceover-paced word-by-word type, UI rooms the camera flies between, cursor
+performing the steps, the technique shown on screen (easing curves held for a
+screenshot, rig layers named). Structure: question hook from a real comment
+or search bar; wrong way shown fast; right way in three steps, each step a
+room the camera travels to; recap sentence edited in place; end card. Watch
+the corpus flaws: no sagging middle, no silent tail, no filler loop; if a
+section cannot hold overlap and drift, cut it.
+
+### G. Mascot / UI pile-up loop (10-20s, any aspect)
+
+Genre: character or anchor element stays while its world escalates: search
+bar, notifications piling with stagger, error dialog on top, app screens
+morphing under the anchor, streak/division/reward states counting up,
+celebration once. Persistent chrome (status bar, anchor) sells one device,
+one space. Loop seam hidden under the anchor or a black frame. Character
+states are poses with squash/rotation settle, never a static sticker sliding.
+
 ## 8. Render, motion blur, and finish
 
 - Subframe motion blur is not optional for fast motion: render SUB steps per output frame and blend. Default SUB=4 at 60fps for UI morphs (render.mjs above, `tmix` then keep 1 in SUB). Fast kinetic type may need up to 8-10 averaged subframes; 5 can show stepped ghosting on the fastest moves. Check a strip of frames around the fastest moment; if ghosts step, raise SUB. Slow premium pieces can use SUB=2. State SUB in the render contract.
@@ -307,6 +433,7 @@ These bans apply in the brief, the templates, the critique scoring, and the gate
 12. Wrong aspect for the platform; center-cropping instead of re-composing.
 13. Believing "one prompt, fifteen minutes." The one-liner is saturated; specify intent in a real brief (inputs, direction, structure, build rules, gotchas), then iterate with editor's notes. Budget for the harness: rules, assets, reference, grid, sound, critique. That is the 90%.
 14. Motion that blocks, cannot be interrupted, or punishes repetition (interface motion).
+15. Zero-overlap hand-offs, white/black gap beats, frozen holds, single-property entrances (plain fade or plain slide alone), letter-by-letter sentences, type too small to read on a phone, typos in hero text, dead tails, filler loops, silent padding. The section 5A defaults exist because these are exactly what reads amateur.
 
 Gotchas that burn a render:
 
@@ -327,7 +454,7 @@ Never present a first render. Never waste a full render before stills pass. The 
    - `ffmpeg -i out/final.mp4 -vf "fps=2,scale=270:-1,tile=6x5" -frames:v 1 out/contact.png` (from a render) or the same tiling from seek() stills before it.
    - `ffmpeg -i out/final.mp4 -vf "fps=1,scale=360:-1,tile=5x3" -frames:v 1 out/phone.png`
    - `ffmpeg -ss 4.1 -i out/final.mp4 -vf "scale=320:-1,tile=12x1" -frames:v 1 out/strip.png` (adjust the timestamp to the fast moment)
-3. Score 1-10, in writing: hook in first 2s, hierarchy, type legibility at phone size, choreography/variety (new thing every 2-4s or state every 1-2 beats), easing/spring feel, transitions, brand accuracy, sound sync, comfort, ending/signature. Hunt specifically for ban-list violations, settled gaps where exit and entrance should overlap, overlapping text during swaps, sliding instead of springing, blurry scaled text, dead beats, loop-seam stutter.
+3. Score 1-10, in writing: hook in first 2s, hierarchy, type legibility at phone size, choreography/variety (new thing every 2-4s or state every 1-2 beats), easing/spring feel, transitions, brand accuracy, sound sync, comfort, ending/signature. Hunt specifically for ban-list violations, settled gaps where exit and entrance should overlap, overlapping text during swaps, sliding instead of springing, blurry scaled text, dead beats, loop-seam stutter. For social motion also measure: mid-transition frames show outgoing and incoming coexisting (overlap 200-500ms), near-static frames under 5% by frame-diff, every hold drifts, hero text proofread, no dead tail.
 4. Fix only the three worst problems, with timestamps. Re-render stills (or affected seconds). Repeat at least 3 rounds, until every category is at least 8 (7-8 minimum for a quick social cut). Log scores and fixes in `docs/review_log.md` for longer pieces.
 5. Scan for one-frame pops/flashes (frame-difference spikes outside declared cuts) and fix them; a single bad frame reads as a glitch even when stills pass.
 6. Full render with subframe motion blur, then extract frames from the actual MP4 (not the source) at each beat and inspect: no black or broken frames, no clipped type, no element escaping its container, settled final frame clean, loop seam invisible when looping (`ffmpeg -stream_loop 1 -i out/final.mp4 -c copy out/loop_check.mp4` and watch the seam).
@@ -354,5 +481,6 @@ A piece that skips the timing chart, the contact sheet, the scored critique, or 
 - Muhammad Abubakr, product-launch-motion (MIT; one-shape launch taste system), and hculap, skill-motion-graphic (MIT), compared and adapted with credit.
 - HeyGen HyperFrames (Apache-2.0) and GreenSock GSAP skills (MIT): framework routes, install from source, not vendored.
 - Worked example in this repo, `examples/motion-design/` (18s brand film supplied by the user; choreography reference only, branding not to reuse): fluid overlapping cards/type, route draw with counting HUD, FLIP leaderboard, heatmap morphing into logo. Timing chart beside the video.
+- @mpz_criativo, fluid social motion reference corpus (19 videos analyzed frame by frame for section 5A; structure/motion reference only, footage and branding not to reuse): https://www.tiktok.com/@mpz_criativo — corpus index in `examples/motion-design/mpz-criativo/README.md`
 - Lukas Margerie, How to Make Insane Motion Graphics With Opus 5.5: https://www.youtube.com/watch?v=4wk7nTZler4
 - Felipe Borges / Fala IA!, Como Fazer Motion Graphics INSANOS com Opus 5.5: https://www.youtube.com/watch?v=747ZnEtsRbg
