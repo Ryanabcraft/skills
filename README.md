@@ -19,6 +19,7 @@ curl -fsSL https://raw.githubusercontent.com/Ryanabcraft/skills/main/install.sh 
 Windows (PowerShell):
 
 ```powershell
+cd $HOME
 irm https://raw.githubusercontent.com/Ryanabcraft/skills/main/install.ps1 -OutFile install.ps1; powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
