@@ -11,61 +11,6 @@
   if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
   document.documentElement.dataset.theme=t}catch(e){}})();
 
-/* 17: segurar e arrastar pra rolar + embalo. Mouse/caneta no custom,
-   toque continua nativo. Limiar clique x arrastar ~5px: arrastou,
-   o clique do fim é suprimido uma vez e nenhuma aba ativa. */
-function dragScroll(el,inner,onScroll){
-  let down=false,dragged=false,startX=0,startScroll=0,hist=[],raf=0,over=0;
-  el.querySelectorAll('a,img').forEach(n=>n.draggable=false);
-  el.addEventListener('dragstart',e=>e.preventDefault());
-  function setOver(v){over=v;if(inner)inner.style.transform=v?`translateX(${v}px)`:''}
-  function glide(v){ /* embalo: desaceleração ~0.998/ms, agarra de novo interrompe */
-    if(reduced||Math.abs(v)<0.02)return;let last=performance.now();
-    (function step(t){const dt=Math.min(50,t-last);last=t;
-      el.scrollLeft-=v*dt;v*=Math.pow(0.998,dt);
-      if(Math.abs(v)>0.02&&el.scrollLeft>0&&el.scrollLeft<el.scrollWidth-el.clientWidth)
-        raf=requestAnimationFrame(step);onScroll&&onScroll()})(last)}
-  el.addEventListener('pointerdown',e=>{
-    if(e.pointerType==='touch')return; /* toque: rolagem nativa, sem brigar */
-    cancelAnimationFrame(raf);down=true;dragged=false;
-    startX=e.clientX;startScroll=el.scrollLeft;hist=[[e.clientX,performance.now()]];
-    el.setPointerCapture(e.pointerId)});
-  el.addEventListener('pointermove',e=>{
-    if(!down)return;const dx=e.clientX-startX;
-    if(!dragged&&Math.abs(dx)>5){dragged=true;el.classList.add('dragging')}
-    if(!dragged)return;
-    const target=startScroll-dx,max=el.scrollWidth-el.clientWidth;
-    if(target<0)setOver(-target*0.35),el.scrollLeft=0;          /* elástico nas bordas */
-    else if(target>max)setOver(-(target-max)*0.35),el.scrollLeft=max;
-    else setOver(0),el.scrollLeft=target;                       /* 1:1 grudado */
-    const now=performance.now();hist.push([e.clientX,now]);
-    hist=hist.filter(h=>now-h[1]<100);onScroll&&onScroll()});
-  function release(){
-    if(!down)return;down=false;el.classList.remove('dragging');
-    if(over){const from=over,t0=performance.now(); /* volta elástica pra borda */
-      (function back(t){const p=reduced?1:Math.min(1,(t-t0)/260);
-        setOver(from*(1-p)*(1-p));if(p<1)raf=requestAnimationFrame(back)})(t0)}
-    if(dragged){
-      const [x0,t0]=hist[0],[x1,t1]=hist[hist.length-1];
-      glide(t1>t0?(x1-x0)/(t1-t0):0);
-      el.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()},
-        {capture:true,once:true}); /* arrastar nunca ativa a aba debaixo */
-    }}
-  el.addEventListener('pointerup',release);
-  el.addEventListener('pointercancel',release);
-}
-const dragStrip=$('#dragStrip'),dragWrap=$('#dragWrap'),dragStatus=$('#dragStatus');
-function dragFades(){const max=dragStrip.scrollWidth-dragStrip.clientWidth;
-  dragWrap.classList.toggle('can-left',dragStrip.scrollLeft>4);
-  dragWrap.classList.toggle('can-right',dragStrip.scrollLeft<max-4)}
-dragScroll(dragStrip,$('#dragTrack'),dragFades);
-dragStrip.addEventListener('scroll',dragFades,{passive:true});
-addEventListener('resize',dragFades);dragFades();
-$$('#dragTrack button').forEach(btn=>btn.onclick=()=>{
-  $$('#dragTrack button').forEach(b=>b.setAttribute('aria-selected',b===btn));
-  dragStatus.textContent='Selecionado: '+btn.textContent;
-  dragStrip.scrollTo({left:Math.max(0,btn.offsetLeft-16),behavior:reduced?'auto':'smooth'})});
-dragScroll($('.bar nav'),null,null); /* nav da barra também arrasta */
 </script>
 <style>
   /* Tokens: toda cor sai daqui, nos dois temas. Nada de cor solta em seção. */
@@ -87,8 +32,8 @@ dragScroll($('.bar nav'),null,null); /* nav da barra também arrasta */
   button{font:inherit;cursor:pointer;color:inherit;user-select:none}
   button:active{transform:scale(.97)}
   :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-  main{max-width:760px;margin:auto;padding:24px 16px 64px;display:grid;gap:20px;scroll-margin-top:76px}
-  section{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;scroll-margin-top:84px}
+  main{max-width:760px;margin:auto;padding:24px 16px 64px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;scroll-margin-top:76px}
+  section{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;scroll-margin-top:84px;min-width:0}
   h1{font-size:clamp(26px,5vw,36px);margin:8px 0 0} h2{font-size:17px;margin:0 0 6px}
   .note{color:var(--muted);margin:0 0 14px;font-size:14px}
 
@@ -140,14 +85,21 @@ dragScroll($('.bar nav'),null,null); /* nav da barra também arrasta */
   .magnet-wrap{display:inline-block;padding:28px}
   .magnet{background:var(--text);color:var(--bg);border:0;border-radius:999px;padding:14px 28px;min-height:44px;
     transition:transform .2s ease-out}
-  /* 4 aba deslizante */
-  .tabs{position:relative;display:inline-flex;max-width:100%;overflow-x:auto;background:var(--surface-2);
-    border-radius:999px;padding:4px;scrollbar-width:none}
+  /* 4 aba deslizante + drag-selection: segmented/abas NÃO é faixa de
+     drag-scroll. Todos os segmentos cabem, a barra nunca anda nem rola;
+     segurar e arrastar move SÓ a pill, que segue o ponteiro e encaixa
+     (snap) no segmento ao soltar. Clique curto e teclado continuam. */
+  .tabs{position:relative;display:flex;width:min(440px,100%);background:var(--surface-2);
+    border-radius:999px;padding:4px;cursor:grab;touch-action:pan-y;user-select:none}
   .tabs .pill{position:absolute;top:4px;bottom:4px;left:0;background:var(--surface);border-radius:999px;
-    box-shadow:0 1px 4px rgb(0 0 0/.2);transition:transform .36s cubic-bezier(.34,1.3,.64,1),width .36s var(--ease)}
-  .tabs button{position:relative;border:0;background:none;padding:10px 18px;border-radius:999px;min-height:44px;
-    transition:color .2s}
-  .tabs button[aria-selected="true"]{font-weight:700}
+    box-shadow:0 1px 4px rgb(0 0 0/.2);pointer-events:none;
+    transition:transform .36s cubic-bezier(.34,1.3,.64,1),width .36s var(--ease)}
+  .tabs.drag-selecting{cursor:grabbing}
+  .tabs.drag-selecting .pill{transition:width .18s var(--ease);box-shadow:0 4px 14px rgb(0 0 0/.25)}
+  .tabs.drag-selecting button{pointer-events:none}
+  .tabs button{position:relative;flex:1 1 0;border:0;background:none;padding:10px 8px;border-radius:999px;
+    min-height:44px;cursor:inherit;transition:color .2s}
+  .tabs button[aria-selected="true"],.tabs button.preview{font-weight:700}
   /* 5/15 esqueleto no formato exato do conteúdo */
   .skeleton{display:grid;gap:10px}
   .skeleton .line{height:16px;border-radius:6px;background:linear-gradient(100deg,var(--surface-2) 40%,var(--border) 50%,var(--surface-2) 60%);
@@ -255,13 +207,13 @@ dragScroll($('.bar nav'),null,null); /* nav da barra também arrasta */
     border:2px solid transparent;background-clip:padding-box}
   ::-webkit-scrollbar-thumb:hover{background:var(--scroll-thumb-hover);
     border:2px solid transparent;background-clip:padding-box}
-  /* faixa de abas/nav esconde a barra e usa arrastar + fade na borda */
-  .tabs,.bar nav,.drag-strip{scrollbar-width:none}
-  .tabs::-webkit-scrollbar,.bar nav::-webkit-scrollbar,
-  .drag-strip::-webkit-scrollbar{display:none}
+  /* rail com overflow (nav/chips) esconde a barra e usa drag-scroll + fade.
+     Segmented/abas não tem barra pra esconder: cabe tudo, arrastar é seleção. */
+  .bar nav,.drag-strip{scrollbar-width:none}
+  .bar nav::-webkit-scrollbar,.drag-strip::-webkit-scrollbar{display:none}
 
-  /* 17: segurar e arrastar pra rolar. Cursor grab/grabbing, fade na borda
-     que ainda tem conteúdo, item espiando cortado. */
+  /* 17: drag-scroll SÓ em rail com overflow (nav, chips, carrossel).
+     Cursor grab/grabbing, fade na borda que ainda tem conteúdo. */
   .drag-wrap{position:relative}
   .drag-wrap::before,.drag-wrap::after{content:"";position:absolute;top:0;bottom:0;
     width:36px;z-index:2;pointer-events:none;opacity:0;transition:opacity .2s}
@@ -276,7 +228,7 @@ dragScroll($('.bar nav'),null,null); /* nav da barra também arrasta */
   .drag-track button{flex:none;min-height:44px;padding:10px 18px;border-radius:999px;
     border:1px solid var(--border);background:var(--surface-2);font-weight:600;
     transition:background .18s var(--ease),color .18s var(--ease)}
-  .drag-track button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);
+  .drag-track button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);
     border-color:transparent}
   .bar nav{cursor:grab}
   .bar nav.dragging{cursor:grabbing;user-select:none}
@@ -317,8 +269,9 @@ dragScroll($('.bar nav'),null,null); /* nav da barra também arrasta */
     <p id="hold-status" aria-live="polite"></p></section>
   <section><h2>3. Botão imã</h2>
     <span class="magnet-wrap" id="magnetWrap"><button class="magnet" id="magnet">Começar →</button></span></section>
-  <section><h2>4. Aba deslizante</h2>
-    <div class="tabs" id="tabs1" role="tablist" aria-label="Período"><span class="pill" id="pill"></span>
+  <section><h2>4. Aba deslizante com drag-selection</h2>
+    <p class="note">Segura e arrasta: só a pill segue o mouse/dedo e encaixa no segmento ao soltar. A barra inteira não anda. Clique curto e setas do teclado continuam valendo.</p>
+    <div class="tabs" id="tabs1" role="tablist" aria-label="Período" data-drag-selection><span class="pill" id="pill"></span>
       <button role="tab" aria-selected="true">Dia</button><button role="tab" aria-selected="false">Semana</button>
       <button role="tab" aria-selected="false">Mês</button><button role="tab" aria-selected="false">Ano</button></div></section>
   <section><h2>5. Carregar e revelar</h2>
@@ -378,8 +331,8 @@ dragScroll($('.bar nav'),null,null); /* nav da barra também arrasta */
     A página inteira troca de uma vez, sem metade claro metade escuro.</p></section>
 
   <section id="abas"><h2>15. Abas com skeleton</h2>
-    <p class="note">Um painel por vez, inclusive no meio da troca. Skeleton no formato exato do conteúdo.</p>
-    <div class="tabs" role="tablist" aria-label="Recursos"><span class="pill" id="pill2"></span>
+    <p class="note">Um painel por vez, inclusive no meio da troca. Skeleton no formato exato do conteúdo. Arrastar move a pill e o painel troca uma vez, no encaixe ao soltar.</p>
+    <div class="tabs" role="tablist" aria-label="Recursos" data-drag-selection><span class="pill" id="pill2"></span>
       <button role="tab" aria-selected="true" data-panel="0">História</button>
       <button role="tab" aria-selected="false" data-panel="1">Recursos</button>
       <button role="tab" aria-selected="false" data-panel="2">Números</button></div>
@@ -398,25 +351,26 @@ dragScroll($('.bar nav'),null,null); /* nav da barra também arrasta */
     <div class="bar-row"><span>2025</span><div class="track"><div class="fill" data-w="100"></div></div><span class="val">79,8 bi</span></div>
   </section>
 
-  <section id="arrastar"><h2>17. Segurar e arrastar + scrollbar fina</h2>
-    <p class="note">Segura com o mouse e arrasta a faixa: anda grudado no ponto, solta com embalo e arrastar por cima das abas não ativa nenhuma. Clique curto ativa. A barra da página e a da caixa de código são finas, arredondadas e nos dois temas.</p>
+  <section id="arrastar"><h2>17. Drag-scroll em rail com overflow + scrollbar fina</h2>
+    <p class="note">Isto é uma faixa de chips que transborda, não um segmented: aqui segurar e arrastar rola o conteúdo, grudado no ponto, com embalo ao soltar, e arrastar por cima não seleciona chip nenhum. Clique curto seleciona. Segmented/abas (exemplos 4 e 15) é o contrário: a barra fica, a pill anda. A barra da página e a da caixa de código são finas, arredondadas e nos dois temas.</p>
     <div class="drag-wrap" id="dragWrap">
-      <div class="drag-strip" id="dragStrip" data-drag-scroll role="tablist" aria-label="Categorias">
+      <div class="drag-strip" id="dragStrip" data-drag-scroll role="group" aria-label="Categorias">
         <div class="drag-track" id="dragTrack">
-          <button role="tab" aria-selected="true">Início</button><button role="tab" aria-selected="false">História</button>
-          <button role="tab" aria-selected="false">Recursos</button><button role="tab" aria-selected="false">Preços</button>
-          <button role="tab" aria-selected="false">Depoimentos</button><button role="tab" aria-selected="false">Perguntas</button>
-          <button role="tab" aria-selected="false">Suporte</button><button role="tab" aria-selected="false">Comunidade</button>
-          <button role="tab" aria-selected="false">Blog</button><button role="tab" aria-selected="false">Contato</button>
+          <button aria-pressed="true">Início</button><button aria-pressed="false">História</button>
+          <button aria-pressed="false">Recursos</button><button aria-pressed="false">Preços</button>
+          <button aria-pressed="false">Depoimentos</button><button aria-pressed="false">Perguntas</button>
+          <button aria-pressed="false">Suporte</button><button aria-pressed="false">Comunidade</button>
+          <button aria-pressed="false">Blog</button><button aria-pressed="false">Contato</button>
         </div>
       </div>
     </div>
     <p class="note" id="dragStatus" aria-live="polite" style="margin:12px 0 0">Selecionado: Início</p>
-    <div class="scroll-box" tabindex="0" aria-label="Código de exemplo com rolagem">const faixa = document.querySelector('.drag-strip');
-faixa.addEventListener('pointerdown', segurar);
-faixa.addEventListener('pointermove', arrastar); // 1:1, grudado
-faixa.addEventListener('pointerup', soltar);     // embalo ao soltar
-// clique curto ativa a aba, arrastar nunca ativa
+    <div class="scroll-box" tabindex="0" aria-label="Código de exemplo com rolagem">const rail = document.querySelector('[data-drag-scroll]'); // nav/chips/carrossel
+rail.addEventListener('pointerdown', segurar);
+rail.addEventListener('pointermove', arrastar); // 1:1, grudado, só se transborda
+rail.addEventListener('pointerup', soltar);     // embalo ao soltar
+// clique curto ativa o chip, arrastar nunca ativa
+// segmented/abas: data-drag-selection, pill segue e encaixa, barra parada
 // scrollbar fina nos tokens, claro e escuro
 // linha extra pra rolar dentro da caixa
 // linha extra pra rolar dentro da caixa
@@ -452,17 +406,65 @@ wrap.addEventListener('pointermove',e=>{if(matchMedia('(hover: none)').matches||
   const r=wrap.getBoundingClientRect();
   magnet.style.transform=`translate(${Math.max(-10,Math.min(10,(e.clientX-r.left-r.width/2)*.25))}px,${Math.max(-8,Math.min(8,(e.clientY-r.top-r.height/2)*.25))}px)`});
 wrap.addEventListener('pointerleave',()=>magnet.style.transform='');
-/* 4 + 15: pill deslizante reutilizável */
+/* 4 + 15: pill deslizante com drag-selection. Segmented/abas: a barra
+   NUNCA anda nem rola. Segurar e arrastar move só a pill, grudada no
+   ponteiro; soltar encaixa (snap) no segmento e troca o painel uma vez.
+   Clique curto (<6px) seleciona o segmento tocado, setas/Home/End idem. */
 function slidingTabs(pill,tabs,onPick){
-  function move(btn){pill.style.width=btn.offsetWidth+'px';pill.style.transform=`translateX(${btn.offsetLeft}px)`;
-    tabs.forEach(b=>b.setAttribute('aria-selected',b===btn))}
-  tabs.forEach((b,i)=>{b.onclick=()=>{move(b);onPick&&onPick(i,b)};
+  const bar=pill.parentElement;
+  let current=tabs.findIndex(b=>b.getAttribute('aria-selected')==='true');
+  if(current<0)current=0;
+  function place(btn){pill.style.width=btn.offsetWidth+'px';
+    pill.style.transform=`translateX(${btn.offsetLeft}px)`}
+  function select(i,notify=true){const changed=i!==current;current=i;
+    tabs.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);
+      b.tabIndex=j===i?0:-1;b.classList.remove('preview')});
+    place(tabs[i]);if(notify&&changed&&onPick)onPick(i,tabs[i])}
+  tabs.forEach((b,i)=>{b.onclick=()=>select(i);
     b.addEventListener('keydown',e=>{let j=null;
       if(e.key==='ArrowRight')j=(i+1)%tabs.length;
       if(e.key==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;
-      if(j!==null){tabs[j].focus();tabs[j].click()}})});
-  move(tabs[0]);addEventListener('resize',()=>move(tabs.find(b=>b.getAttribute('aria-selected')==='true')||tabs[0]));
-  return move}
+      if(e.key==='Home')j=0;
+      if(e.key==='End')j=tabs.length-1;
+      if(j!==null){e.preventDefault();tabs[j].focus();select(j)}})});
+  /* drag-selection: mouse, caneta e toque (touch-action:pan-y deixa a
+     página rolar na vertical). A pill segue o centro do ponteiro,
+     limitada aos centros do primeiro/último segmento. */
+  let down=false,dragging=false,startX=0,from=current,hist=[];
+  const center=b=>b.offsetLeft+b.offsetWidth/2;
+  function nearest(x){let best=0,bd=1e9;
+    tabs.forEach((b,i)=>{const d=Math.abs(center(b)-x);if(d<bd){bd=d;best=i}});return best}
+  function follow(clientX){const r=bar.getBoundingClientRect();
+    const x=Math.max(center(tabs[0]),Math.min(center(tabs[tabs.length-1]),clientX-r.left));
+    const near=tabs[nearest(x)];
+    pill.style.width=near.offsetWidth+'px'; /* largura vira a do segmento */
+    pill.style.transform=`translateX(${x-near.offsetWidth/2}px)`;
+    tabs.forEach(b=>b.classList.toggle('preview',b===near));return x}
+  bar.addEventListener('pointerdown',e=>{if(e.button>0)return;
+    down=true;dragging=false;from=current;startX=e.clientX;
+    hist=[[e.clientX,performance.now()]];try{bar.setPointerCapture(e.pointerId)}catch(_){}});
+  bar.addEventListener('pointermove',e=>{if(!down)return;
+    if(!dragging&&Math.abs(e.clientX-startX)>5){dragging=true;
+      bar.classList.add('drag-selecting')}
+    if(!dragging)return;
+    follow(e.clientX);
+    const now=performance.now();hist.push([e.clientX,now]);
+    hist=hist.filter(h=>now-h[1]<100)});
+  function release(cancelled){if(!down)return;down=false;
+    bar.classList.remove('drag-selecting');
+    if(!dragging)return; /* clique curto: o click normal seleciona */
+    bar.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation()},
+      {capture:true,once:true}); /* arrastar não dispara clique no fim */
+    if(cancelled){select(from,false);return} /* cancelou: volta, sem painel */
+    const [x0,t0]=hist[0],[x1,t1]=hist[hist.length-1];
+    const vel=t1>t0?(x1-x0)/(t1-t0):0;
+    const projected=x1+Math.max(-60,Math.min(60,vel*90)); /* embalo curto */
+    select(nearest(projected-bar.getBoundingClientRect().left))}
+  bar.addEventListener('pointerup',()=>release(false));
+  bar.addEventListener('pointercancel',()=>release(true));
+  select(current,false);
+  addEventListener('resize',()=>{if(!dragging)place(tabs[current])});
+  return select}
 slidingTabs($('#pill'),$$('#tabs1 button'));
 /* 5 */ const card=$('#card');
 const skeletonHTML='<div class="skeleton"><div class="line"></div><div class="line"></div><div class="line short"></div></div>';
@@ -556,6 +558,65 @@ if('IntersectionObserver' in window){
     {threshold:.25}).observe(statsEl);
   setTimeout(runStats,2500); /* fallback: conteúdo nunca fica esperando */
 }else runStats();
+
+/* 17: drag-scroll SÓ em rail que transborda (nav da barra, chips,
+   carrossel). Segmented/abas fica fora: lá é drag-selection (acima).
+   Mouse/caneta no custom, toque continua nativo. Limiar ~5px: arrastou,
+   o clique do fim é suprimido uma vez e nada ativa. Rail que cabe não
+   arrasta: sem overflow, sem gesto. */
+function dragScroll(el,inner,onScroll){
+  let down=false,dragged=false,startX=0,startScroll=0,hist=[],raf=0,over=0;
+  el.querySelectorAll('a,img').forEach(n=>n.draggable=false);
+  el.addEventListener('dragstart',e=>e.preventDefault());
+  function setOver(v){over=v;if(inner)inner.style.transform=v?`translateX(${v}px)`:''}
+  function glide(v){ /* embalo: desaceleração ~0.998/ms, agarrar interrompe */
+    if(reduced||Math.abs(v)<0.02)return;let last=performance.now();
+    (function step(t){const dt=Math.min(50,t-last);last=t;
+      el.scrollLeft-=v*dt;v*=Math.pow(0.998,dt);
+      if(Math.abs(v)>0.02&&el.scrollLeft>0&&el.scrollLeft<el.scrollWidth-el.clientWidth)
+        raf=requestAnimationFrame(step);onScroll&&onScroll()})(last)}
+  el.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='touch')return; /* toque: rolagem nativa, sem brigar */
+    if(el.scrollWidth<=el.clientWidth)return; /* cabe: não é rail, não arrasta */
+    cancelAnimationFrame(raf);down=true;dragged=false;
+    startX=e.clientX;startScroll=el.scrollLeft;hist=[[e.clientX,performance.now()]];
+    try{el.setPointerCapture(e.pointerId)}catch(_){}});
+  el.addEventListener('pointermove',e=>{
+    if(!down)return;const dx=e.clientX-startX;
+    if(!dragged&&Math.abs(dx)>5){dragged=true;el.classList.add('dragging')}
+    if(!dragged)return;
+    const target=startScroll-dx,max=el.scrollWidth-el.clientWidth;
+    if(target<0)setOver(-target*0.35),el.scrollLeft=0;          /* elástico nas bordas */
+    else if(target>max)setOver(-(target-max)*0.35),el.scrollLeft=max;
+    else setOver(0),el.scrollLeft=target;                       /* 1:1 grudado */
+    const now=performance.now();hist.push([e.clientX,now]);
+    hist=hist.filter(h=>now-h[1]<100);onScroll&&onScroll()});
+  function release(){
+    if(!down)return;down=false;el.classList.remove('dragging');
+    if(over){const from=over,t0=performance.now(); /* volta elástica pra borda */
+      (function back(t){const p=reduced?1:Math.min(1,(t-t0)/260);
+        setOver(from*(1-p)*(1-p));if(p<1)raf=requestAnimationFrame(back)})(t0)}
+    if(dragged){
+      const [x0,t0]=hist[0],[x1,t1]=hist[hist.length-1];
+      glide(t1>t0?(x1-x0)/(t1-t0):0);
+      el.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()},
+        {capture:true,once:true}); /* arrastar nunca ativa o chip debaixo */
+    }}
+  el.addEventListener('pointerup',release);
+  el.addEventListener('pointercancel',release);
+}
+const dragStrip=$('#dragStrip'),dragWrap=$('#dragWrap'),dragStatus=$('#dragStatus');
+function dragFades(){const max=dragStrip.scrollWidth-dragStrip.clientWidth;
+  dragWrap.classList.toggle('can-left',dragStrip.scrollLeft>4);
+  dragWrap.classList.toggle('can-right',dragStrip.scrollLeft<max-4)}
+dragScroll(dragStrip,$('#dragTrack'),dragFades);
+dragStrip.addEventListener('scroll',dragFades,{passive:true});
+addEventListener('resize',dragFades);dragFades();
+$$('#dragTrack button').forEach(btn=>btn.onclick=()=>{
+  $$('#dragTrack button').forEach(b=>b.setAttribute('aria-pressed',b===btn));
+  dragStatus.textContent='Selecionado: '+btn.textContent;
+  dragStrip.scrollTo({left:Math.max(0,btn.offsetLeft-16),behavior:reduced?'auto':'smooth'})});
+dragScroll($('.bar nav'),null,null); /* nav com overflow também é rail */
 </script>
 </body>
 </html>
