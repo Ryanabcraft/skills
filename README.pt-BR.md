@@ -43,7 +43,7 @@ npx -y skills@latest add Ryanabcraft/skills -g --skill '*' -y
 
 ## Skills
 
-- [frontend-design](skills/frontend-design/SKILL.md): uma skill de design forte, modos por superfície, direção de gosto, DESIGN.md, imagem para código, auditoria de guidelines, conferência visual no navegador, movimento fluido estilo Apple, loading honesto, 41 exemplos vivos de micro-interações e padrões (botões, toast com desfazer, gaveta, busca de comandos, brilho opcional, leis de Fitts/Hick/Doherty), orçamento de performance pra celular fraco e adaptação pra todo dispositivo.
+- [frontend-design](skills/frontend-design/SKILL.md): uma skill de design forte, modos por superfície, direção de gosto, DESIGN.md, imagem para código, auditoria de guidelines, teste obrigatório no navegador depois de construir, movimento fluido estilo Apple, loading honesto, 41 exemplos vivos de micro-interações e padrões (botões, toast com desfazer, gaveta, busca de comandos, brilho opcional, leis de Fitts/Hick/Doherty), orçamento de performance pra celular fraco e adaptação pra todo dispositivo.
 - [website-compliance](skills/website-compliance/SKILL.md): revisão antes de publicar site e app de cliente, LGPD, cookies, termos, pagamento do jeito certo (Pix, gateway, webhook, estorno), acessibilidade e honestidade comercial.
 - [gsap-animation](skills/gsap-animation/SKILL.md): animação JavaScript com GSAP, timelines e ScrollTrigger.
 - [webgl-animation](skills/webgl-animation/SKILL.md): shaders, Three.js e partículas, com limite pra celular fraco.
