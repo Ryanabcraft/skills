@@ -415,19 +415,28 @@ wrap.addEventListener('pointerleave',()=>magnet.style.transform='');
    NUNCA anda nem rola. Segurar e arrastar move só a pill, grudada no
    ponteiro, e seleção + painel trocam AO VIVO conforme a pill passa
    por cada botão; soltar só encaixa (snap) a pill no segmento.
-   Clique curto (<6px) seleciona o segmento tocado, setas/Home/End idem. */
+   Clique curto (<6px) seleciona o segmento tocado, setas/Home/End idem.
+   UM helper compartilhado pra TODAS as instâncias da página (segmented,
+   abas, nav com pill ativa, filtro, toggle group, paginação): nada de
+   cópia por instância que diverge, e nada de drag só no exemplo/hero
+   enquanto outra instância só clica. Antes de entregar, inventaria
+   todas e testa cada uma arrastando além das DUAS pontas. */
 function slidingTabs(pill,tabs,onPick){
   const bar=pill.parentElement;
   let current=tabs.findIndex(b=>b.getAttribute('aria-selected')==='true');
   if(current<0)current=0;
-  /* Contenção dura, estilo Apple: a pill fica SEMPRE dentro do track, com
-     o padding interno (inset) dos dois lados, em todo frame: arrastando
-     além do primeiro/último segmento, com a largura mudando (morph),
-     no snap com overshoot, no clique e no resize. Clampar só o centro
-     nos centros dos segmentos das pontas não basta: com a pill mais
-     larga que o segmento da ponta, a borda vaza. O clamp é pela borda,
-     recalculado com a largura atual a cada frame:
-     inset <= left e left + largura <= larguraDoTrack - inset. */
+  /* Contenção dura nos DOIS lados, estilo Apple: a pill fica SEMPRE
+     dentro do track, com o padding interno (inset) à esquerda E à
+     direita, em todo frame: ponteiro arrastado bem além de qualquer
+     ponta, largura mudando (morph) mais larga que o segmento da ponta,
+     snap elástico com overshoot pro primeiro/último segmento, clique
+     e resize. Clampar só o centro nos centros dos segmentos das pontas
+     não basta: com a pill mais larga que o segmento da ponta, uma
+     borda vaza (esquerda na primeira, direita na última). O clamp é
+     pela borda renderizada, recalculado com a largura atual a cada
+     frame, aqui no helper compartilhado pra toda instância herdar:
+     inset <= left e left + largura <= larguraDoTrack - inset.
+     overflow:hidden no track não é a correção, só esconde o vazamento. */
   const inset=()=>parseFloat(getComputedStyle(bar).paddingLeft)||0;
   const clampLeft=(left,w)=>{const p=inset(),max=bar.offsetWidth-p-w;
     return Math.max(p,Math.min(Math.max(p,max),left))};
