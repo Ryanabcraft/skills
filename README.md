@@ -29,3 +29,8 @@ The installer detects the agents on the machine. Use `--agent '*'` to install fo
 - [gsap-animation](skills/gsap-animation/SKILL.md): JavaScript animation with GSAP, timelines, and ScrollTrigger.
 - [webgl-animation](skills/webgl-animation/SKILL.md): shaders, Three.js, and particles, with limits for weak phones.
 - [debugging](skills/debugging/SKILL.md): find the real cause before fixing: tight reproduction loop, ranked hypotheses, one change at a time, regression proof.
+- [security-check](skills/security-check/SKILL.md): authorized pentest and report: scope first, fake data only, no leaking real data, proof for every finding.
+- [ship-it](skills/ship-it/SKILL.md): publish and prove it is live: version bump, deploy, cache-aware verification, rollback plan.
+- [research](skills/research/SKILL.md): verified sources, checked numbers, exact dates, honest gaps, citations the reader can check.
+- [code-review](skills/code-review/SKILL.md): review for real bugs first, findings by severity with file and line, no style nitpick flood.
+- [planning](skills/planning/SKILL.md): grill the plan before building: design tree, frontier questions, recommended answer each.
