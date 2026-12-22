@@ -1,135 +1,322 @@
 ---
 name: motion-design
-description: "Professional motion graphics and motion design for video (MP4) and animated interfaces: director's brief, beat grid, storyboard, easing and springs, kinetic type, choreography, sound sync, deterministic render, and frame QA. Use when making a motion graphics video, logo animation, product film, social clip, animated explainer, or judging whether animation looks professional."
+description: "Code-rendered motion graphics and motion design for video (MP4) and animated interfaces, in the style of the viral Opus 5.5 showreels: one HTML file, seek(t) as a pure function of time, closed-form springs, beat grid, one-shape UI morphs, kinetic type, subframe motion blur, headless-browser frame capture, FFmpeg encode, contact-sheet critique. Use when making a motion graphics video, showreel, logo animation, product launch film, social clip, animated explainer, UI morph loop, or judging whether animation looks professional."
 ---
 
 # Motion Design
 
-Adapted in own words from public sources, credited at the end: Apple Human Interface Guidelines (Motion), WWDC24 "Enhance your UI animations and transitions", WWDC24 "Create custom visual effects with SwiftUI", WWDC23 "Design considerations for vision and motion", PlayPlay's motion graphics examples, and two workflow videos on programmatic motion graphics (Lukas Margerie; Felipe Borges / Fala IA!). Take the grammar, never the content, logos, characters, or text of a reference.
+Code-rendered motion, the way the viral Opus 5.5 pieces were made: no video model, no After Effects. The agent writes a program, a headless browser paints every frame, FFmpeg encodes the MP4. Any coding agent can follow this; nothing here needs a specific model.
 
-The core truth: quality is 10% prompt, 90% harness. A professional piece comes from a brief, real brand material, a beat grid, a critique loop, and a deterministic render, not from one clever instruction. An agent does not "render video" by magic: it writes a program (HTML/SVG/canvas, Remotion, HyperFrames, or plain code), steps it frame by frame at a fixed fps, and encodes with FFmpeg. Pick one pipeline and lock it before animating.
+Adapted in own words from public sources, credited at the end: the Opus 5.5 motion corpus indexed at claudevideo.org (357 motion-graphics examples, incl. @stephanlivera's viral 15s showreel, @twoclipping's one-shape UI morph with its open-sourced prompt template, @ajith_io's showreel), Crewmark's 43 Opus 5.5 examples with prompts, Ray Fu's motion-design-studio harness guide, Apple Human Interface Guidelines (Motion) and WWDC motion sessions, and two workflow videos (Lukas Margerie; Felipe Borges / Fala IA!). Take the grammar, never a reference's content, logos, characters, or text.
 
-## 1. Director's brief, before any frame
+The core truth: quality is 10% prompt, 90% harness. "Make a dynamic 15-second motion graphics video, go all out" only worked on top of a deterministic renderer, house rules that ban the AI look, a beat grid, and a loop where the agent looks at its own frames and fixes them. A skill that only lists principles produces centered text on a gradient. This skill is the harness: recipe, code skeletons, timing charts, templates, and a gate. Follow the gate or do not claim the piece is done.
 
-Write the brief first, short and concrete. No brief, no animation.
+## 1. The recipe, locked before animating
 
-- Film in one line: what the viewer must feel and remember after one watch.
-- Audience, platform, format, duration. Format is a design input, not an export afterthought: 9:16 for Reels/TikTok/Shorts (under 15s), 1:1 for feeds (up to 30s), 16:9 for YouTube/presentation. Re-compose per format; never center-crop a 16:9 piece into 9:16.
-- One message. If it can be said in 6 seconds, do not take 30. One visual, one idea per shot.
-- Story arc: hook in the first beat (problem or question before product), product appears and assembles piece by piece, two or three feature moments shown as real actions, one proof number only if it is real and sourced (if none exists, skip it, never invent), signature ending (logo + name/domain). Before/after is the most persuasive arc: pace and color carry the turn.
-- Show, do not tell: animate the real product doing the thing. A screen recording is boring; a UI redrawn from imagination is fake.
-- Motion personality in one word (calm, premium, playful, energetic, trustworthy) and three constants for the whole piece: one signature easing family, three durations (quick / standard / slow), one entrance pattern. Personality comes from a few coherent repeated behaviors, not a different effect per element.
+Pick one pipeline and lock it in a rules file (`docs/rules.md` or the project equivalent) before writing animation code:
 
-## 2. Brand material and reference deconstruction
+- Default: one self-contained HTML file. One canvas (or SVG/DOM stage) at fixed size, one function `window.seek(t)` that paints the exact frame for time `t` in seconds. Canvas for shapes/type/particles, DOM/SVG when real UI text and layout matter, Three.js only for a real 3D moment.
+- Alternatives when the project already uses them: Remotion (React/captions/maps; check its licence, it is source-available, not MIT) or HyperFrames (footage, captions, catalog blocks, editing workflows), same rules (frame = pure function of frame number/time, deterministic render, FFmpeg H.264 out). GSAP only as a paused, seeked timeline in render mode, never wall-clock. Plain seek(t) is the default; frameworks earn their dependency.
+- Render contract, written down: resolution (1920x1080 16:9, 1080x1920 9:16, 1080x1080 or 1440x1440 1:1), fps (30 default, 60 for UI morphs and fast type), duration in exact seconds and beats, codec H.264 `yuv420p`, CRF 16-18, loudness about -14 LUFS, poster frame, versioned outputs (never overwrite the previous render).
+- Format is a design input, not an export afterthought. Re-compose per aspect; never center-crop a 16:9 piece into 9:16. If several formats are required, render each from the same timeline with its own composition pass.
+- Tools: Node + Playwright (Chromium) + FFmpeg + Python with numpy (librosa if analyzing a supplied track). Check they exist before promising a render; install what is missing or say plainly what blocks the render.
 
-- Gather real material before animating: logo, palette with exact hex, typefaces (display vs UI), real screenshots, real copy, real numbers. List what you found before building. Generic output is what happens when nobody supplied a brand: default palette, default type, centered title over a gradient.
-- Never invent UI, numbers, testimonials, prices, or screens. Real assets or clearly labeled recreation. Do not copy protected logos/artwork into a deliverable unless the user owns or supplied them; recreate inspired shapes and gradients instead.
-- Deconstruct a reference when one exists: extract frames every 0.5s, write its grammar (palette, type, shot lengths, transition types, camera movement, texture/grain, how text enters and exits), then write your shot list in that grammar. Grammar yes, content no.
-- Persist consistency in files so the next video matches without re-briefing: a rules file (render contract, look bans, sound, feedback loop), a brand/spec file (colors, fonts, components), and for character work a character bible (angles, proportions, expressions).
+### Determinism rules (no exceptions in render mode)
 
-## 3. Beat grid and timing chart
+- Frame is a pure function of `t`: `seek(t)` computes every position, size, color, opacity, and blur from `t` alone. Same `t`, same pixels, every run, in any order.
+- No CSS transitions or animations, no `setTimeout`/`setInterval`, no `requestAnimationFrame` driving the render, no state carried between frames, no wall-clock reads.
+- Seeded randomness only (a small PRNG with a fixed seed, or hash-of-index). Never `Math.random()` in a frame.
+- Physics that must retarget (springs, drags) is closed-form in `t` (section 4), never simulated step by step.
+- Fonts must be loaded before frame one (`await document.fonts.ready` in the renderer, local or embedded fonts preferred). Wrong font in frame one is a failed render.
 
-Design time on a grid before writing code. Changing a table row is cheap; re-rendering is not.
+### Minimal skeleton
 
-- Default grid: 120 BPM = 0.5s per beat = 30 frames per beat at 60fps. 8 bars = 32 beats = 16s. Adjust BPM to the piece, but keep a grid.
-- Every state change lands on a beat or half-beat. The timing chart is a table approved before rendering: bar.beat, time in seconds, shot/container, what changes, cursor or camera action, sound cue.
-- Shot economy: about 6-8 shots in 15s, each 2-4s, one moment per beat. A 10s piece is roughly 4-6 shots.
-- Pacing equals comprehension. Hold each idea long enough to read and absorb. Fast reads as energy; slow reads as trust (finance, security, premium). Match pace to message weight, not to render budget. Narration and animation move in lockstep; never rush or drag.
-- Feedback motion is brief and precise; duration communicates, it does not make people wait. Reduce or remove animation on actions repeated often. An effect delightful once can annoy at the fiftieth viewing: judge after repeated views, not first novelty.
-- Loop discipline for social: first frame equals last frame, logo at rest, so the loop is seamless.
+```html
+<canvas id="c" width="1080" height="1080"></canvas>
+<script>
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, u) => a + (b - a) * u;
+// seeded noise: deterministic per index
+const rand = i => { let x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
-## 4. Easing, springs, and physical honesty
+window.seek = t => {
+  ctx.clearRect(0, 0, 1080, 1080);
+  // every visual value below is computed from t only:
+  // container geometry via track(), content alpha/blur via windows on t,
+  // cursor via track() keys, particles via rand(i) + t.
+  drawScene(ctx, t);
+  return true;
+};
+window.seek(0);
+</script>
+```
 
-- Entrances decelerate (ease-out), exits accelerate (ease-in), morphs ease at both ends (ease-in-out). Linear motion reads robotic except for loops, tickers, and constant rotation.
-- Springs for anything touched or interruptible (drag, swipe, sheet, pill): a spring re-targets mid-flight and carries velocity through reversal instead of hitting a brick wall. Preserve velocity across release, interruption, and retargeting; a visible velocity reset feels like a mechanical cut.
-- Overshoot and elastic are seasoning for playful brands and poison for finance/trust. Small overshoot on small physical controls only.
-- Feedback originates from its cause: a ripple spreads from the touch point, a card grows from where it was tapped. Generic center-based scale feels stiff.
+```js
+// render.mjs: node render.mjs --fps 60 --dur 14 --sub 4 --w 1080 --h 1080
+import { chromium } from 'playwright';
+import { spawn } from 'node:child_process';
+import { mkdirSync } from 'node:fs';
+const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? Number(process.argv[i + 1]) : d; };
+const FPS = arg('fps', 60), DUR = arg('dur', 14), SUB = arg('sub', 4);
+const W = arg('w', 1080), H = arg('h', 1080);
+mkdirSync('out', { recursive: true });
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
+await page.goto('file://' + process.cwd() + '/index.html');
+await page.evaluate(() => document.fonts.ready);
+// subframe motion blur: render SUB steps per frame, tmix-blend, keep 1 in SUB
+const vf = `tmix=frames=${SUB},select='eq(mod(n\\,${SUB})\\,${SUB - 1})',setpts=N/${FPS}/TB`;
+const ff = spawn('ffmpeg', ['-y', '-f', 'image2pipe', '-framerate', String(FPS * SUB), '-i', '-',
+  '-vf', vf, '-r', String(FPS), '-c:v', 'libx264', '-crf', '16', '-pix_fmt', 'yuv420p',
+  'out/silent.mp4'], { stdio: ['pipe', 'inherit', 'inherit'] });
+const total = Math.round(DUR * FPS * SUB);
+for (let i = 0; i < total; i++) {
+  await page.evaluate(t => window.seek(t), i / (FPS * SUB));
+  const png = await page.locator('#c').screenshot({ type: 'png' });
+  if (!ff.stdin.write(png)) await new Promise(r => ff.stdin.once('drain', r));
+}
+ff.stdin.end();
+await new Promise(r => ff.on('close', r));
+await browser.close();
+```
+
+Then mux sound (section 6) into `out/final.mp4`. A scrub/debug view (slider calling `seek(t)`, half-speed playback) is worth building for complex pieces; complex motion is inspected slowed down, not only at full speed.
+
+## 2. Brief, inputs, and real material
+
+No brief, no animation. Write it short and concrete before code:
+
+- Film in one line: what the viewer must feel and remember after one watch. One message; if it can be said in 6 seconds, do not take 30. One visual idea per shot/state.
+- Audience, platform, format(s), duration, template choice (section 7), loop or signature ending.
+- Motion personality in one word (calm, premium, playful, energetic, trustworthy) and three constants for the whole piece: one spring family, three durations (quick / standard / slow), one entrance pattern. Personality is a few coherent repeated behaviors, not a different effect per element. One display font, one UI font, one accent color unless the brief says otherwise.
+- Inputs to collect or ask for, template style: product + URL, 8-12 UI states or shots that tell the story, the real data shown in each, brand colors (exact hex) + fonts, a reference (frame, video, or image folder), music (supplied track or "synthesize"), required formats. If an input is missing and cannot be found, ask or state the assumption in the brief; never silently invent it.
+- Real material only: real logo, palette, typefaces, screenshots, copy, numbers. For a product, visit its pages first, save real screenshots/logo/colors/fonts to `./assets`, and list what you found before animating. Crop and animate the real UI; a UI redrawn from imagination is fake, and a screen recording with no choreography is boring. Never invent UI, numbers, testimonials, prices, or screens. A proof number appears only if real and sourced; if none exists, skip it.
+- Reference deconstruction: extract frames every 0.5s (`ffmpeg -i ref.mp4 -vf fps=2 ref_%03d.png`), write its grammar in `docs/style_guide.md` (palette hex, type family/weight/spacing, shot lengths, transition types, camera moves, texture/grain, how text enters and exits), then write the shot list in that grammar. Say what to take (pacing, type, palette, transitions) and what to drop (subject, logos, characters). Grammar yes, content no.
+- Persist consistency so the next video matches without re-briefing: rules file (render contract, bans, sound, gate), brand/spec file, and for character work a character bible (angles, proportions, expressions).
+
+## 3. Beat grid and timing chart, before code
+
+Design time on a grid. Changing a table row is cheap; re-rendering is not.
+
+- Default grid: 120 BPM = 0.5s per beat. 7 bars = 28 beats = 14s; 8 bars = 32 beats = 16s. Showreels often run 128 BPM. Adjust BPM to the piece, but keep a grid, and state duration in beats as well as seconds.
+- Something happens on every beat; big moments land on downbeats (every 4th beat). Half-beats carry secondary motion (stagger steps, cursor clicks, type words). A beat with nothing happening is dead time and fails the gate.
+- Shot/state economy: a new visual every 2-4 seconds in a showreel (about 5-7 shots in 15s); a UI morph changes state every 1-2 beats. Hold each idea long enough to read at phone size. Fast reads as energy; slow reads as trust (finance, security, premium). Match pace to message weight.
+- The timing chart is a table written and approved before animation code: bar.beat, time (s), shot/state, what changes, cursor/camera action, sound cue. Show it to the user when they are directing; at minimum write it to `docs/shotlist.md` and build against it row by row.
+- Loop discipline when looping: first frame equals last frame, including cursor position and cursor speed, or the loop stutters. Design the last state to resolve into the first.
+- Pacing equals comprehension. Narration and animation move in lockstep; never rush or drag. Feedback motion is brief and precise; an effect delightful once can annoy at the fiftieth viewing, so judge after repeated views, not first novelty.
+
+## 4. Springs and easing, closed-form
+
+Cheap motion slides from A to B on a fixed curve. Expensive motion has weight: it accelerates, overshoots a hair, and settles. That is a spring, and in a deterministic renderer it must be a pure function of elapsed time.
+
+```js
+// Damped spring 0 -> 1 as a pure function of tau (seconds since the change).
+// k = stiffness, d = damping. Stiffer = snappy (buttons, toggles);
+// softer = heavy (big type, logos, container morphs).
+function spring(tau, k = 170, d = 26) {
+  if (tau <= 0) return 0;
+  const w0 = Math.sqrt(k), z = d / (2 * w0);
+  if (z < 1) {
+    const wd = w0 * Math.sqrt(1 - z * z);
+    return 1 - Math.exp(-z * w0 * tau) *
+      (Math.cos(wd * tau) + (z * w0 / wd) * Math.sin(wd * tau));
+  }
+  return 1 - Math.exp(-w0 * tau) * (1 + w0 * tau);
+}
+// A value with many targets: sum one spring per change, each starting at
+// its own key time. Never restart a spring; stacking keeps velocity
+// continuous through retargets and stays a pure function of t.
+// keys: [[time, value], ...] sorted by time.
+function track(t, keys, k = 170, d = 26) {
+  let v = keys[0][1];
+  for (let i = 1; i < keys.length; i++)
+    v += (keys[i][1] - keys[i - 1][1]) * spring(t - keys[i][0], k, d);
+  return v;
+}
+```
+
+Rules that make it feel right:
+
+- Everything animated goes through `track()` or `spring()`: container width/height/radius/fill, camera zoom/pan, cursor position, type rise, chart draw-on, counters. Replace easing curves with springs; keep ease-out/ease-in/ease-in-out only for opacity/blur ramps and deliberate linear motion (loops, tickers, constant rotation, progress scrub).
+- Tiny overshoot at most on UI; none on type. Overshoot and elastic are seasoning for playful brands and poison for finance/trust. Bouncy easing is banned (section 9).
+- Velocity continuity: a value that changes target mid-flight carries its velocity through the reversal. Stacked springs give this for free; a restarted tween or a velocity reset reads as a mechanical cut and fails the gate.
+- Edges on different springs: a tab indicator or toggle knob stretches because its leading edge rides a stiffer spring than its trailing edge (or the knob's width is a spring of its own). Same trick for a slider thumb dragged past max: it stretches, then springs back on release from wherever it was.
+- Drags are direct manipulation: while the cursor is held, the value is computed from cursor position, not from a tween. On release it springs from the release value and velocity.
+- Feedback originates from its cause: a ripple spreads from the touch point, a card grows from where it was tapped, press scale about 0.97, never scale from 0. Generic center-based scale feels stiff.
 - At boundaries, rubber-band: resistance grows past the edge. A hard stop reads as frozen.
-- Coordinate properties as one physical event: scale, opacity, blur, rotation, brightness, and offset support the same story. The classic container morph: one element changes size, corner radius, and fill while content swaps behind a short blur (old content blurs out over about 6 frames, new content blurs in from 8px to 0 starting about 5 frames later).
-- Kinetic text that materializes: quick opacity ramp plus blur resolving to sharp plus a small spring rise. A tested hero-text transition took about 0.9s with supporting text fading in over 0.2s; treat as a starting point, not law. Prevent settling jitter on spring-driven text.
-- Slow major brightness changes so eyes can adapt. Avoid sustained oscillation near 0.2 Hz (one cycle per 5s) at large amplitude; it provokes discomfort.
+- Coordinate properties as one physical event: scale, opacity, blur, rotation, brightness, and offset support the same story. The container morph: one element changes size, corner radius, and fill while content swaps behind a short blur (old content blurs out over about 6 frames at 60fps, new content blurs in from about 8px to 0 starting about 5 frames later; scale these to your fps).
+- Kinetic text that materializes: quick opacity ramp + blur resolving to sharp + small spring rise, about 0.9s for hero text, supporting text fading in over about 0.2s. Prevent settling jitter on spring-driven text (snap when |velocity| and |offset| are both tiny).
+- Comfort: slow major brightness changes so eyes can adapt; avoid sustained oscillation near 0.2 Hz (one cycle per 5s) at large amplitude; keep a stationary frame of reference when surrounding movement could make viewers feel they are moving; camera movement slow and predictable, no fast turns or large objects rushing past close.
 
-## 5. Choreography and hierarchy
+## 5. Choreography, type, and composition
 
-- One hero action at a time. Elements enter in hierarchy order, staggered, never everything fading in together. Everything-at-once is the amateur tell.
-- Stagger by distributing a fixed total duration across elements; do not let each added element extend the whole sequence. Verify each element still gets enough time to register.
-- Animate the important thing more than everything around it. Emphasize the key words/object; let supporting material enter simply and stay quiet. Blur, transparency, and lower contrast push secondary material back; contrast, sharpness, and motion pull attention forward.
-- Peripheral motion attracts disproportionate attention. Keep sustained important content near the center, slightly below the natural sightline. Large moving objects get more translucent and lower contrast.
-- Move the composition between shots (left, right, center, scale change) so each moment feels like a new shot, not a static slide with things wiggling. Negative space and a plain background make type and illustration pop.
-- Form equals meaning: the motion itself says the thing. A frame growing from small to big, a word stretching to perform its verb, a number rotating backward to go back in time. If motion only decorates, cut it.
+- One hero action at a time. Elements enter in hierarchy order, staggered, never everything fading in together. Everything-at-once is the amateur tell. Stagger by distributing a fixed total duration across elements; do not let each added element extend the sequence, and verify each still registers.
+- Animate the important thing more than everything around it. Blur, transparency, and lower contrast push secondary material back; contrast, sharpness, and motion pull attention forward. Peripheral motion attracts disproportionate attention: keep sustained important content near the center, slightly below the natural sightline; large moving objects get more translucent and lower contrast.
+- Move the composition between shots (left, right, center, scale change) so each moment is a new shot, not a static slide with things wiggling. Negative space and a plain background make type and illustration pop. Dot-grids, hairline rules, and data-viz fields are the showreel texture of this style; use them as structure, not decoration.
+- Form equals meaning: the motion itself says the thing. A frame growing small to big, a word stretching to perform its verb, a number rotating backward to go back in time, one shape becoming the product. If motion only decorates, cut it.
+- Transitions preserve identity: a selected card morphing into its destination explains where the new view came from. "One container never cuts" is the workhorse (template B). A transition communicates what changed and why; if movement carries no information, fade out, relocate, fade in. Keep directional logic coherent between entrance and exit. Cuts are a deliberate beat accent, not a default: cuts where a morph would preserve identity, and morphs where a cut would give energy, are both unmotivated.
+- Kinetic type is a visual actor, not a caption: big, legible, few words, moving on the beat. Hook text five words or fewer, huge. Limit on-screen text ruthlessly; if the viewer must read a paragraph, the motion failed. Selective emphasis beats glyph-by-glyph (animate the meaningful words; glyph-by-glyph gets weak when many glyphs divide the duration). Line-by-line is calm and legible but rhythm shifts with line count and localization; test with real text lengths. Display face for headlines, UI face for interface text. Check legibility at final size on a phone, not only on a desktop monitor.
+- Depth cues agree: relative size, occlusion, shadow, texture density, blur, familiar size, and motion imply the same depth. Glass/translucency only on a functional layer over content, with a solid fallback. Blur is a hierarchy tool, not decoration everywhere.
+- Interface motion (when the deliverable is UI, not video): purposeful and interruptible, start/reverse/cancel midway without broken state; reduce or remove animation on actions repeated often (100+/day, keyboard paths); reduced-motion fallback replaces travel/scale with a short crossfade and keeps final state and meaning.
 
-## 6. Transitions and continuity
+## 6. Sound: measured, placed by peak, same beat table
 
-- Preserve identity across a transition: a selected card morphing into its destination explains where the new view came from. Continuity lets the audience track one object through transformation instead of rebuilding the scene after every cut. The "one container never cuts" morph is the workhorse.
-- A transition communicates what changed and why. If movement carries no information, fade out, relocate, fade in; do not force tracking of meaningless travel. A major directional change can hide inside a quick fade instead of rotating the whole world.
-- Keep directional logic coherent between entrance and exit; rotation continues in a sensible direction rather than reversing arbitrarily.
-- Design every transition for interruption: start, reverse, cancel, or begin another midway without broken state. In video, that means the timing chart must still read correctly if a shot is trimmed.
-- Cuts are a deliberate beat accent, not a default. Cuts where a morph would preserve identity, and morphs where a cut would give energy, are both unmotivated.
+Music, effects, and picture are scored to one beat grid. Two routes, both measured, never eyeballed:
 
-## 7. Kinetic type
+- Supplied track (only music you have rights to; royalty-free near the target BPM or the client's own): analyze it and emit `beats.json` (BPM, beats, downbeats, hits), then retime animation to it. Start the piece on a downbeat.
+- Synthesized track: compose original music in code at a fixed BPM (numpy/soundfile or WebAudio offline), triggered by the same beat numbers as the picture so sync cannot drift. Kick = low sine pitch-dropping fast; hat/snare/whoosh = shaped filtered noise; chords = a few detuned saws; sidechain-duck the bed on every kick; a deliberate ~0.1s of near-silence before the final hit makes the drop land.
 
-- Type is a visual actor, not a caption: big, legible, few words, moving on the beat. Limit on-screen text ruthlessly; if the viewer must read a paragraph, the motion failed. Hook text: five words or fewer, huge.
-- Selective emphasis beats glyph-by-glyph: animate the meaningful words individually, supporting copy enters simply. Glyph-by-glyph gets weak and repetitive when many glyphs divide the duration. Line-by-line is calm and legible but its rhythm shifts with line count and localization; test with real text lengths.
-- Display face for headlines, UI face for interface text. Check legibility at final size on a phone, not only on a desktop monitor.
+```python
+# beats.py: python beats.py song.wav > beats.json   (needs librosa + numpy)
+import sys, json, numpy as np, librosa
+y, sr = librosa.load(sys.argv[1], sr=None, mono=True)
+tempo, frames = librosa.beat.beat_track(y=y, sr=sr, units="frames")
+beats = librosa.frames_to_time(frames, sr=sr).round(3).tolist()
+onset = librosa.onset.onset_strength(y=y, sr=sr)
+peaks = librosa.util.peak_pick(onset, pre_max=3, post_max=3, pre_avg=3,
+                               post_avg=5, delta=0.5, wait=10)
+json.dump({"bpm": float(np.atleast_1d(tempo)[0]), "beats": beats,
+           "downbeats": beats[::4],
+           "hits": librosa.frames_to_time(peaks, sr=sr).round(3).tolist()},
+          sys.stdout, indent=1)
+```
 
-## 8. Composition, depth, and comfort
+- Do not trust an automatic beat grid blindly: verify the downbeat and the drop yourself (bass energy per bar; the drop is the bar where low-end energy jumps). A grid two beats off puts every hit in the wrong place.
+- Place every sound effect by its measured peak, not its file start: find the sample peak, then start the clip so the peak lands on the target beat. SFX are punctuation, subtle and on-beat: click on cursor press, whoosh on container morph, thump on logo landing, pop when text lands. The more synchronized version usually becomes more subtle, not louder.
+- Cue list: every SFX written in the timing chart with its beat and peak time before mixing. Mix to about -14 LUFS (`ffmpeg -i mix.wav -af loudnorm=I=-14:TP=-1.5:LRA=11 out/audio.m4a`), then mux: `ffmpeg -i out/silent.mp4 -i out/audio.m4a -c:v copy -c:a aac -shortest -movflags +faststart out/final.mp4`.
+- Voice, when used, is soft, human, well paced, aligned with animation, never fighting it. Flat generic AI voiceover kills perceived quality. The piece must still read muted, because most feeds autoplay muted; captions for any spoken words; important information never depends on motion or sound alone.
 
-- Keep all depth cues in agreement: relative size, occlusion, shadow, texture density, blur, familiar size, and motion imply the same depth. Break repeating patterns that let eyes lock onto the wrong repetition.
-- Provide a stationary frame of reference when surrounding movement could make viewers feel they are moving. Keep the horizon stable, focus of expansion inside the frame, camera movement slow and predictable. Avoid fast turns, pure rotation, and large objects rushing past at close range.
-- Glass/translucency only on a functional layer over content, with a solid fallback. Blur is a hierarchy tool, not decoration everywhere.
+## 7. Three executable templates
 
-## 9. Sound: three layers, one timeline
+Pick the template in the brief. Each has a timing chart; fill the chart with the real subject before coding. Durations are integral beats: 128 BPM x 32 beats = 15.0s; 120 BPM x 28 beats (7 bars) = 14.0s; 120 BPM x 40 beats = 20.0s.
 
-- Music, sound effects, and picture are scored to the same beat grid. Synthesize or license an original track at a fixed BPM, measure it, emit a beats list (BPM, beats, downbeats, hits), then retime animation to it. Do not eyeball sync.
-- SFX as punctuation, subtle and on-beat: click on cursor press, whoosh on container morph, thump on logo landing, pop when text lands. The more synchronized version usually becomes more subtle, not louder.
-- Voice, when used, is soft, human, well paced, aligned with animation, never fighting it. Flat generic AI voiceover kills perceived quality. Music grabs attention without distracting from the message.
-- Loudness target about -14 LUFS for social delivery. Important information never depends on motion or sound alone; the piece must still read muted, because most feeds autoplay muted. Captions for any spoken words.
+### A. 15s showreel (the viral format)
 
-## 10. Production pipeline and render contract
+Genre: fast cuts on the beat, a new technique every shot, best work first, clean memorable final frame. 128 BPM, 32 beats, 1920x1080 (or 1080x1920 re-composed), 60fps. Cream/off-white or black ground, heavy black type, one accent (red/orange dominate the corpus), dot-grid or hairline texture. A timecode/frame-counter HUD is a signature of the style; keep it minimal and legible or drop it, never corner-label clutter.
 
-- Deterministic frame-stepping: fixed fps (30 or 60), fixed resolution (1920x1080 for 16:9, 1080x1920 for 9:16, 1080x1080 for 1:1), seeded randomness, no wall-clock dependence. Same input, same frames, every render.
-- Render contract written in the rules file: fps, resolution, codec (H.264 MP4, yuv420p for compatibility), poster frame, loudness, aspect per platform, versioned outputs (never overwrite the previous version).
-- Build a scrub/debug view for complex effects: step forward/backward, adjust parameters live, review at half speed. Complex motion is inspected slowed down, not only at full speed.
-- Keep frame rate consistent; check blur/shader cost before committing to an effect that drops frames on weak hardware.
+| Beat | Time | Shot | What happens | Sound |
+|---|---|---|---|---|
+| 1-4 | 0.00-1.88 | Hook | One striking image in the first second: huge kinetic word or shape pop (back-easing), dot-grid field reacting on each beat | Kick + pop on beat 1, riser |
+| 5-8 | 1.88-3.75 | Kinetic type | Word rows tile/ripple, outlined repeats, selective emphasis word springs in, others enter simply | Plucks on half-beats |
+| 9-12 | 3.75-5.63 | Shape play | One outline morphs circle to square to triangle to star (sample outline as ~240 points, interpolate corresponding points) | Whoosh per morph |
+| 13-16 | 5.63-7.50 | Fake 3D / data-viz | Receding dot grid, wireframe tunnel/cube or voxel field, hand-rolled perspective, camera push | Bass enters on downbeat 13 |
+| 17-20 | 7.50-9.38 | Easing/graph moment | The spring curve draws itself, a dot rides it, UI bar fills; or chart draws itself with tooltip | Clicks on curve points |
+| 21-24 | 9.38-11.25 | Particle finale build | Particles (about 1,400-5,000, seeded) converge toward sampled glyph points of the key word | Snare build, then ~0.1s silence |
+| 25-28 | 11.25-13.13 | Payoff | Word/logo lands on the drop, accent flash once, composition locks | Drop hit on beat 25 |
+| 29-32 | 13.13-15.00 | Signature end card | Name/logo + one line, held clean; last frame equals first frame if looping | Resolve chord, tail out |
+
+Technique notes: particle text = render the word offscreen, sample points from glyph alpha, spring each particle to its point with seeded stagger. Glitch, if used, is RGB channel split + horizontal slice displacement for 2-4 frames on a beat, never sustained. Film grain repositioned every frame (seeded by frame index) + vignette is the finish; grain that sits still reads as dirt on the lens.
+
+### B. One-shape UI morph (the loop)
+
+Genre: one container never cuts. The same element morphs size, radius, and fill through 8-12 UI states while content swaps behind a short blur; a cursor drives every change with real clicks, drags, and typing; camera zooms so each state fills the frame; last frame equals first, cursor position and speed included. 120 BPM, 7 bars, 14s, square 1080x1080 or 1440x1440, 60fps, light warm-gray canvas, black/white components, one accent, one clean UI font.
+
+Inputs first (ask, do not invent): the 8-12 states, the real data in each, brand colors/fonts or pure black-and-white plus one accent, track or synthesize. Show the state list on the beat grid before writing code.
+
+| Beat | Time | State | Morph + cursor action | Sound |
+|---|---|---|---|---|
+| 1-2 | 0.00-1.00 | Button | Pill button at rest (loop frame); cursor enters, hovers, press scale 0.97, click ripple from touch point | Click on beat 2 |
+| 3-4 | 1.00-2.00 | Loader | Pill shrinks to circle, spinner arc draws; content leaves before morph, spinner enters after | Soft tick loop |
+| 5-6 | 2.00-3.00 | Check | Circle pops (tiny overshoot), check stroke draws itself | Pop on beat 5 |
+| 7-10 | 3.00-5.00 | Player | Container widens to music player; play morphs to pause on cursor click; progress bar scrubs under cursor drag | Music bed audible, click |
+| 11-14 | 5.00-7.00 | Slider | Player collapses to volume slider; cursor drags past max, thumb stretches (edges on different springs), release springs back | Drag ticks |
+| 15-16 | 7.00-8.00 | Toggle | Slider becomes toggle track; knob flips on the beat, stretches mid-flight | Switch click on beat 15 |
+| 17-20 | 8.00-10.00 | Tabs to chart | Knob becomes liquid tab indicator, tabs open into a chart that draws itself, cursor hover shows tooltip | Whoosh, hover tick |
+| 21-24 | 10.00-12.00 | Command palette | Chart collapses to a command bar; cursor clicks, text types to filter, enter | Key clicks, enter thump |
+| 25-26 | 12.00-13.00 | Toast | Palette resolves to a toast notification, holds readable | Notification pop |
+| 27-28 | 13.00-14.00 | Button | Toast morphs back to the opening pill; cursor exits to its frame-one position and speed | Resolve, loop |
+
+Build rules for this template: container geometry (x, y, w, h, radius, fill) is `track()` keys per state; content alpha/blur windows sit inside each state (enter after the container starts morphing, leave before the next morph, or text overlaps); never fade black directly into the accent color, move an accent element between states instead; camera scale is a `track()` that keeps the active state frame-filling without clipping; icon strokes matched in weight; no gradients on UI chrome, no glow.
+
+### C. Product launch film
+
+Genre: showreel energy, real product. 15-20s (120 BPM, 30-40 beats), format per platform, re-composed per aspect.
+
+1. Gather first: visit the product pages, save real screenshots, logo, colors, fonts to `./assets`, list what you found. Never redraw the UI from imagination; crop and animate the real thing. If no real asset exists for a claim, the claim does not appear.
+2. Hook (beats 1-4): the problem in five words or fewer of huge kinetic type, or the single most striking product image. Hook in the first beat, payoff every 3-5 seconds.
+3. Product appears (next 4-8 beats): the real UI assembles piece by piece, container morphs between states (template B grammar), cursor performs real actions.
+4. Three feature moments, one per 4-8 beats: each shown as an action with a result, not a caption. Every transition demonstrates the feature rather than replacing one title card with another.
+5. One proof number only if real and sourced, counted up on the beat with its label; otherwise skip to the close. Invented metrics fail the gate.
+6. Signature ending: logo lockup + name/domain or call to action, held clean for the last bar; last frame sets up the first if looping.
+7. Sound: original synthesized track or licensed track measured into `beats.json`; UI clicks and whooshes on measured peaks; reads muted.
+
+Longer films (30s+): write a director's brief first (film in one line, references, look with banned looks, beat sheet with payoff every 3-5s, workflow gates, deliverables), split chapters only after a shared animation guide exists so every part codes in the same style.
+
+## 8. Render, motion blur, and finish
+
+- Subframe motion blur is not optional for fast motion: render SUB steps per output frame and blend. Default SUB=4 at 60fps for UI morphs (render.mjs above, `tmix` then keep 1 in SUB). Fast kinetic type may need up to 8-10 averaged subframes; 5 can show stepped ghosting on the fastest moves. Check a strip of frames around the fastest moment; if ghosts step, raise SUB. Slow premium pieces can use SUB=2. State SUB in the render contract.
+- Never blend subframes across a hard cut; that ghosts the previous shot into the next. Declare cut times and reset the blend there, or render shots separately and concat.
+- Draft first: half resolution or 30fps with SUB=1 for critique rounds, full contract only for the final. In-page subframe accumulation (draw N times, average) can be faster than piping every subframe through FFmpeg at large sizes.
+- Equivalent in-canvas blur (draw the scene N times at slight time offsets, average with alpha) is acceptable when screenshots are the bottleneck; same rule, check for stepped ghosts.
+- Frame budget: 15s at 60fps = 900 output frames, 3,600 screenshots at SUB=4. Expect minutes, not seconds. Render contact-sheet stills first (section 10), fix, then commit to the full render. Re-render only affected seconds during critique rounds when the pipeline allows it.
+- Encode: H.264, `yuv420p`, CRF 16 (18 if type smears at 16 is not the issue; lower CRF for type-heavy pieces), `-movflags +faststart` for web delivery. Verify with ffprobe: duration exact, resolution, fps, audio stream present.
+- Finish: per-frame seeded grain + vignette when the look calls for it; one accent flash maximum per payoff; poster frame exported from a settled moment, not mid-morph.
 - Reduced-motion and static fallbacks are part of the design for interface motion: replace travel/scale with a short crossfade, keep final state and meaning.
 
-## 11. Critique loop and verification gate
+## 9. Ban list (the AI look) and gotchas
 
-Never present a first render. Never waste a full render before stills pass.
+These bans apply in the brief, the templates, the critique scoring, and the gate. A piece that violates one is not done, however smooth it feels.
 
-1. Approve the timing chart table.
-2. Render stills: a contact sheet, one frame per beat/shot, plus first and last frame.
-3. Score categories 1-10: hook, hierarchy, type legibility, choreography, easing feel, transitions, brand fidelity, sound sync, comfort, ending/signature.
-4. Fix only the three worst problems. Repeat until every category is at least 8 (7-8 minimum for a quick social cut).
-5. Full render, then extract frames from the actual MP4 (not the source) at each beat and inspect: no black or broken frames, no clipped type, no element escaping its container, settled final frame clean, loop seam invisible when looping.
-6. Verify the file itself: duration matches the brief (ffprobe), resolution/fps as contracted, audio present and synced if promised, file plays start to end.
-7. Watch it three times in a row and once muted, once at phone size. If an effect annoys by the third watch, tone it down.
+1. Centered title on a gradient with everything fading in. This is the exact failure professional work is defined against.
+2. Corner labels, frame borders, and HUD clutter that exists to look technical. A minimal timecode in a showreel is a deliberate signature; decorative labels are banned.
+3. Glow on UI, gradients on UI chrome, generic particle bursts, mismatched icon strokes.
+4. Bouncy easing on UI, dead time (a beat with nothing happening), template look, same entrance for every element, no stagger, no hierarchy order.
+5. Invented UI, invented numbers, invented screens, invented testimonials, default model palette and type because no brand was supplied.
+6. Over-animation: effects competing with the message. A different effect on every element. Clarity is the design principle, especially for complex or regulated topics.
+7. Text walls, small type, no read-time holds, type illegible at phone size.
+8. Sound off the beat, SFX placed by file start instead of measured peak, music/SFX/voice fighting each other.
+9. Unmotivated cuts or morphs; velocity resets; linear robotic easing outside loops/tickers/scrubs.
+10. Copying a reference's content, logos, characters, or exact type treatment instead of its grammar.
+11. Full render before the timing chart and contact-sheet stills pass; shipping without scored critique rounds.
+12. Wrong aspect for the platform; center-cropping instead of re-composing.
+13. Believing "one prompt, fifteen minutes." The one-liner is saturated; specify intent in a real brief (inputs, direction, structure, build rules, gotchas), then iterate with editor's notes. Budget for the harness: rules, assets, reference, grid, sound, critique. That is the 90%.
+14. Motion that blocks, cannot be interrupted, or punishes repetition (interface motion).
 
-A piece that skips the contact sheet, the scored critique, or MP4 frame extraction is not done, whatever the builder claims.
+Gotchas that burn a render:
 
-## Anti-amateur ban list
+- Never put `will-change: transform` (or any will-change) on an element the camera scales, or its text renders blurry. Render text at final size; do not scale small text up.
+- Text that swaps inside a morphing container needs its own enter and exit timing: enter after the container starts morphing, leave before the next morph, or the two texts overlap mid-blur.
+- Loop seam: last frame identical to first, cursor position and speed included, audio tail included, or the loop stutters.
+- Never fade black directly into the accent color; move an accent element between states instead.
+- Camera zoom keyed in linear space feels like it accelerates; key zoom in log space for constant perceived speed. A color flood that must cover the frame expands to the farthest corner distance (hypot of half-width/half-height, times about 1.05) before contracting into the next object, or corners peek out.
+- Fonts not loaded before frame one, `Math.random()` in a frame, a live timer, or CSS transitions in render mode: each makes the render non-deterministic or wrong. Grep the file for them before rendering.
+- A beat grid that was never verified against the actual track (downbeat/drop) puts every hit in the wrong place with total confidence.
 
-1. Centered text over a gradient with everything fading in. This is the exact failure professional work is defined against.
-2. Invented UI, invented numbers, invented screens, invented testimonials.
-3. Default model palette and type because no brand was supplied.
-4. Over-animation: effects competing with the message. Clarity is the design principle, especially for complex or regulated topics.
-5. Text walls, small type, no read-time holds.
-6. Sound off the beat, or music/SFX/voice fighting each other.
-7. Same entrance for every element; no stagger, no hierarchy order.
-8. Unmotivated cuts or morphs; velocity resets; linear robotic easing.
-9. Copying a reference's content, logos, or characters instead of its grammar.
-10. Full render before the beat-grid table and contact-sheet stills pass; shipping without a scored critique round.
-11. Wrong aspect for the platform; center-cropping instead of re-composing.
-12. Believing "one prompt, fifteen minutes". Budget for the harness: rules, assets, reference, grid, sound, critique. That is the 90%.
-13. Motion that blocks, cannot be interrupted, or punishes repetition (interface motion).
-14. A different effect on every element. One personality, few repeated behaviors.
+## 10. Critique loop and verification gate
+
+Never present a first render. Never waste a full render before stills pass. The agent looks at its own frames like a harsh motion director, not a proud author.
+
+1. Timing chart approved (section 3). Inputs and real assets listed (section 2).
+2. Contact sheet before full render: one frame per beat (seek to each beat time, screenshot, tile), plus first and last frame. Also a phone-size sheet (360px wide) and a strip of 12 frames around the fastest moment.
+   - `ffmpeg -i out/final.mp4 -vf "fps=2,scale=270:-1,tile=6x5" -frames:v 1 out/contact.png` (from a render) or the same tiling from seek() stills before it.
+   - `ffmpeg -i out/final.mp4 -vf "fps=1,scale=360:-1,tile=5x3" -frames:v 1 out/phone.png`
+   - `ffmpeg -ss 4.1 -i out/final.mp4 -vf "scale=320:-1,tile=12x1" -frames:v 1 out/strip.png` (adjust the timestamp to the fast moment)
+3. Score 1-10, in writing: hook in first 2s, hierarchy, type legibility at phone size, choreography/variety (new thing every 2-4s or state every 1-2 beats), easing/spring feel, transitions, brand accuracy, sound sync, comfort, ending/signature. Hunt specifically for ban-list violations, overlapping text during swaps, sliding instead of springing, blurry scaled text, dead beats, loop-seam stutter.
+4. Fix only the three worst problems, with timestamps. Re-render stills (or affected seconds). Repeat at least 3 rounds, until every category is at least 8 (7-8 minimum for a quick social cut). Log scores and fixes in `docs/review_log.md` for longer pieces.
+5. Scan for one-frame pops/flashes (frame-difference spikes outside declared cuts) and fix them; a single bad frame reads as a glitch even when stills pass.
+6. Full render with subframe motion blur, then extract frames from the actual MP4 (not the source) at each beat and inspect: no black or broken frames, no clipped type, no element escaping its container, settled final frame clean, loop seam invisible when looping (`ffmpeg -stream_loop 1 -i out/final.mp4 -c copy out/loop_check.mp4` and watch the seam).
+7. Verify the file itself: ffprobe duration matches the brief exactly, resolution/fps as contracted, audio present and synced if promised, file plays start to end.
+8. Watch it three times in a row, once muted, once at phone size. If an effect annoys by the third watch, tone it down.
+
+A piece that skips the timing chart, the contact sheet, the scored critique, or MP4 frame extraction is not done, whatever the builder claims. Report honestly what the frames show and what is still weak; never claim professional quality from code alone.
 
 ## Sources
 
+- Claude Video, Opus 5.5 motion graphics index (357 examples with prompts) and render/prompt guides: https://claudevideo.org/videos/type/motion-graphics
+- @stephanlivera, viral 15s showreel (1.7M views, 128 BPM, Canvas): https://claudevideo.org/videos/showreel-scene-renders-a-receding-grid-with-red-dots
+- @twoclipping, one-shape UI morph and open-sourced prompt template (933K views, 120 BPM, seek(t), closed-form springs, Playwright + FFmpeg tmix), adapted with credit: https://claudevideo.org/videos/one-shape-morphs-through-a-dozen-ui-states-on-beat
+- @ajith_io, cream dot-grid showreel (530K views, one-shot viral prompt): https://claudevideo.org/videos/motion-showreel-opens-on-a-cream-dot-grid-pattern
+- @aiehon_aya, beat-number build breakdown (240-point morphs, particle text, subframe blur, synthesized audio), via the index above.
+- Crewmark, Motion graphics com Opus 5.5: 43 exemplos e seus prompts: https://crewmark.ai/pt-br/blog/opus-5-5-motion-graphics
+- Ray Fu, How to Build a Motion Design Studio With Opus 5.5 (harness, house rules, springs, beat analysis, critique loop), adapted with credit: https://www.raycfu.com/guides/motion-design-studio-opus-5-5
 - Apple, Motion (Human Interface Guidelines): https://developer.apple.com/design/human-interface-guidelines/motion
 - Apple WWDC24, Enhance your UI animations and transitions: https://developer.apple.com/videos/play/wwdc2024/10145/
 - Apple WWDC24, Create custom visual effects with SwiftUI: https://developer.apple.com/videos/play/wwdc2024/10151/
 - Apple WWDC23, Design considerations for vision and motion: https://developer.apple.com/videos/play/wwdc2023/10078/
 - PlayPlay, 10 Top Motion Graphics Examples to Inspire Your Brand Marketing: https://playplay.com/blog/motion-graphics-examples/
+- Howseen (Raphael Aubry), claude-motion-design harness (MIT; beat map, pop scan, log-space camera, SFX by peak), adapted with credit: https://github.com/howseen-ai/claude-motion-design
+- Muhammad Abubakr, product-launch-motion (MIT; one-shape launch taste system), and hculap, skill-motion-graphic (MIT), compared and adapted with credit.
+- HeyGen HyperFrames (Apache-2.0) and GreenSock GSAP skills (MIT): framework routes, install from source, not vendored.
 - Lukas Margerie, How to Make Insane Motion Graphics With Opus 5.5: https://www.youtube.com/watch?v=4wk7nTZler4
 - Felipe Borges / Fala IA!, Como Fazer Motion Graphics INSANOS com Opus 5.5: https://www.youtube.com/watch?v=747ZnEtsRbg

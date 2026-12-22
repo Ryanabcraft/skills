@@ -53,4 +53,4 @@ npx -y skills@latest add Ryanabcraft/skills -g --skill '*' -y
 - [research](skills/research/SKILL.md): verified sources, checked numbers, exact dates, honest gaps, citations the reader can check.
 - [code-review](skills/code-review/SKILL.md): review for real bugs first, findings by severity with file and line, no style nitpick flood.
 - [planning](skills/planning/SKILL.md): grill the plan before building: design tree, frontier questions, recommended answer each.
-- [motion-design](skills/motion-design/SKILL.md): professional motion graphics for video: director's brief, beat grid, kinetic type, sound sync, deterministic MP4 render, and frame QA.
+- [motion-design](skills/motion-design/SKILL.md): code-rendered motion graphics in the viral Opus 5.5 style: one HTML file, seek(t) as a pure function of time, closed-form springs, beat grid, one-shape UI morphs, kinetic type, subframe motion blur, headless-browser frame capture, FFmpeg MP4 encode, and contact-sheet critique.
