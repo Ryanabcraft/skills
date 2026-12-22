@@ -51,3 +51,4 @@ npx -y skills@latest add Ryanabcraft/skills -g --skill '*' -y
 - [research](skills/research/SKILL.md): fonte verificada, número conferido, data exata, limite honesto, citação que dá pra checar.
 - [code-review](skills/code-review/SKILL.md): revisar achando bug de verdade primeiro, achado por gravidade com arquivo e linha, sem enxurrada de estilo.
 - [planning](skills/planning/SKILL.md): interrogar o plano antes de construir: árvore de decisão, pergunta da fronteira, resposta recomendada em cada uma.
+- [motion-design](skills/motion-design/SKILL.md): motion graphics profissional para vídeo: brief de diretor, grade de beats, tipografia cinética, som sincronizado, render MP4 determinístico e QA por frames.
