@@ -29,6 +29,8 @@ Every launch is reversible, observable, and as incremental as the platform allow
 - Config and data: new environment variables set in production before deploy, migrations backward compatible with the previous version still running, feature flags defaulting safe. A deploy that needs a manual step after it is a deploy that will forget the step. Automate it or write it in the release notes as a blocking step.
 - For a site or app people open: check the critical path on a real small screen and a desktop width before shipping, including header, navigation, primary action, and both color themes when offered.
 
+- No-regression proof: when expanding a system, re-run the old paths beside the new ones and report counts (old examples, tests, screens) before and after. New working while old silently broke is not shipped. Include worst-case data (empty, huge, long names) in the pre-flight, and check stale counts/references in docs and READMEs against reality.
+
 ## Phase 2: Version and changelog
 
 - Bump the version visibly whenever users update through a version number. A silent fix with the same version leaves users asking where the update is, and app stores and auto-updaters may never deliver it. Patch for fixes, minor for features, major for breaking changes, unless the project uses another scheme. Follow the project's scheme, not your preference.

@@ -35,6 +35,8 @@ The frontier is every decision whose prerequisites are already settled: the ques
 - Keep a question whose answer depends on another question still open in this round for a later round. Asking it now forces the user to decide twice.
 - Keep rounds short. Five sharp questions beat fifteen soft ones. If the frontier is huge, the trunk is probably two goals; split it.
 
+When the decision is what to include, present three lists in plain, easy words: add, optional (only if it compensates, with the limit), and reject (with the blunt reason). Explain each item by what the user will see and feel, not by jargon. For interface work, settle the surface mode early: persuade, operate, read or experience; it decides how much layout and motion freedom the rest of the plan gets.
+
 Format:
 
 ```text

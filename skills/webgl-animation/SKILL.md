@@ -46,3 +46,7 @@ Adapted in own words from https://github.com/iart-ai/webgl-animation-skills (MIT
 - Detect WebGL failure and fall back to the static version. The page must still sell, explain or convert with no canvas at all.
 
 - Test on a real weak phone, not only desktop. Check frame rate, heat, scroll smoothness and that text over the canvas stays readable.
+
+- Ambient particles, shader backgrounds and spinning globes are optional decoration, never a default: one GPU moment per page only when the subject earns it, with a static image that looks finished without it. Fake data in a 3D chart or globe is a failed build.
+
+- Frame budget: adapt pixel ratio and particle count down when frames miss, pause on visibilitychange and offscreen, and keep interaction responsive (INP under ~200ms). Blur/glass over a live canvas multiplies cost; solid surface is the safe default.

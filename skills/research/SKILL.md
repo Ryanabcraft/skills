@@ -74,6 +74,7 @@ A claim repeated by ten sites that all copied one origin is one source, not ten.
 - Human copy: plain verbs, specific facts, no puffery, no rule-of-three filler, no vague attribution like "experts say" or "studies show". Name who said it or drop the claim.
 - Mark estimates as estimates and say whose they are. A third-party estimate presented as a measured fact is an invented number with extra steps.
 - End with what would change the answer or what to check next, when that is real. Skip the summary that repeats the opening.
+- State coverage with counts on deep research: how many sources/repos/pages actually opened whole, how many only inventoried, and what was not accessed (paywall, paid tier, binary, login). A catalog listing is not reading; marketing counts are inflated until verified.
 
 ## Quality gate before delivering
 

@@ -99,6 +99,12 @@ When you do not know, say so and gather the missing evidence. "I don't know yet,
 
 Once the root cause is fixed, ask where the same class of bug enters again. Add validation at the boundary where bad data originates, a guard where it would do damage, and a test at the seam. Do not scatter guards everywhere instead of fixing the source. Layers complement the fix; they never replace it.
 
+### UI and animation bugs
+
+- Layout shift: reproduce with worst-case data first (giant name, empty list, huge number, long translation), then find what resized after paint: late font/image without reserved size, skeleton wrong shape, scrollbar appearing. Fix by reserving the exact space, not by hiding the jump.
+- Animation bugs: test interrupting mid-flight and reversing; a jump means the tween restarted from its target instead of the current on-screen value. Rapid repeated taps, theme toggles and tab drags are the loop: settled state must agree with label, aria state and panel after the last input.
+- Theme bugs: screenshot mid-transition and after settling, both themes, after reload. Half light/half dark settled is a failure even when the transition looked synchronized.
+
 ### Performance regressions
 
 Same loop, numeric signal: one command that prints the metric, run before and after. Profile before optimising; the hot spot is rarely where intuition points. Compare against the last known-good build with the same input. A fix is proven by the number moving, on hardware as weak as the user's, not only on a fast machine.

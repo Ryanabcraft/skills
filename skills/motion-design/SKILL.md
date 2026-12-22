@@ -139,7 +139,7 @@ function track(t, keys, k = 170, d = 26) {
 Rules that make it feel right:
 
 - Everything animated goes through `track()` or `spring()`: container width/height/radius/fill, camera zoom/pan, cursor position, type rise, chart draw-on, counters. Replace easing curves with springs; keep ease-out/ease-in/ease-in-out only for opacity/blur ramps and deliberate linear motion (loops, tickers, constant rotation, progress scrub).
-- Tiny overshoot at most on UI; none on type. Overshoot and elastic are seasoning for playful brands and poison for finance/trust. Bouncy easing is banned (section 9).
+- Tiny overshoot at most on UI; none on type. Overshoot and elastic are seasoning for playful brands and poison for finance/trust. Bouncy easing is banned (section 9). Spatial values may overshoot a hair; color and opacity never bounce, they ramp and settle.
 - Velocity continuity: a value that changes target mid-flight carries its velocity through the reversal. Stacked springs give this for free; a restarted tween or a velocity reset reads as a mechanical cut and fails the gate.
 - Edges on different springs: a tab indicator or toggle knob stretches because its leading edge rides a stiffer spring than its trailing edge (or the knob's width is a spring of its own). Same trick for a slider thumb dragged past max: it stretches, then springs back on release from wherever it was.
 - Drags are direct manipulation: while the cursor is held, the value is computed from cursor position, not from a tween. On release it springs from the release value and velocity.

@@ -56,6 +56,10 @@ For each changed hunk, ask:
 
 Verify findings by running code when you can: the failing test, a small reproduction, the type checker, the linter. Evidence beats reading twice.
 
+## UI changes get a second look
+
+When the diff touches interface code, also check, as Important when user-facing: fake success (check/copied/paid before the real result), error shown by shake or color alone with no words, disabled button with no explanation, hold/slide confirm with no keyboard path, blocking paste in password/OTP fields, hover-only content, nested cards, gradient text, same radius everywhere, skeleton flashing on instant/local content or covering data already loaded, animation that cannot be interrupted, and theme settling half light/half dark. These are behaviour bugs, not taste nits.
+
 ## Severity, honestly graded
 
 - **Critical**: data loss, security hole, crash on a common path, money wrong, irreversible action unguarded. Blocks merge. Fix now.

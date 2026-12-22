@@ -50,3 +50,9 @@ Adapted in own words from the official GSAP skills at https://github.com/greenso
 - Batch similar elements, cap how many animate at once and pause offscreen animation.
 
 - One orchestrated motion moment per screen beats motion on every section. If everything moves, nothing stands out.
+
+- Weak-phone budget: aim near 10ms of animation work per frame, test with 4-6x CPU throttling, and count backdrop-filter/blur as expensive because it re-reads the background every frame. Spatial motion may overshoot a hair; color and opacity never bounce.
+
+- Interruptible by default: a tween the user can reverse mid-flight starts from the current on-screen value with its velocity, never jumps to the target or restarts. Test interrupting every gesture-driven animation halfway.
+
+- List reorder and shared-element moves use FLIP (measure, invert, play) or GSAP Flip, so items glide instead of teleporting; optimistic removal rolls back visibly on failure. Prefer native View Transitions for page-level continuity when available, GSAP for choreography inside the page. Never hijack scroll or auto-play a carousel to show motion off.

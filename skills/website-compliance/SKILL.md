@@ -91,6 +91,7 @@ A payment button is not a payment system. Each piece below exists because the pr
 
 - Check installed trackers: analytics, pixels, heatmaps, and any script watching the visitor. Each one must be named in the cookie policy and stay off until consent.
 - Check third-party code pasted into the site: chat, maps, video, fonts, widgets. Know what each collects and whether it is still needed.
+- Never block paste in password, OTP or payment fields; it breaks password managers and pushes people to weaker secrets. Destructive actions offer undo where reversible, and empty states say what happened with a way out, never a dead end.
 - Remove code nobody uses anymore. A forgotten script keeps collecting data and weighing the page down.
 - Service keys and tokens out of public code. If a key shows in the browser, it is not a secret.
 

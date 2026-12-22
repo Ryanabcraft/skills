@@ -47,6 +47,8 @@ The Top 10 is an awareness list, not a test plan. Use it to prioritise, WSTG for
 - **A09 Logging and alerting failures**: failed logins, access-control denials, and admin actions are logged somewhere the owner actually looks. Ask the owner; absence of evidence in your test is not evidence of absence.
 - **A10 Mishandling of exceptional conditions**: malformed JSON, missing fields, oversized payloads, downstream timeouts, partial failure mid-transaction. Pass: the app fails closed, rolls back, and shows no stack trace.
 
+- **Payments, when in scope**: price and amount come from the server, never the client (change it in devtools and see); webhook signature verified and handler idempotent (replay the same fake event twice, access granted once); card data never collected or stored by the site or chat, gateway-hosted checkout only; test and production keys separated, secrets server-only; refund/chargeback revokes access; success is granted only after the verified webhook, never on the browser's return URL alone.
+
 Also check the unglamorous basics clients actually get bitten by: public signup and lead forms with no anti-automation, placeholder legal text still live, personal email as the privacy contact, missing `security.txt`, open redirects, and forms accepting unlimited repetition or giant text.
 
 ## Phase 3: Verify, or it is not a finding
