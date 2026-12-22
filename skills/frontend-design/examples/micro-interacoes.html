@@ -530,6 +530,38 @@
   .confetti-stage{position:relative;overflow:hidden;border:1px solid var(--border);
     border-radius:14px;padding:22px;background:var(--surface-2)}
 
+  /* 18 pulso de sucesso: uma vez, junto do check e da palavra, só no
+     resultado real. Pontuação, não mensagem. */
+  @keyframes success-pulse{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+  .btn-primary.pulse{animation:success-pulse .28s var(--ease)}
+  /* 21/30 troca de ícone com desfoque: blur é a ponte entre dois desenhos
+     sem traço em comum, ~200ms, mesma caixa, sem pulo de layout. */
+  .swap-icon{display:inline-grid;place-items:center;width:20px;height:20px;flex:none;
+    transition:filter .1s var(--ease),opacity .1s var(--ease),transform .1s var(--ease)}
+  .swap-icon.blurring{filter:blur(5px);opacity:.35;transform:scale(.82)}
+  /* 38 foto abre com máscara: clip dentro da própria moldura, proporção
+     reservada, nunca atrasa ver a foto nem corta o vizinho. */
+  .mask-media{height:170px;border-radius:14px;margin-bottom:14px;overflow:hidden;
+    background:linear-gradient(150deg,#f59e0b,#ec4899 55%,#7c3aed);position:relative}
+  .mask-media::after{content:"";position:absolute;width:96px;height:96px;border-radius:50%;
+    right:12%;top:22%;background:rgb(255 255 255/.35)}
+  .mask-media.revealing{animation:mask-open .7s var(--ease)}
+  @keyframes mask-open{from{clip-path:inset(42% 42% 42% 42% round 24px);transform:scale(.98)}
+    to{clip-path:inset(0 0 0 0 round 14px);transform:scale(1)}}
+  /* 41 três leis + fim da lista que estica */
+  .laws{display:grid;gap:14px}
+  .law-plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px}
+  .law-plan{border:2px solid var(--border);border-radius:14px;background:var(--surface);
+    padding:16px;text-align:left;min-height:76px}
+  .law-plan[aria-pressed="true"]{border-color:var(--accent);background:var(--surface-2)}
+  .law-plan .tag{display:inline-block;background:var(--accent);color:var(--accent-ink);
+    border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;margin-bottom:6px}
+  .law-checkout{width:min(520px,100%);min-height:60px;font-size:17px}
+  .stretch-list{max-height:168px;overflow:hidden;border:1px solid var(--border);
+    border-radius:14px;background:var(--surface-2);touch-action:pan-y;user-select:none}
+  .stretch-inner{display:grid;will-change:transform}
+  .stretch-inner div{padding:13px 16px;border-bottom:1px solid var(--border);background:var(--surface)}
+  .stretch-inner div:last-child{border-bottom:0}
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
     .skeleton .line{animation:none}
@@ -553,7 +585,7 @@
 </header>
 <main>
   <div><h1>Micro-interações e componentes fluidos</h1>
-  <p class="note">40 exemplos vivos da skill frontend-design, do botão elástico aos padrões modernos e momentos opcionais. Alterna o tema no topo, fecha e reabre: a escolha fica salva.</p></div>
+  <p class="note">41 exemplos vivos da skill frontend-design, do botão elástico aos padrões modernos e momentos opcionais. Alterna o tema no topo, fecha e reabre: a escolha fica salva.</p></div>
 
   <section id="micro"><h2>1. Botão elástico</h2>
     <button class="toggle" role="switch" aria-checked="false" aria-label="Ativar"><span class="knob"></span></button></section>
@@ -676,7 +708,7 @@ rail.addEventListener('pointerup', soltar);     // embalo ao soltar
   </section>
 
   <section id="botoes"><h2>18. Carregando → check</h2>
-    <p class="note">O botão carrega o estado na própria caixa: spinner com o verbo, depois check desenhado com a palavra. Sucesso só depois do resultado real; aqui a espera é simulada, exemplo rotulado.</p>
+    <p class="note">O botão carrega o estado na própria caixa: spinner com o verbo, depois check desenhado com a palavra e um pulso curto de confirmação. Sucesso só depois do resultado real; aqui a espera é simulada, exemplo rotulado.</p>
     <button class="btn-primary" id="reserveBtn"><span id="reserveLabel">Reservar mesa</span></button>
     <p class="note" id="reserveStatus" aria-live="polite" style="margin:12px 0 0"></p>
   </section>
@@ -709,7 +741,7 @@ rail.addEventListener('pointerup', soltar);     // embalo ao soltar
     <p class="note">Copia de verdade, vira check com a palavra por um segundo e volta. Se a cópia falhar, ele diz que falhou.</p>
     <div class="copy-row">
       <span class="copy-code" id="copyCode">CAFE-7Q4K</span>
-      <button class="btn-primary" id="copyBtn" style="min-width:200px"><span id="copyLabel">Copiar código</span></button>
+      <button class="btn-primary" id="copyBtn" style="min-width:200px"><span class="swap-icon" id="copyIcon" aria-hidden="true">⧉</span><span id="copyLabel">Copiar código</span></button>
     </div>
     <p class="note" id="copyStatus" aria-live="polite" style="margin:12px 0 0"></p>
   </section>
@@ -918,6 +950,7 @@ rail.addEventListener('pointerup', soltar);     // embalo ao soltar
   <section><h2>38. Reveal contido, bento e ruído estático</h2>
     <p class="note">Título sobe uma vez e rápido, texto real desde o início. Bento é layout, não seis animações juntas. Ruído é estático e sutil.</p>
     <p class="reveal-title" id="revealTitle">Botão bom responde na hora</p>
+    <div class="mask-media" id="maskMedia" role="img" aria-label="Pôr do sol de exemplo abrindo com máscara"></div>
     <div class="bento">
       <div class="wide noise"><strong>Ruído estático</strong><span>Tira o plástico digital sem custar bateria.</span></div>
       <div><strong>Grade</strong><span>Alinhada numa grade só.</span></div>
@@ -967,6 +1000,27 @@ rail.addEventListener('pointerup', soltar);     // embalo ao soltar
       <div><strong>Passo um</strong><p class="note" style="margin:6px 0 0">Cartões empilham rolando, ordem de leitura continua linear.</p></div>
       <div><strong>Passo dois</strong><p class="note" style="margin:6px 0 0">Três a cinco no máximo, senão vira túnel.</p></div>
       <div><strong>Passo três</strong><p class="note" style="margin:6px 0 0">Movimento reduzido empilha sem viagem.</p></div>
+    </div>
+  </section>
+
+  <section><h2>41. Três leis: alvo grande, pouca escolha, resposta rápida</h2>
+    <p class="note">Fitts: botão principal grande e perto do polegar. Hick: dois planos com um recomendado, não oito iguais. Doherty: responde em menos de 400ms, sem silêncio. E o fim da lista estica igual elástico em vez de travar seco. Exemplo rotulado.</p>
+    <div class="laws">
+      <div class="law-plans" role="group" aria-label="Plano">
+        <button class="law-plan" id="planMonthly" aria-pressed="false"><strong>Mensal</strong><br><span style="color:var(--muted)">Paga todo mês</span></button>
+        <button class="law-plan" id="planYearly" aria-pressed="true"><span class="tag">Recomendado</span><br><strong>Anual</strong><br><span style="color:var(--muted)">Dois meses de desconto</span></button>
+      </div>
+      <button class="btn-primary law-checkout" id="lawCheckout">Finalizar compra</button>
+      <p class="status-line" id="lawStatus" aria-live="polite"></p>
+      <div>
+        <p class="note" style="margin-bottom:8px">Arrasta a lista pra cima ou pra baixo além do fim: ela estica com resistência e volta. Nada de parada seca.</p>
+        <div class="stretch-list" id="stretchList" aria-label="Lista de exemplo, arraste além do fim">
+          <div class="stretch-inner" id="stretchInner">
+            <div>Item um</div><div>Item dois</div><div>Item três</div><div>Item quatro</div>
+          </div>
+        </div>
+        <p class="status-line" id="stretchStatus" aria-live="polite"></p>
+      </div>
     </div>
   </section>
 
@@ -1314,10 +1368,10 @@ const reserveBtn=$('#reserveBtn'),reserveLabel=$('#reserveLabel'),reserveStatus=
 reserveBtn.onclick=()=>{if(reserveBtn.disabled)return;reserveBtn.disabled=true;
   reserveBtn.classList.remove('done');reserveStatus.textContent='';
   reserveBtn.innerHTML='<span class="spinner" aria-hidden="true"></span><span>Reservando…</span>';
-  setTimeout(()=>{reserveBtn.classList.add('done');
+  setTimeout(()=>{reserveBtn.classList.add('done');if(!reduced){reserveBtn.classList.remove('pulse');void reserveBtn.offsetWidth;reserveBtn.classList.add('pulse')}
     reserveBtn.innerHTML='<svg class="check-draw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 L10 18 L20 6"/></svg><span>Reservado</span>';
     reserveStatus.textContent='Mesa reservada (exemplo).';
-    setTimeout(()=>{reserveBtn.classList.remove('done');reserveBtn.disabled=false;
+    setTimeout(()=>{reserveBtn.classList.remove('done','pulse');reserveBtn.disabled=false;
       reserveBtn.innerHTML='<span>Reservar mesa</span>';reserveStatus.textContent=''},1600)},
     reduced?200:1200)};
 
@@ -1377,7 +1431,11 @@ $('#otpBtn').onclick=()=>{const code=otpInputs.map(i=>i.value).join('');
   otpInputs.forEach(i=>i.value='');otpInputs[0].focus({preventScroll:true})};
 
 /* 21: copiado por 1 segundo, só em sucesso real */
-const copyBtn=$('#copyBtn'),copyLabel=$('#copyLabel'),copyStatus=$('#copyStatus');
+const copyBtn=$('#copyBtn'),copyLabel=$('#copyLabel'),copyStatus=$('#copyStatus'),copyIcon=$('#copyIcon');
+function blurSwap(icon,glyph){ /* ícone troca com desfoque, não corte seco */
+  if(reduced){icon.textContent=glyph;return}
+  icon.classList.add('blurring');
+  setTimeout(()=>{icon.textContent=glyph;icon.classList.remove('blurring')},100)}
 let copyTimer=0;
 copyBtn.onclick=async()=>{clearTimeout(copyTimer);
   const text=$('#copyCode').textContent.trim();let ok=false;
@@ -1385,10 +1443,10 @@ copyBtn.onclick=async()=>{clearTimeout(copyTimer);
     const ta=document.createElement('textarea');ta.value=text;
     ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);
     ta.select();try{ok=document.execCommand('copy')}catch(_){}ta.remove()}
-  if(ok){copyBtn.classList.add('done');copyLabel.textContent='Copiado!';
+  if(ok){copyBtn.classList.add('done');blurSwap(copyIcon,'✓');copyLabel.textContent='Copiado!';
     copyStatus.textContent='Código copiado.'}
   else{copyLabel.textContent='Não copiou';copyStatus.textContent='A cópia falhou. Seleciona o código e copia na mão.'}
-  copyTimer=setTimeout(()=>{copyBtn.classList.remove('done');
+  copyTimer=setTimeout(()=>{copyBtn.classList.remove('done');blurSwap(copyIcon,'⧉');
     copyLabel.textContent='Copiar código';copyStatus.textContent=''},1000)};
 
 /* 22: cinza que explica. Alcançável por toque e teclado, diz o que falta
@@ -1674,7 +1732,9 @@ function runReveal(){
   revealTitle.classList.add('in');
   if(reduced)$$('#revealTitle .w').forEach(w=>{w.style.opacity=1;w.style.transform='none'});
 }
-$('#revealBtn').onclick=runReveal;runReveal();
+function runMask(){const m=$('#maskMedia');if(!m||reduced)return;
+  m.classList.remove('revealing');void m.offsetWidth;m.classList.add('revealing')}
+$('#revealBtn').onclick=()=>{runReveal();runMask()};runReveal();runMask();
 /* 39: spotlight desktop, marquee com pausa */
 const spot=$('#spot');
 spot.addEventListener('pointermove',e=>{
@@ -1726,6 +1786,46 @@ addEventListener('scroll',()=>{
   const p=(innerHeight-r.top)/(innerHeight+r.height);
   $('#parallaxLayer').style.transform='translateY('+((p-.5)*14)+'px)';
 },{passive:true});
+
+/* 41: Fitts + Hick + Doherty + fim da lista que estica */
+const planMonthly=$('#planMonthly'),planYearly=$('#planYearly'),lawStatus=$('#lawStatus');
+function pickPlan(yearly){planMonthly.setAttribute('aria-pressed',!yearly);
+  planYearly.setAttribute('aria-pressed',yearly);
+  lawStatus.textContent='Plano '+(yearly?'anual (recomendado)':'mensal')+' escolhido (exemplo).'}
+planMonthly.onclick=()=>pickPlan(false);
+planYearly.onclick=()=>pickPlan(true);
+const lawCheckout=$('#lawCheckout');
+lawCheckout.addEventListener('pointerdown',()=>{
+  lawStatus.textContent='Recebido. Respondendo já, sem silêncio.'}); /* Doherty: reconhece na hora */
+lawCheckout.onclick=()=>{const t0=performance.now();
+  lawCheckout.disabled=true;lawCheckout.textContent='Finalizando…';
+  setTimeout(()=>{const ms=Math.round(performance.now()-t0);
+    lawCheckout.classList.add('done');if(!reduced){lawCheckout.classList.remove('pulse');
+      void lawCheckout.offsetWidth;lawCheckout.classList.add('pulse')}
+    lawCheckout.textContent='Compra finalizada ✓';
+    lawStatus.textContent='Finalizado em '+ms+'ms (exemplo simulado, alvo abaixo de 400ms).';
+    setTimeout(()=>{lawCheckout.classList.remove('done','pulse');lawCheckout.disabled=false;
+      lawCheckout.textContent='Finalizar compra'},1800)},reduced?60:260)};
+/* fim da lista: resistência cresce, estica poucos px, volta com mola.
+   Contido no próprio quadro, nunca revela página em branco. */
+const stretchList=$('#stretchList'),stretchInner=$('#stretchInner'),stretchStatus=$('#stretchStatus');
+let stretchDrag=null,stretchY=0;
+function stretchSet(y){stretchY=y;
+  stretchInner.style.transform='translateY('+y+'px) scaleY('+(1+Math.abs(y)/900)+')'}
+stretchList.addEventListener('pointerdown',e=>{
+  stretchDrag={startY:e.clientY,from:stretchY};stretchInner.style.transition='';
+  try{stretchList.setPointerCapture(e.pointerId)}catch(_){}}); /* soltar fora ainda volta */
+stretchList.addEventListener('pointermove',e=>{if(!stretchDrag)return;
+  const raw=stretchDrag.from+(e.clientY-stretchDrag.startY);
+  const resisted=Math.sign(raw)*Math.min(46,Math.abs(raw)*.42); /* resistência, teto contido */
+  stretchSet(resisted);
+  stretchStatus.textContent=Math.abs(resisted)>8?'Fim da lista: esticando com resistência…':''});
+function stretchRelease(){if(!stretchDrag)return;stretchDrag=null;
+  stretchInner.style.transition=reduced?'':'transform .45s var(--spring)';
+  stretchSet(0);stretchStatus.textContent='Voltou pro lugar. Nada mais aqui.';
+  setTimeout(()=>{stretchInner.style.transition='';stretchStatus.textContent=''},1400)}
+stretchList.addEventListener('pointerup',stretchRelease);
+stretchList.addEventListener('pointercancel',stretchRelease);
 
 </script>
 </body>
