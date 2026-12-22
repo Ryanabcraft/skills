@@ -347,6 +347,181 @@
   .like-count{font-weight:700;font-variant-numeric:tabular-nums}
 
   @media (max-width:560px){.bar .brand{display:none}}
+
+  /* 26-40: padrões modernos. Um brilho por tela, opcional rotulado,
+     gesto sempre com alternativa visível, nada fingido. */
+  .demo-btn{background:var(--text);color:var(--bg);border:0;border-radius:12px;
+    padding:12px 20px;min-height:48px;font-weight:700}
+  .demo-btn.alt{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+  .demo-btn.small{min-height:44px;padding:9px 14px}
+  .row-flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .status-line{color:var(--muted);margin:12px 0 0;min-height:24px;font-size:14px}
+  /* 26 toast */
+  .toast-stage{position:relative;min-height:150px;border:1px solid var(--border);
+    border-radius:14px;background:var(--surface-2);padding:16px;overflow:hidden}
+  .toast-stack{position:absolute;left:12px;right:12px;bottom:12px;display:grid;gap:8px;justify-items:center}
+  .toast{display:flex;gap:14px;align-items:center;background:var(--text);color:var(--bg);
+    border-radius:12px;padding:10px 10px 10px 16px;box-shadow:var(--shadow);max-width:100%;
+    animation:toast-in .28s var(--spring)}
+  .toast button{border:0;background:var(--accent);color:var(--accent-ink);font-weight:800;
+    border-radius:9px;min-height:44px;padding:8px 14px}
+  .toast .toast-x{background:transparent;color:inherit;padding:8px 10px}
+  @keyframes toast-in{from{opacity:0;transform:translateY(14px) scale(.96)}}
+  .toast.leaving{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}
+  /* 27 sheet */
+  .sheet-stage{position:relative;min-height:300px;border:1px solid var(--border);
+    border-radius:14px;background:var(--surface-2);overflow:hidden;padding:16px}
+  .sheet-scrim{position:absolute;inset:0;background:rgb(0 0 0/.45);opacity:0;pointer-events:none;
+    transition:opacity .25s var(--ease);border:0}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);
+    border-radius:20px 20px 0 0;padding:10px 20px 22px;box-shadow:var(--shadow);
+    transform:translateY(105%);transition:transform .38s var(--ease);touch-action:pan-y}
+  .sheet.open{transform:translateY(var(--sheet-y,38%))}
+  .sheet.full{--sheet-y:0%}
+  .sheet .grab{width:52px;height:5px;border-radius:99px;background:var(--border);margin:2px auto 14px}
+  .sheet h3{margin:0 0 6px;font-size:17px}
+  .sheet-stage.open .sheet-scrim{opacity:1;pointer-events:auto}
+  /* 28 lista FLIP */
+  .flip-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:520px}
+  .flip-list li{display:flex;align-items:center;gap:12px;background:var(--surface-2);
+    border:1px solid var(--border);border-radius:12px;padding:10px 12px;min-height:56px}
+  .flip-list .grow{flex:1;min-width:0}
+  .flip-list button{border:1px solid var(--border);background:var(--surface);border-radius:9px;
+    min-height:44px;padding:8px 12px;font-weight:700}
+  /* 29 view transition */
+  .vt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .vt-card{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--surface);
+    text-align:left;padding:0}
+  .vt-media{height:86px}
+  .vt-card span{display:block;padding:12px;font-weight:700}
+  .vt-detail{border:1px solid var(--border);border-radius:14px;overflow:hidden}
+  .vt-detail .vt-media{height:170px}
+  .vt-detail .vt-body{padding:16px}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.32s}
+  /* 30 ícones de estado */
+  .icon-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:10px 18px;
+    border:1px solid var(--border);border-radius:999px;background:var(--surface-2);font-weight:700}
+  .icon-btn svg{width:22px;height:22px;flex:none}
+  .icon-btn .bar-a,.icon-btn .bar-b{transition:transform .28s var(--spring);transform-origin:center}
+  .icon-btn[aria-expanded="true"] .bar-a{transform:translateY(4px) rotate(45deg)}
+  .icon-btn[aria-expanded="true"] .bar-b{transform:translateY(-4px) rotate(-45deg)}
+  .play-glyph{transition:opacity .18s}
+  /* 31 palette + tooltip */
+  .palette{border:1px solid var(--border);border-radius:16px;overflow:hidden;max-width:520px;
+    box-shadow:var(--shadow);background:var(--surface)}
+  .palette input{width:100%;min-height:54px;border:0;border-bottom:1px solid var(--border);
+    background:var(--surface);color:var(--text);padding:0 16px;font:inherit;outline-offset:-3px}
+  .palette [role="listbox"]{display:grid;padding:6px}
+  .palette [role="option"]{display:flex;justify-content:space-between;gap:12px;min-height:48px;
+    align-items:center;border:0;background:none;text-align:left;padding:9px 12px;border-radius:10px}
+  .palette [role="option"].active{background:var(--surface-2);font-weight:700}
+  .kbd{font-family:ui-monospace,monospace;font-size:12px;border:1px solid var(--border);
+    border-bottom-width:2px;border-radius:6px;padding:2px 7px;color:var(--muted)}
+  .tip-wrap{position:relative;display:inline-block}
+  .tip{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,4px);
+    background:var(--text);color:var(--bg);border-radius:9px;padding:7px 11px;font-size:13px;
+    white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s var(--ease);z-index:5}
+  .tip-wrap:hover .tip,.tip-wrap:focus-within .tip{opacity:1;transform:translate(-50%,0)}
+  /* 32 swipe */
+  .swipe-row{position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--border);
+    max-width:520px;background:var(--danger)}
+  .swipe-actions{position:absolute;inset:0;display:flex;justify-content:flex-end}
+  .swipe-actions button{border:0;background:var(--danger);color:#fff;font-weight:800;
+    min-width:96px;min-height:60px}
+  .swipe-front{position:relative;display:flex;align-items:center;gap:12px;background:var(--surface);
+    padding:10px 12px;min-height:60px;touch-action:pan-y;transition:transform .3s var(--ease)}
+  .swipe-front .grow{flex:1;min-width:0}
+  .swipe-front button{border:1px solid var(--border);background:var(--surface-2);
+    border-radius:9px;min-height:44px;padding:8px 12px;font-weight:700}
+  /* 33 abas direcionais */
+  .dir-tabs{display:flex;gap:6px;flex-wrap:wrap}
+  .dir-tabs button{border:1px solid var(--border);background:var(--surface-2);border-radius:999px;
+    min-height:48px;padding:10px 18px;font-weight:700}
+  .dir-tabs button[aria-selected="true"]{background:var(--text);color:var(--bg)}
+  .dir-panel{margin-top:14px;border:1px solid var(--border);border-radius:14px;padding:18px;
+    background:var(--surface-2);overflow:hidden}
+  .dir-panel .slide-in-r{animation:slide-r .3s var(--ease)}
+  .dir-panel .slide-in-l{animation:slide-l .3s var(--ease)}
+  @keyframes slide-r{from{opacity:0;transform:translateX(26px)}}
+  @keyframes slide-l{from{opacity:0;transform:translateX(-26px)}}
+  /* 34 stepper */
+  .steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;padding:0;list-style:none}
+  .steps li{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--muted)}
+  .steps .dot{width:32px;height:32px;border-radius:99px;display:grid;place-items:center;
+    border:2px solid var(--border);background:var(--surface);font-size:14px}
+  .steps li[aria-current="step"]{color:var(--text)}
+  .steps li[aria-current="step"] .dot{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+  .steps li.done{color:var(--accent)}
+  .steps li.done .dot{border-color:var(--accent);color:var(--accent)}
+  /* 35 vazio */
+  .empty{border:1.5px dashed var(--border);border-radius:16px;padding:34px 20px;text-align:center}
+  .empty h3{margin:0 0 6px}.empty p{color:var(--muted);margin:0 auto 16px;max-width:42ch}
+  /* 36 upload */
+  .drop{border:2px dashed var(--border);border-radius:16px;padding:28px 20px;text-align:center;
+    transition:border-color .2s,background .2s}
+  .drop.over{border-color:var(--accent);background:var(--surface-2)}
+  .up-bar{height:10px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin-top:14px}
+  .up-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s linear}
+  /* 37 OTP */
+  .otp2{display:flex;gap:8px;flex-wrap:wrap}
+  .otp2 input{width:52px;height:60px;text-align:center;font-size:24px;font-weight:800;
+    border:2px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text)}
+  /* 38 reveal, bento, ruído */
+  .reveal-title{font-size:clamp(24px,4.5vw,34px);line-height:1.15;margin:0 0 14px;max-width:20ch}
+  .reveal-title .w{display:inline-block;opacity:0;transform:translateY(14px)}
+  .reveal-title.in .w{animation:word-up .5s var(--ease) forwards}
+  @keyframes word-up{to{opacity:1;transform:none}}
+  .bento{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .bento>div{border:1px solid var(--border);border-radius:14px;padding:16px;background:var(--surface-2);
+    min-height:96px}
+  .bento .wide{grid-column:span 2}.bento .tall{grid-row:span 2}
+  .bento strong{display:block;margin-bottom:4px}.bento span{color:var(--muted);font-size:14px}
+  .bento>.noise{position:relative;overflow:hidden;background:var(--text);color:var(--bg)}
+  .bento>.noise span{color:var(--bg);opacity:.82}
+  .noise::after{content:"";position:absolute;inset:0;opacity:.16;pointer-events:none;
+    background-image:radial-gradient(rgb(255 255 255/.9) .6px,transparent .7px);background-size:5px 5px}
+  @media (max-width:560px){.bento{grid-template-columns:1fr 1fr}.bento .wide{grid-column:span 2}}
+  /* 39 opcionais: spotlight, beam, marquee */
+  .spot{position:relative;border:1px solid var(--border);border-radius:16px;padding:22px;
+    background:var(--surface-2);overflow:hidden}
+  .spot::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .25s;
+    background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgb(47 191 130/.28),transparent 65%)}
+  .spot:hover::before{opacity:1}
+  .spot>*{position:relative}
+  .beam{position:relative;border-radius:16px;padding:2px;overflow:hidden;background:var(--border);
+    max-width:420px}
+  .beam::before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 0deg,transparent 0 78%,var(--accent) 88%,transparent 96%);
+    animation:beam-spin 3.2s linear infinite}
+  .beam>div{position:relative;background:var(--surface);border-radius:14px;padding:20px}
+  @keyframes beam-spin{to{transform:rotate(360deg)}}
+  .marquee{overflow:hidden;border-block:1px solid var(--border);padding:14px 0;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .marquee-track{display:flex;gap:44px;width:max-content;animation:marquee 22s linear infinite;
+    font-weight:800;color:var(--muted);white-space:nowrap}
+  .marquee:hover .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
+  .marquee.paused .marquee-track{animation-play-state:paused}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+  /* 40 momentos raros */
+  .island{display:inline-flex;align-items:center;gap:10px;background:#111;color:#fff;
+    border-radius:999px;padding:10px 18px;min-height:48px;font-weight:700;
+    transition:transform .35s var(--spring)}
+  .island .pulse{width:10px;height:10px;border-radius:99px;background:#2fbf82;flex:none}
+  .island.expanded{transform:scale(1.06)}
+  .pull-box{border:1px solid var(--border);border-radius:14px;background:var(--surface-2);
+    padding:18px;text-align:center;touch-action:pan-y;user-select:none}
+  .stack-cards{display:grid;gap:10px}
+  .stack-cards>div{position:sticky;top:84px;border:1px solid var(--border);border-radius:16px;
+    padding:20px;background:var(--surface);box-shadow:var(--shadow)}
+  .parallax-box{position:relative;height:170px;border-radius:16px;overflow:hidden;
+    background:linear-gradient(180deg,var(--sky-a),var(--sky-b))}
+  .parallax-layer{position:absolute;left:8%;right:8%;bottom:-30px;height:110px;border-radius:50% 50% 0 0;
+    background:var(--accent);opacity:.55;will-change:transform}
+  .parallax-box strong{position:absolute;left:18px;top:14px}
+  canvas.confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .confetti-stage{position:relative;overflow:hidden;border:1px solid var(--border);
+    border-radius:14px;padding:22px;background:var(--surface-2)}
+
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
     .skeleton .line{animation:none}
@@ -360,7 +535,7 @@
   <nav aria-label="Seções" data-drag-scroll>
     <a href="#micro">Micro</a><a href="#accordion">Accordion</a><a href="#dropdown">Dropdown</a>
     <a href="#abas">Abas</a><a href="#numeros">Números</a><a href="#arrastar">Arrastar</a>
-    <a href="#botoes">Botões</a>
+    <a href="#botoes">Botões</a><a href="#padroes">Padrões</a>
   </nav>
   <span class="theme-label" id="themeLabel">dia</span>
   <button class="sky-toggle" id="themeToggle" role="switch" aria-checked="false" aria-label="Tema escuro">
@@ -370,7 +545,7 @@
 </header>
 <main>
   <div><h1>Micro-interações e componentes fluidos</h1>
-  <p class="note">Exemplos vivos da skill frontend-design. Alterna o tema no topo, fecha e reabre: a escolha fica salva.</p></div>
+  <p class="note">40 exemplos vivos da skill frontend-design, do botão elástico aos padrões modernos e momentos opcionais. Alterna o tema no topo, fecha e reabre: a escolha fica salva.</p></div>
 
   <section id="micro"><h2>1. Botão elástico</h2>
     <button class="toggle" role="switch" aria-checked="false" aria-label="Ativar"><span class="knob"></span></button></section>
@@ -578,6 +753,215 @@ rail.addEventListener('pointerup', soltar);     // embalo ao soltar
     </div>
     <p class="note" id="glassStatus" aria-live="polite" style="margin:12px 0 0"></p>
   </section>
+
+  <section id="padroes"><h2>26. Toast com desfazer</h2>
+    <p class="note">Aviso curto que fala e oferece desfazer, em vez de confirmação chata. Pausa no hover e no foco, nunca rouba o foco. Exemplo rotulado.</p>
+    <div class="toast-stage">
+      <button class="demo-btn" id="toastBtn">Excluir foto</button>
+      <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+    </div>
+    <p class="status-line" id="toastStatus" aria-live="polite"></p>
+  </section>
+
+  <section><h2>27. Gaveta de celular com paradas</h2>
+    <p class="note">O modal certo no celular: sobe de baixo, para em alturas nomeadas e fecha sem gesto também, por botão, fundo e Esc. Arrastar a alça funciona.</p>
+    <div class="sheet-stage" id="sheetStage">
+      <button class="demo-btn" id="sheetOpen" aria-haspopup="dialog">Abrir filtros</button>
+      <button class="sheet-scrim" id="sheetScrim" aria-label="Fechar filtros" tabindex="-1"></button>
+      <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+        <div class="grab" id="sheetGrab" aria-hidden="true"></div>
+        <h3 id="sheetTitle">Filtros</h3>
+        <p class="note">Parada metade mostra o contexto atrás. Expandir vai pra tela cheia da gaveta.</p>
+        <div class="row-flex">
+          <button class="demo-btn alt small" id="sheetExpand">Expandir</button>
+          <button class="demo-btn small" id="sheetClose">Aplicar e fechar</button>
+        </div>
+      </div>
+    </div>
+    <p class="status-line" id="sheetStatus" aria-live="polite"></p>
+  </section>
+
+  <section><h2>28. Lista que desliza e desfaz se falhar</h2>
+    <p class="note">Reordenar e concluir deslizam sem pular. O item some na hora, mas se o servidor recusar, ele volta e o erro é falado. Aqui a recusa é simulada e rotulada.</p>
+    <ul class="flip-list" id="flipList">
+      <li data-id="a"><span class="grow">Revisar a skill</span><button data-act="up">Subir</button><button data-act="done">Concluir</button></li>
+      <li data-id="b"><span class="grow">Testar no celular</span><button data-act="up">Subir</button><button data-act="done">Concluir</button></li>
+      <li data-id="c"><span class="grow">Publicar no repo</span><button data-act="up">Subir</button><button data-act="done">Concluir</button></li>
+    </ul>
+    <p class="status-line" id="flipStatus" aria-live="polite"></p>
+  </section>
+
+  <section><h2>29. Transição de tela com continuidade</h2>
+    <p class="note">O cartão vira o detalhe sem corte onde o navegador suporta; sem suporte, navega normal. Movimento reduzido desliga.</p>
+    <div id="vtHome" class="vt-grid">
+      <button class="vt-card" data-vt="Casa Limone"><span class="vt-media" style="display:block;background:linear-gradient(160deg,#7dd3fc,#0369a1)"></span><span>Casa Limone</span></button>
+      <button class="vt-card" data-vt="Sítio Verde"><span class="vt-media" style="display:block;background:linear-gradient(160deg,#86efac,#15803d)"></span><span>Sítio Verde</span></button>
+    </div>
+    <div id="vtDetail" class="vt-detail" hidden>
+      <div class="vt-media" id="vtMedia" style="background:linear-gradient(160deg,#7dd3fc,#0369a1)"></div>
+      <div class="vt-body"><h3 id="vtTitle" tabindex="-1" style="margin:0 0 6px">Detalhe</h3>
+      <p class="note">Mesma imagem e título viajando junto. Voltar refaz o caminho e devolve o foco.</p>
+      <button class="demo-btn alt" id="vtBack">Voltar</button></div>
+    </div>
+  </section>
+
+  <section><h2>30. Ícone que muda de estado</h2>
+    <p class="note">Play vira pausa, menu vira fechar, sino toca uma vez. O rótulo muda junto com o desenho, e o estado final lê sem animação.</p>
+    <div class="row-flex">
+      <button class="icon-btn" id="playBtn" aria-pressed="false" aria-label="Tocar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-glyph" id="playGlyph" d="M7 4l13 8-13 8z" fill="currentColor"/></svg>
+        <span id="playLabel">Tocar</span></button>
+      <button class="icon-btn" id="menuIconBtn" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect class="bar-a" x="4" y="7" width="16" height="2.4" rx="1.2" fill="currentColor"/><rect class="bar-b" x="4" y="15" width="16" height="2.4" rx="1.2" fill="currentColor"/></svg>
+        <span>Menu</span></button>
+    </div>
+    <p class="status-line" id="iconStatus" aria-live="polite"></p>
+  </section>
+
+  <section><h2>31. Busca de comandos e dica honesta</h2>
+    <p class="note">Paleta só pra app, docs e ferramenta. Setas e Enter funcionam, Esc fecha. A dica explica, nunca guarda informação essencial sozinha.</p>
+    <div class="row-flex" style="margin-bottom:14px">
+      <button class="demo-btn" id="paletteOpen">Buscar comando <span class="kbd">Ctrl K</span></button>
+      <span class="tip-wrap"><button class="demo-btn alt" id="tipBtn" aria-describedby="tipText">O que é isso?</button>
+      <span class="tip" id="tipText" role="tooltip">Explica o botão, só isso</span></span>
+    </div>
+    <div class="palette" id="palette" hidden>
+      <input id="paletteInput" type="text" placeholder="Digite: tema, abas, toast" aria-label="Buscar comando" autocomplete="off">
+      <div role="listbox" id="paletteList" aria-label="Comandos"></div>
+    </div>
+    <p class="status-line" id="paletteStatus" aria-live="polite"></p>
+  </section>
+
+  <section><h2>32. Arrastar a linha, com botão visível</h2>
+    <p class="note">Arrastar revela excluir, mas o mesmo excluir existe como botão visível. Gesto escondido nunca é o único caminho.</p>
+    <div class="swipe-row" id="swipeRow">
+      <div class="swipe-actions"><button id="swipeDelete">Excluir</button></div>
+      <div class="swipe-front" id="swipeFront">
+        <span class="grow"><strong>Mensagem da mãe</strong><br><span style="color:var(--muted)">Arrasta pra esquerda ou usa o botão</span></span>
+        <button id="swipeBtn">Excluir</button>
+      </div>
+    </div>
+    <p class="status-line" id="swipeStatus" aria-live="polite"></p>
+  </section>
+
+  <section><h2>33. Abas que sabem a direção</h2>
+    <p class="note">O painel entra do lado da aba escolhida. Um painel por vez, setas do teclado funcionam, troca rápida cai na última aba.</p>
+    <div class="dir-tabs" role="tablist" aria-label="Planos" id="dirTabs">
+      <button role="tab" aria-selected="true" data-panel="Plano mensal: paga todo mês, cancela quando quiser.">Mensal</button>
+      <button role="tab" aria-selected="false" tabindex="-1" data-panel="Plano anual: dois meses de desconto, mesmo cancelamento.">Anual</button>
+      <button role="tab" aria-selected="false" tabindex="-1" data-panel="Plano equipe: lugares compartilhados e fatura única.">Equipe</button>
+    </div>
+    <div class="dir-panel" role="tabpanel" id="dirPanel"><div id="dirPanelInner">Plano mensal: paga todo mês, cancela quando quiser.</div></div>
+  </section>
+
+  <section><h2>34. Etapas de verdade</h2>
+    <p class="note">Etapa nomeada, atual anunciada, validação por etapa e erro volta pra etapa dona dele. Progresso é etapa concluída, não barra fingindo.</p>
+    <ol class="steps" id="steps">
+      <li aria-current="step"><span class="dot">1</span>Dados</li>
+      <li><span class="dot">2</span>Entrega</li>
+      <li><span class="dot">3</span>Revisar</li>
+    </ol>
+    <div id="stepBody">
+      <label style="font-weight:700;display:grid;gap:6px;max-width:420px">Nome
+        <input id="stepName" type="text" autocomplete="name" style="min-height:52px;border:2px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);padding:0 14px;font:inherit">
+      </label>
+      <p class="field-error" id="stepError" role="alert"></p>
+      <div class="row-flex"><button class="demo-btn alt" id="stepBack" disabled>Voltar</button>
+      <button class="demo-btn" id="stepNext">Continuar</button></div>
+    </div>
+    <p class="status-line" id="stepStatus" aria-live="polite"></p>
+  </section>
+
+  <section><h2>35. Vazio com saída</h2>
+    <p class="note">Vazio desenhado diz o que falta e oferece o próximo passo. Nunca buraco branco, nunca dado de exemplo fingindo ser teu.</p>
+    <div class="empty" id="emptyBox">
+      <h3>Nenhuma foto ainda</h3>
+      <p>Quando tu enviar a primeira foto, ela aparece aqui.</p>
+      <button class="demo-btn" id="emptyBtn">Enviar primeira foto</button>
+    </div>
+    <p class="status-line" id="emptyStatus" aria-live="polite"></p>
+  </section>
+
+  <section><h2>36. Enviar arquivo sem fingir</h2>
+    <p class="note">Arrastar acende o alvo, botão de escolher sempre existe, progresso é o da transferência e sucesso só depois da confirmação. Aqui é exemplo rotulado.</p>
+    <div class="drop" id="drop">
+      <strong>Solta o arquivo aqui</strong>
+      <p class="note" style="margin:6px 0 14px">Foto ou PDF, até 10 MB (exemplo)</p>
+      <button class="demo-btn" id="dropBtn">Escolher arquivo</button>
+      <input type="file" id="dropInput" hidden aria-label="Escolher arquivo">
+      <div class="up-bar" aria-hidden="true"><i id="upFill"></i></div>
+      <p class="status-line" id="upStatus" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section><h2>37. Código em caixinhas</h2>
+    <p class="note">Avança sozinho, colar o código inteiro preenche tudo, colar nunca é bloqueado. Tenta colar 123456.</p>
+    <div class="otp2" id="otp2" role="group" aria-label="Código de verificação de seis dígitos">
+      <input inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Dígito 1">
+      <input inputmode="numeric" maxlength="1" aria-label="Dígito 2">
+      <input inputmode="numeric" maxlength="1" aria-label="Dígito 3">
+      <input inputmode="numeric" maxlength="1" aria-label="Dígito 4">
+      <input inputmode="numeric" maxlength="1" aria-label="Dígito 5">
+      <input inputmode="numeric" maxlength="1" aria-label="Dígito 6">
+    </div>
+    <p class="status-line" id="otp2Status" aria-live="polite"></p>
+  </section>
+
+  <section><h2>38. Reveal contido, bento e ruído estático</h2>
+    <p class="note">Título sobe uma vez e rápido, texto real desde o início. Bento é layout, não seis animações juntas. Ruído é estático e sutil.</p>
+    <p class="reveal-title" id="revealTitle">Botão bom responde na hora</p>
+    <div class="bento">
+      <div class="wide noise"><strong>Ruído estático</strong><span>Tira o plástico digital sem custar bateria.</span></div>
+      <div><strong>Grade</strong><span>Alinhada numa grade só.</span></div>
+      <div><strong>Tema</strong><span>Claro e escuro assentados.</span></div>
+      <div class="wide"><strong>Um momento de movimento</strong><span>O resto fica quieto e rápido.</span></div>
+      <div><strong>Toque</strong><span>Alvo de 44px ou mais.</span></div>
+      <div><strong>Palavra</strong><span>Estado também é falado.</span></div>
+    </div>
+    <p style="margin:14px 0 0"><button class="demo-btn alt" id="revealBtn">Repetir reveal</button></p>
+  </section>
+
+  <section><h2>39. Brilho opcional, um por tela</h2>
+    <p class="note">Opcional com motivo: luz que segue o mouse só no computador, feixe num destaque só e faixa de nomes com pausa. Sem hover, a página continua completa.</p>
+    <div class="spot" id="spot" style="margin-bottom:14px"><strong>Cartão com luz</strong>
+      <p class="note" style="margin:6px 0 0">Passa o mouse no computador. No celular, nada se esconde atrás do brilho.</p></div>
+    <div class="beam" style="margin-bottom:14px"><div><strong>Plano destaque</strong>
+      <p class="note" style="margin:6px 0 0">Um feixe só dizendo olha aqui. Cinco viram árvore de natal.</p></div></div>
+    <div class="marquee" id="marquee" aria-label="Nomes de exemplo em faixa rolante">
+      <div class="marquee-track" id="marqueeTrack">
+        <span>Exemplo A</span><span>Exemplo B</span><span>Exemplo C</span><span>Exemplo D</span><span>Exemplo E</span>
+        <span aria-hidden="true">Exemplo A</span><span aria-hidden="true">Exemplo B</span><span aria-hidden="true">Exemplo C</span><span aria-hidden="true">Exemplo D</span><span aria-hidden="true">Exemplo E</span>
+      </div>
+    </div>
+    <p style="margin:12px 0 0"><button class="demo-btn alt small" id="marqueeBtn" aria-pressed="false">Pausar faixa</button></p>
+  </section>
+
+  <section><h2>40. Momentos raros (opcional)</h2>
+    <p class="note">Confete só em conquista real, puxar pra atualizar só em feed, ilha só pra status de verdade, cartões empilhando de três a cinco e parallax de poucos pixels.</p>
+    <div class="confetti-stage" id="confettiStage">
+      <canvas class="confetti" id="confettiCanvas" aria-hidden="true"></canvas>
+      <div class="row-flex">
+        <button class="demo-btn" id="confettiBtn">Meta alcançada (exemplo)</button>
+        <span class="island" id="island"><span class="pulse" aria-hidden="true"></span><span id="islandText">Enviando foto, 62%</span></span>
+      </div>
+      <p class="status-line" id="rareStatus" aria-live="polite"></p>
+    </div>
+    <div class="pull-box" id="pullBox" style="margin-top:14px">
+      <strong>Feed de exemplo</strong>
+      <p class="note" style="margin:6px 0 12px">Puxa pra baixo aqui dentro ou usa o botão. Fora de feed, isso é teatro.</p>
+      <button class="demo-btn alt" id="pullBtn">Atualizar feed</button>
+    </div>
+    <div class="parallax-box" id="parallaxBox" style="margin-top:14px">
+      <strong>Parallax de poucos pixels</strong>
+      <div class="parallax-layer" id="parallaxLayer" aria-hidden="true"></div>
+    </div>
+    <div class="stack-cards" style="margin-top:14px">
+      <div><strong>Passo um</strong><p class="note" style="margin:6px 0 0">Cartões empilham rolando, ordem de leitura continua linear.</p></div>
+      <div><strong>Passo dois</strong><p class="note" style="margin:6px 0 0">Três a cinco no máximo, senão vira túnel.</p></div>
+      <div><strong>Passo três</strong><p class="note" style="margin:6px 0 0">Movimento reduzido empilha sem viagem.</p></div>
+    </div>
+  </section>
+
 </main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1028,6 +1412,288 @@ glassBtn.onclick=()=>{const on=glassBtn.getAttribute('aria-pressed')!=='true';
   glassBtn.setAttribute('aria-pressed',on);glassBtn.textContent=on?'❚❚':'▶';
   glassBtn.setAttribute('aria-label',(on?'Pausar ':'Tocar ')+'Oceano ao amanhecer');
   glassStatus.textContent=on?'Tocando (exemplo).':'Pausado.'};
+
+/* 26: toast com desfazer, pausa no hover/foco, nunca rouba foco */
+const toastStack=$('#toastStack'),toastStatus=$('#toastStatus');let toastN=0;
+$('#toastBtn').onclick=()=>{
+  if(toastStack.children.length>=3)toastStack.firstChild.remove();
+  const n=++toastN,t=document.createElement('div');t.className='toast';
+  t.innerHTML='<span>Foto '+n+' excluída (exemplo)</span>';
+  const undo=document.createElement('button');undo.textContent='Desfazer';
+  const x=document.createElement('button');x.className='toast-x';x.textContent='Fechar';
+  x.setAttribute('aria-label','Fechar aviso');t.append(undo,x);toastStack.append(t);
+  let timer=setTimeout(()=>dismiss(),5000);
+  function dismiss(){clearTimeout(timer);t.classList.add('leaving');setTimeout(()=>t.remove(),reduced?0:200)}
+  t.addEventListener('pointerenter',()=>clearTimeout(timer));
+  t.addEventListener('focusin',()=>clearTimeout(timer));
+  t.addEventListener('pointerleave',()=>{timer=setTimeout(dismiss,2500)});
+  undo.onclick=()=>{toastStatus.textContent='Foto '+n+' restaurada (exemplo).';dismiss()};
+  x.onclick=dismiss;
+};
+/* 27: gaveta com paradas, fecha sem gesto, foco volta */
+const sheetStage=$('#sheetStage'),sheet=$('#sheet'),sheetOpen=$('#sheetOpen');
+function setSheet(open,full){
+  sheet.hidden=!open;sheetStage.classList.toggle('open',open);
+  sheet.classList.toggle('open',open);sheet.classList.toggle('full',!!full);
+  $('#sheetExpand').textContent=full?'Voltar pra metade':'Expandir';
+  if(open)$('#sheetClose').focus();else sheetOpen.focus();
+}
+sheetOpen.onclick=()=>setSheet(true,false);
+$('#sheetScrim').onclick=()=>setSheet(false);
+$('#sheetClose').onclick=()=>{setSheet(false);$('#sheetStatus').textContent='Filtros aplicados (exemplo).'};
+$('#sheetExpand').onclick=()=>setSheet(true,!sheet.classList.contains('full'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)setSheet(false)});
+let sheetY=null;
+$('#sheetGrab').addEventListener('pointerdown',e=>{sheetY=e.clientY});
+addEventListener('pointerup',e=>{if(sheetY===null)return;
+  if(e.clientY-sheetY>70)setSheet(false);else if(sheetY-e.clientY>70)setSheet(true,true);sheetY=null});
+/* 28: FLIP + otimista com reversão falada */
+const flipList=$('#flipList'),flipStatus=$('#flipStatus');let flipFailNext=true;
+function flipMove(li,before){
+  const after=li.getBoundingClientRect(),dy=before.top-after.top;
+  if(!dy||reduced)return;
+  li.animate([{transform:'translateY('+dy+'px)'},{transform:'none'}],{duration:320,easing:'cubic-bezier(.22,1,.36,1)'});
+}
+flipList.addEventListener('click',e=>{
+  const btn=e.target.closest('button');if(!btn)return;const li=btn.closest('li');
+  if(btn.dataset.act==='up'){
+    const prev=li.previousElementSibling;if(!prev){flipStatus.textContent='Já é o primeiro.';return}
+    const b1=li.getBoundingClientRect(),b2=prev.getBoundingClientRect();
+    flipList.insertBefore(li,prev);flipMove(li,b1);flipMove(prev,b2);
+    flipStatus.textContent=li.querySelector('.grow').textContent+' subiu.';btn.focus();return;
+  }
+  const name=li.querySelector('.grow').textContent,next=li.nextElementSibling;
+  li.remove();flipStatus.textContent=name+' concluído, confirmando (exemplo).';
+  setTimeout(()=>{
+    if(flipFailNext){flipFailNext=false;
+      flipList.insertBefore(li,next);
+      flipStatus.textContent='Servidor recusou (simulado): '+name+' voltou pra lista.';
+    }else flipStatus.textContent=name+' concluído e confirmado (exemplo).';
+  },700);
+});
+/* 29: view transition progressiva */
+let vtReturn=null;
+function vtSwap(showDetail,title,media){
+  const apply=()=>{
+    $('#vtHome').hidden=showDetail;$('#vtDetail').hidden=!showDetail;
+    if(showDetail){$('#vtTitle').textContent=title;$('#vtMedia').style.background=media}
+  };
+  if(document.startViewTransition&&!reduced)document.startViewTransition(apply);else apply();
+  if(showDetail)setTimeout(()=>$('#vtTitle').focus(),reduced?0:340);
+  else if(vtReturn)setTimeout(()=>vtReturn.focus(),reduced?0:340);
+}
+$$('[data-vt]').forEach(b=>b.onclick=()=>{vtReturn=b;
+  vtSwap(true,b.dataset.vt,b.querySelector('.vt-media').style.background)});
+$('#vtBack').onclick=()=>vtSwap(false);
+/* 30: ícones de estado */
+const playBtn=$('#playBtn');
+playBtn.onclick=()=>{
+  const on=playBtn.getAttribute('aria-pressed')!=='true';
+  playBtn.setAttribute('aria-pressed',on);
+  playBtn.setAttribute('aria-label',on?'Pausar':'Tocar');
+  $('#playLabel').textContent=on?'Pausar':'Tocar';
+  $('#playGlyph').setAttribute('d',on?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l13 8-13 8z');
+  $('#iconStatus').textContent=on?'Tocando (exemplo).':'Pausado.';
+};
+$('#menuIconBtn').onclick=e=>{
+  const b=e.currentTarget,on=b.getAttribute('aria-expanded')!=='true';
+  b.setAttribute('aria-expanded',on);
+  $('#iconStatus').textContent=on?'Menu aberto (exemplo).':'Menu fechado.';
+};
+/* 31: paleta + dica */
+const palette=$('#palette'),paletteInput=$('#paletteInput'),paletteList=$('#paletteList');
+const commands=[['Alternar tema','Ctrl T'],['Ir pras abas','G A'],['Mostrar toast','G T'],['Abrir filtros','G F']];
+let paletteActive=0;
+function renderPalette(){
+  const q=paletteInput.value.trim().toLowerCase();
+  const hits=commands.filter(c=>c[0].toLowerCase().includes(q));
+  paletteActive=Math.min(paletteActive,Math.max(0,hits.length-1));
+  paletteList.innerHTML=hits.length?hits.map((c,i)=>
+    '<button role="option" aria-selected="'+(i===paletteActive)+'" class="'+(i===paletteActive?'active':'')+'" data-cmd="'+c[0]+'"><span>'+c[0]+'</span><span class="kbd">'+c[1]+'</span></button>').join('')
+    :'<p class="note" style="margin:8px 12px">Nenhum comando com esse nome.</p>';
+  $$('#paletteList [role="option"]').forEach(b=>b.onclick=()=>runCommand(b.dataset.cmd));
+}
+function runCommand(name){
+  palette.hidden=true;$('#paletteStatus').textContent='Comando: '+name+' (exemplo).';
+  $('#paletteOpen').focus();
+}
+function openPalette(){palette.hidden=false;paletteInput.value='';paletteActive=0;renderPalette();paletteInput.focus()}
+$('#paletteOpen').onclick=openPalette;
+paletteInput.addEventListener('input',()=>{paletteActive=0;renderPalette()});
+paletteInput.addEventListener('keydown',e=>{
+  const opts=$$('#paletteList [role="option"]');
+  if(e.key==='ArrowDown'){e.preventDefault();paletteActive=Math.min(opts.length-1,paletteActive+1);renderPalette()}
+  else if(e.key==='ArrowUp'){e.preventDefault();paletteActive=Math.max(0,paletteActive-1);renderPalette()}
+  else if(e.key==='Enter'&&opts[paletteActive])runCommand(opts[paletteActive].dataset.cmd);
+  else if(e.key==='Escape'){palette.hidden=true;$('#paletteOpen').focus()}
+});
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPalette()}
+});
+$('#tipBtn').onclick=()=>{$('#paletteStatus').textContent='A dica só explica; a ação mora no botão.'};
+/* 32: swipe com botão visível */
+const swipeFront=$('#swipeFront');let swipeX=null,swipeDX=0;
+function swipeDelete(){
+  $('#swipeRow').style.display='none';
+  $('#swipeStatus').textContent='Mensagem excluída (exemplo).';
+}
+$('#swipeBtn').onclick=swipeDelete;$('#swipeDelete').onclick=swipeDelete;
+swipeFront.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;
+  swipeX=e.clientX;swipeFront.setPointerCapture(e.pointerId);swipeFront.style.transition='none'});
+swipeFront.addEventListener('pointermove',e=>{if(swipeX===null)return;
+  swipeDX=Math.max(-110,Math.min(0,e.clientX-swipeX));
+  swipeFront.style.transform='translateX('+swipeDX+'px)'});
+function swipeEnd(){if(swipeX===null)return;swipeX=null;
+  swipeFront.style.transition='';
+  swipeFront.style.transform=swipeDX<-70?'translateX(-96px)':'';
+  if(swipeDX<-70)$('#swipeStatus').textContent='Excluir revelado. Toca em Excluir pra confirmar.';
+  swipeDX=0}
+swipeFront.addEventListener('pointerup',swipeEnd);
+swipeFront.addEventListener('pointercancel',swipeEnd);
+/* 33: abas direcionais */
+const dirTabs=$$('#dirTabs [role="tab"]');let dirIndex=0;
+function selectDir(i,focus){
+  const dir=i>dirIndex?'slide-in-r':'slide-in-l';dirIndex=i;
+  dirTabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1});
+  const inner=$('#dirPanelInner');inner.textContent=dirTabs[i].dataset.panel;
+  inner.className='';void inner.offsetWidth;if(!reduced)inner.className=dir;
+  if(focus)dirTabs[i].focus();
+}
+dirTabs.forEach((t,i)=>{t.onclick=()=>selectDir(i,false);
+  t.onkeydown=e=>{
+    if(e.key==='ArrowRight')selectDir((i+1)%dirTabs.length,true);
+    if(e.key==='ArrowLeft')selectDir((i+dirTabs.length-1)%dirTabs.length,true);
+    if(e.key==='Home')selectDir(0,true);
+    if(e.key==='End')selectDir(dirTabs.length-1,true);
+  }});
+/* 34: stepper real */
+let step=0;const stepNames=['Dados','Entrega','Revisar'];
+function renderStep(){
+  $$('#steps li').forEach((li,i)=>{
+    li.classList.toggle('done',i<step);
+    if(i===step)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');
+    li.querySelector('.dot').textContent=i<step?'✓':String(i+1);
+  });
+  $('#stepBack').disabled=step===0;
+  $('#stepNext').textContent=step===2?'Confirmar (exemplo)':'Continuar';
+  $('#stepStatus').textContent='Etapa '+(step+1)+' de 3: '+stepNames[step]+'.';
+}
+$('#stepNext').onclick=()=>{
+  if(step===0&&!$('#stepName').value.trim()){
+    $('#stepError').textContent='Falta o nome pra continuar.';$('#stepName').focus();return;
+  }
+  $('#stepError').textContent='';
+  if(step<2){step++;renderStep()}
+  else $('#stepStatus').textContent='Confirmado (exemplo). Nada foi enviado de verdade.';
+};
+$('#stepBack').onclick=()=>{if(step>0){step--;renderStep()}};
+renderStep();
+/* 35: vazio com saída */
+$('#emptyBtn').onclick=()=>{
+  $('#emptyBox').innerHTML='<h3>Foto enviada (exemplo)</h3><p>O vazio virou conteúdo no mesmo lugar, sem pulo.</p>';
+  $('#emptyStatus').textContent='Primeira foto no lugar (exemplo).';
+};
+/* 36: upload honesto, exemplo rotulado */
+const drop=$('#drop');let upTimer=null;
+function fakeUpload(name){
+  clearInterval(upTimer);let p=0;
+  $('#upStatus').textContent='Enviando '+name+' (exemplo)… 0%';
+  upTimer=setInterval(()=>{p=Math.min(100,p+14);
+    $('#upFill').style.width=p+'%';
+    $('#upStatus').textContent=p<100?'Enviando '+name+' (exemplo)… '+p+'%'
+      :'Enviado e confirmado (exemplo): '+name;
+    if(p>=100)clearInterval(upTimer);
+  },160);
+}
+$('#dropBtn').onclick=()=>$('#dropInput').click();
+$('#dropInput').onchange=e=>{if(e.target.files[0])fakeUpload(e.target.files[0].name)};
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)fakeUpload(f.name)});
+/* 37: OTP, colar nunca bloqueado */
+const otp2Inputs=$$('#otp2 input');
+function otpCheck(){
+  const code=otp2Inputs.map(i=>i.value).join('');
+  $('#otp2Status').textContent=code.length===6
+    ?(code==='123456'?'Código certo (exemplo).':'Código completo: '+code+' (exemplo, o certo aqui é 123456).')
+    :'';
+}
+otp2Inputs.forEach((input,i)=>{
+  input.addEventListener('input',()=>{
+    input.value=input.value.replace(/\D/g,'').slice(-1);
+    if(input.value&&i<5)otp2Inputs[i+1].focus();otpCheck();
+  });
+  input.addEventListener('keydown',e=>{
+    if(e.key==='Backspace'&&!input.value&&i>0)otp2Inputs[i-1].focus();
+  });
+  input.addEventListener('paste',e=>{
+    e.preventDefault();
+    const text=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6);
+    text.split('').forEach((d,j)=>{if(otp2Inputs[j])otp2Inputs[j].value=d});
+    if(text.length)otp2Inputs[Math.min(5,text.length)].focus();otpCheck();
+  });
+});
+/* 38: reveal contido */
+const revealTitle=$('#revealTitle');
+function runReveal(){
+  const words=revealTitle.textContent.trim().split(/\s+/);
+  revealTitle.innerHTML=words.map((w,i)=>'<span class="w" style="animation-delay:'+(i*70)+'ms">'+w+'</span>').join(' ');
+  revealTitle.classList.remove('in');void revealTitle.offsetWidth;
+  revealTitle.classList.add('in');
+  if(reduced)$$('#revealTitle .w').forEach(w=>{w.style.opacity=1;w.style.transform='none'});
+}
+$('#revealBtn').onclick=runReveal;runReveal();
+/* 39: spotlight desktop, marquee com pausa */
+const spot=$('#spot');
+spot.addEventListener('pointermove',e=>{
+  const r=spot.getBoundingClientRect();
+  spot.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+  spot.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+});
+$('#marqueeBtn').onclick=e=>{
+  const m=$('#marquee'),paused=m.classList.toggle('paused');
+  e.currentTarget.setAttribute('aria-pressed',paused);
+  e.currentTarget.textContent=paused?'Retomar faixa':'Pausar faixa';
+};
+/* 40: momentos raros, opcionais */
+$('#confettiBtn').onclick=()=>{
+  $('#rareStatus').textContent='Meta alcançada (exemplo). Confete uma vez, sem bloquear o próximo passo.';
+  const island=$('#island');island.classList.add('expanded');
+  $('#islandText').textContent='Meta alcançada';
+  setTimeout(()=>{island.classList.remove('expanded');
+    $('#islandText').textContent='Enviando foto, 62%'},2600);
+  if(reduced)return;
+  const c=$('#confettiCanvas'),stage=$('#confettiStage');
+  c.width=stage.clientWidth;c.height=stage.clientHeight;
+  const ctx=c.getContext('2d'),colors=['#2fbf82','#ffd23f','#38bdf8','#f472b6'];
+  const parts=Array.from({length:70},()=>({x:c.width/2,y:c.height*.65,
+    vx:(Math.random()-.5)*9,vy:-Math.random()*8-4,s:5+Math.random()*6,
+    col:colors[Math.floor(Math.random()*colors.length)],r:Math.random()*Math.PI}));
+  let frames=0;
+  (function tick(){ctx.clearRect(0,0,c.width,c.height);
+    parts.forEach(pt=>{pt.x+=pt.vx;pt.y+=pt.vy;pt.vy+=.32;pt.r+=.12;
+      ctx.save();ctx.translate(pt.x,pt.y);ctx.rotate(pt.r);
+      ctx.fillStyle=pt.col;ctx.fillRect(-pt.s/2,-pt.s/2,pt.s,pt.s*.62);ctx.restore()});
+    if(++frames<85)requestAnimationFrame(tick);else ctx.clearRect(0,0,c.width,c.height);
+  })();
+};
+function pullRefresh(){
+  $('#rareStatus').textContent='Atualizando feed (exemplo)…';
+  setTimeout(()=>{$('#rareStatus').textContent='Feed atualizado (exemplo).'},650);
+}
+$('#pullBtn').onclick=pullRefresh;
+let pullY=null;
+$('#pullBox').addEventListener('pointerdown',e=>{pullY=e.clientY});
+$('#pullBox').addEventListener('pointerup',e=>{
+  if(pullY!==null&&e.clientY-pullY>64)pullRefresh();pullY=null});
+addEventListener('scroll',()=>{
+  if(reduced)return;const box=$('#parallaxBox');if(!box)return;
+  const r=box.getBoundingClientRect();
+  if(r.bottom<0||r.top>innerHeight)return;
+  const p=(innerHeight-r.top)/(innerHeight+r.height);
+  $('#parallaxLayer').style.transform='translateY('+((p-.5)*14)+'px)';
+},{passive:true});
+
 </script>
 </body>
 </html>

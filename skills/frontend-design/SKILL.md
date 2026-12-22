@@ -1,11 +1,11 @@
 ---
 name: frontend-design
-description: Give a web page a distinctive visual identity with art direction, palette, typography and layout, Apple-style fluid motion, springs and gestures, designed loading states (skeleton only where it fits), button patterns and micro-interactions that answer every action in words and state, image-to-code, design guidelines audit, browser visual QA, copy that does not sound AI-written, and adaptation to every device. Use when building a new UI or redesign that should not look templated.
+description: Give a web page a distinctive visual identity with art direction, palette, typography and layout, Apple-style fluid motion, springs and gestures, designed loading states (skeleton only where it fits), surface modes, button patterns and micro-interactions that answer every action in words and state, image-to-code, design guidelines audit, browser visual QA, copy that does not sound AI-written, and adaptation to every device. Use when building a new UI or redesign that should not look templated.
 ---
 
 # Frontend Design
 
-One strong skill, adapted in own words from: Anthropic frontend-design (Apache 2.0), Leonxlnx/taste-skill (MIT), vercel-labs web-design-guidelines, google-labs-code/stitch-skills design-md (Apache 2.0), and microsoft/playwright-cli (Apache 2.0), and emilkowalski/skills apple-design, animate and emil-design-eng (MIT, © 2026 Emil Kowalski), themselves distilled from Apple WWDC fluid-interface talks, and Wikipedia WikiProject AI Cleanup, Signs of AI writing (CC BY-SA, summarized in own words). Product-page structure also draws design inspiration from Freefall (https://freefall.run/), summarized as principles only. Interface principles are also adapted in own words from Apple's Human Interface Guidelines (https://developer.apple.com/design/human-interface-guidelines/getting-started), summarized, with no Apple text or assets copied. Button state patterns (loading to check, hold and slide to confirm, shake on error, copied confirmation, disabled button that explains itself, speed-dial actions, spring switch, optional glass play button) are adapted in own words from Pedro Zanatta (@pedrozanatta1), "11 botões que não parecem feitos por IA", a short video the user supplied; no frames, prompts or copy from it are reused. Credit stays here, the guidance below is rewritten, not copied. Never reuse a reference site's brand, mascot, artwork, photos, screenshots or copy.
+One strong skill, adapted in own words from: Anthropic frontend-design (Apache 2.0), Leonxlnx/taste-skill (MIT), vercel-labs web-design-guidelines, google-labs-code/stitch-skills design-md (Apache 2.0), and microsoft/playwright-cli (Apache 2.0), and emilkowalski/skills apple-design, animate and emil-design-eng (MIT, © 2026 Emil Kowalski), themselves distilled from Apple WWDC fluid-interface talks, and Wikipedia WikiProject AI Cleanup, Signs of AI writing (CC BY-SA, summarized in own words). Product-page structure also draws design inspiration from Freefall (https://freefall.run/), summarized as principles only. Interface principles are also adapted in own words from Apple's Human Interface Guidelines (https://developer.apple.com/design/human-interface-guidelines/getting-started), summarized, with no Apple text or assets copied. Button state patterns (loading to check, hold and slide to confirm, shake on error, copied confirmation, disabled button that explains itself, speed-dial actions, spring switch, optional glass play button) are adapted in own words from Pedro Zanatta (@pedrozanatta1), "11 botões que não parecem feitos por IA", a short video the user supplied; no frames, prompts or copy from it are reused. Surface modes and craft bans are adapted in own words from pbakaus/impeccable (Apache-2.0); spring split and expressive rationing from Material 3 Expressive guidance; concrete audit rules from vercel-labs web-interface-guidelines (MIT); worst-case data, choreography and layout-shift diagnostics from emilkowalski/skills (MIT); layered gate and self-score from Nutlope/hallmark (MIT). No code, kits, collections, CSVs or binaries from any of them are vendored. Credit stays here, the guidance below is rewritten, not copied. Never reuse a reference site's brand, mascot, artwork, photos, screenshots or copy.
 
 ## When to use
 
@@ -31,6 +31,17 @@ One strong skill, adapted in own words from: Anthropic frontend-design (Apache 2
 
 - Spend boldness in one place. Let one element be memorable, keep everything around it quiet, and cut decoration that does not serve the brief.
 
+### Surface mode: ambition follows the job
+
+Name the mode before designing; it decides how much expression the surface earns. Adapted from impeccable, in own words.
+
+- **Persuade** (landing, store, portfolio): identity and one memorable moment carry the page; the offer and next step still read in three seconds.
+- **Operate** (app, dashboard, tool, checkout): the task is the design. Borrow only type, palette, density and one signature move from the brand world, never costume layout, exotic navigation or reinvented controls. Speed, state and recovery beat novelty; sparse desktop-tool styling imported into a consumer phone surface is a failed build.
+- **Read** (article, docs, help): the frame serves the column, calm measure near 60-75 characters, navigation quiet, motion only where it explains.
+- **Experience** (game, showcase, campaign): expression may lead, but loading, exit, reduced motion and weak-phone cost still gate it; a showcase that traps or janks fails.
+- **Refine vs redesign:** refining preserves the existing identity, structure and working controls and fixes what is wrong; redesigning replaces them deliberately. Never mix the two halfway, and a missing DESIGN.md does not make an existing product a greenfield. The user's brief wins over any pattern warning in this skill.
+- Anti-repetition: before building, name what the last builds looked like (layout topology, palette family, type voice, hero shape) and deliberately vary at least the topology or voice when the subject allows. Same centered hero, same card grid, same accent on every site is convergence, however polished each one is.
+
 ## Avoid the generic tells
 
 - Do not default to a warm cream background with a serif display and a terracotta accent, a near black background with one acid accent, identical rounded cards with the same soft shadow, or a tracked out all caps eyebrow label above every heading.
@@ -38,6 +49,10 @@ One strong skill, adapted in own words from: Anthropic frontend-design (Apache 2
 - Do not accent a single word in a headline, use numbered markers unless the content is a real sequence, or add motion to every section on load. Use one orchestrated motion moment, and let motion that answers an action show what changed.
 
 - Keep line lengths under 80 characters, use sentence case, name actions by what they do, and write error and empty states as direction, not mood.
+
+- Craft bans, flag on sight: a card nested inside a card (always wrong; use spacing, a hairline or a plain region), gradient text, the purple/indigo-to-violet AI gradient, a centered hero followed automatically by three identical icon cards, the same corner radius on every element, nested corners that are not concentric (inner radius is outer radius minus padding, floor zero), pill radius as the default button shape, a side accent border on a rounded box, hard offset shadows outside a deliberate brutalist direction, mono type as costume, sparkline or progress ring as decoration, and gray secondary text sitting on a colored surface (tint it from that surface instead).
+- Theme the browser surfaces too, from the same tokens: text selection, caret, focus ring, underline offset, tabular numbers where numbers align, and the scrollbar (rules below). A page themed everywhere except selection and caret still reads unfinished.
+- One emphasized element per screen: the one headline, number or action that carries the weight gets the emphasis; emphasizing everything emphasizes nothing.
 
 ## Copy that does not sound AI-written
 
@@ -152,7 +167,10 @@ Before calling a page done, audit it like the Vercel web interface guidelines. R
 - Images and performance: dimensions reserved, responsive sizes, lazy below the fold, no layout shift, fonts subset, nothing heavy that only decorates.
 - Navigation and state: URL reflects meaningful state, back button works, current page marked, loading and empty and error states designed, not blank.
 - Touch and layout: targets at least 44px, safe areas respected, no horizontal scroll, both system themes checked, dark and light, never forced light on a dark phone, theming through variables not scattered hex values.
-- Anti-patterns to flag on sight: div buttons, placeholder as label, disabled submit with no reason, toast as the only error, carousel hiding the main content, modal for a simple confirm, a success check shown before the real result arrives, a hold or slide confirm with no keyboard path, an error shown by shake or color alone with no words, a copied action with no visible confirmation, a confirm gesture spent on a routine reversible action, a skeleton on every region including instant local content and button actions, a skeleton blinking on a sub-300ms wait, a refetch collapsing previous data into a skeleton, and a skeleton with no timed fallback that can stay forever.
+- Forms and recovery, concrete: never block paste into any field, including codes and passwords; spellcheck off on codes, emails and usernames; on submit error, focus the first invalid field and keep every typed value; warn before losing unsaved changes on navigation or close; destructive actions offer undo where possible instead of a confirm dialog, and confirm with the amount/object restated where undo is impossible.
+- Lists and media, concrete: virtualize or content-visibility lists past roughly fifty rows; no layout reads inside render or scroll handlers; video instead of GIF, with poster and still fallback; autoplay longer than five seconds gets a visible pause control and starts paused under reduced motion; dates, numbers and currency through locale formatting; brand names and codes marked not to translate; curly quotes and proper ellipsis in finished copy.
+- Feedback ladder: pressed state first, then inline status near the affected content, then toast with undo, then alert only for critical or destructive choices, with verb buttons, never Yes/No. A modal for routine status and a toast as the only error are both wrong rungs.
+- Anti-patterns to flag on sight: div buttons, placeholder as label, disabled submit with no reason, toast as the only error, carousel hiding the main content, modal for a simple confirm, a success check shown before the real result arrives, a hold or slide confirm with no keyboard path, an error shown by shake or color alone with no words, a copied action with no visible confirmation, a confirm gesture spent on a routine reversible action, a skeleton on every region including instant local content and button actions, a skeleton blinking on a sub-300ms wait, a refetch collapsing previous data into a skeleton, and a skeleton with no timed fallback that can stay forever, a card inside a card, gradient text, the purple AI gradient, centered hero plus three identical cards by default, one radius everywhere, non-concentric nested corners, a custom cursor or trail, particle/meteor/shader backgrounds, a spinning globe or icon cloud with invented data, dock magnification on touch, a decorative preloader, autoplay sound, scroll hijacking, an auto-advancing carousel, content reachable only on hover, liquid glass as default material, a shape-library costume, and vendored kits or collections pasted whole.
 
 ## Alignment perfection: one grid, shared edges
 
@@ -201,6 +219,22 @@ The bar, adapted from Emil Kowalski's skills and Apple's fluid-interface talks: 
 - Translucent material conveys hierarchy only where it helps, a toolbar or sheet over scrolling content, with a bright top edge and an opaque fallback. Blur is expensive on weak phones, so one material layer, never glass on everything. Glass is optional, never the default material: use it only when the user or brand asks for it or the content behind it earns it, and a solid or plain translucent surface is always an acceptable alternative. Sync haptics or sound with the visual moment only where the platform really offers them, never as decoration.
 - Type follows size: large display text gets tighter tracking, near -0.02em, body text near 0, with optical sizing where the font supports it.
 - Reduced motion replaces slides, springs and parallax with short opacity cross-fades or instant changes, and drops overshoot. Comprehension stays, travel goes.
+- Spatial vs effects springs (Material 3 Expressive split, adapted): spatial properties (position, size, shape) may overshoot when the gesture or moment earns it; effects properties (color, opacity) are always critically damped and never bounce, in every register. A color that quivers past its target reads as a bug, not expression.
+- Two motion registers: routine (navigation, forms, lists, settings) stays calm and critically damped; expressive is rationed to earned moments (onboarding, completion, the primary action, a rare celebration). Expressive everywhere tires by the third session and breaks the frequency gate above.
+- Choreography budget: cast what moves together, what overlaps and what sequences before animating a group. One key moment per transition, secondary elements synced to it, stagger capped so the group settles fast, exits overlap siblings closing the gap instead of leaving a hole, then everything stops. If removing an animation changes nothing the user understands, remove it and list it as rejected.
+- Interrupt test: grab, reverse or re-tap every animation halfway. It must retarget from the live on-screen value with no jump, no stuck half-state and no timer from the first run overwriting the second.
+
+### Material by surface, not by effect
+
+| Surface | Material | Rule |
+|---|---|---|
+| Persistent and scrolling (page, cards, lists, forms) | Solid, from tokens | Never glass, never animated blur |
+| Transient light-dismiss (menu, popover, tooltip, sheet) | Solid first; translucency allowed | One layer, opaque fallback, contrast checked |
+| Control floating over rich media | Optional glass (item 25) | Only when asked or media earns it, safe blur recipe |
+| Whole page | Blur budget | At most one or two backdrop-filter regions, small and static, never animated, solid fallback always |
+
+- Backdrop-filter re-reads everything behind it every frame; on a weak phone it is the most expensive decoration available. Count the regions before shipping; three blurred surfaces is a failed build.
+- Elevation is a named ramp, not invented per component: a few steps, shadow offset plus blur (never a zero-offset halo), and in dark mode elevation reads through lighter surface plus hairline stroke more than shadow.
 
 ### Fluid everywhere, never abrupt, never nauseating
 
@@ -211,7 +245,7 @@ Every state change the user can see moves smoothly. An element that snaps from c
 - Menus, dropdowns and tooltips: fade plus small scale from the trigger (0.95 to 1) and a few px of travel, 125ms to 250ms. Modals and drawers: backdrop fades, panel scales/slides in, 250ms to 450ms, exit faster along the same path. Page transitions: crossfade or shared-element where the platform allows, never a white flash or hard cut between views.
 - Scroll reveal: elements fade and rise a short distance once when they enter, staggered lightly within a group, then stay. Reveal is a one-time entrance, not a loop, and content must never stay invisible if the observer or script fails: a timed fallback reveals everything.
 - Hover and press: color, shadow and scale ease in 120ms to 200ms, press answers on pointer-down. Nothing changes color instantly on hover.
-- Not nauseating: smooth does not mean bouncy, long or everywhere at once. Keep UI motion 120ms to 450ms, overshoot only on small physical controls like the toggle, no parallax, spin or large travel on routine actions, no animation that blocks input or delays the result, no looping decoration competing with content. One memorable motion moment per page; the rest is quiet, fast and consistent. If the user notices the animation more than the content, it is too much.
+- Not nauseating: smooth does not mean bouncy, long or everywhere at once. Keep UI motion 120ms to 450ms, overshoot only on small physical controls like the toggle, no strong parallax (the optional few-px single layer in item 40 is the ceiling), no spin or large travel on routine actions, no animation that blocks input or delays the result, no looping decoration competing with content. One memorable motion moment per page; the rest is quiet, fast and consistent. If the user notices the animation more than the content, it is too much.
 - Frequency still matters for delight, not for smoothness: actions used 100+ times a day and keyboard-driven surfaces (command palette, shortcuts) get the shortest, plainest transition or none, because waiting on motion there is the annoyance. Occasional surfaces get standard motion, rare moments can carry delight. Even at high frequency, a visible open/close still eases briefly instead of snapping, unless it is keyboard-only.
 - Reduced motion: replace travel, scale and height animation with a short opacity crossfade or instant change, keep the state change and the icon's final state. Never remove the content or the affordance, only the movement.
 
@@ -229,7 +263,7 @@ Every state change the user can see moves smoothly. An element that snaps from c
 
 ## Micro-interactions the AI only does when asked
 
-Working snippets in examples/micro-interacoes.html: the ten below, plus fifteen component and button examples in the same file (25 live examples in total), all theme-token driven in light and dark. A button is where a person finds out whether the product is real: every press answers immediately, in state and in words, and the answer is never faked. Loading becomes a check only on real success, a gray button says why it is gray, an error shakes and also speaks, and a confirmation gesture is spent only where money or irreversibility earns it.
+Working snippets in examples/micro-interacoes.html: the ten below, plus thirty component, button and pattern examples in the same file (40 live examples in total), all theme-token driven in light and dark. A button is where a person finds out whether the product is real: every press answers immediately, in state and in words, and the answer is never faked. Loading becomes a check only on real success, a gray button says why it is gray, an error shakes and also speaks, and a confirmation gesture is spent only where money or irreversibility earns it.
 
 11. Fluid accordion: animated height (grid 0fr to 1fr) plus fade plus icon rotating in the same timing, one open at a time, rapid re-tap reverses from the current height with no jump, aria-expanded immediate. Never an abrupt display none snap.
 12. Custom dropdown, Apple pull-down/pop-up style: pop-up shows the current value, checkmark on the selected item, grouped items, menu growing from the trigger, full keyboard (arrows, Home, End, Esc, Enter) with focus returned to the trigger. Native select on a designed page is a failed build.
@@ -246,6 +280,21 @@ Working snippets in examples/micro-interacoes.html: the ten below, plus fifteen 
 23. Speed-dial actions: one round add button opens two to four labeled actions stacked above it, backdrop dims, the plus rotates into a close mark. More than four actions is a menu or a sheet, not a dial. Full spec below.
 24. Button grows into the next screen: the tapped card or button expands into the detail view it opens, shared element, same image and title carried across, back reverses along the same path. Full spec below.
 25. Optional glass play button over media: only when the user or brand asks for glass, or the media behind it earns it, never as a default. A premium translucent control floating over video or a photo, built with backdrop blur and saturation, a light border and an inner highlight, press morph included. No fragile refraction or distortion recipe. Full spec below.
+26. Toast stack with undo: short stacked notices that speak, pause on hover/focus, and offer undo instead of a confirm dialog wherever the action can be taken back. Full spec below.
+27. Mobile drawer/sheet with detents: the phone modal, rising from the bottom, stopping at named heights, closable without the gesture. Full spec below.
+28. FLIP list plus optimistic rollback: items glide to their new places on reorder/filter/delete; optimistic changes show at once and visibly revert with a spoken error if the server refuses. Full spec below.
+29. View Transitions: list becomes detail and theme swaps with continuity where supported, plain navigation where not, off under reduced motion. Full spec below.
+30. Animated state icons: play becomes pause, menu becomes close, check draws, bell rings once; the label changes with the glyph. Full spec below.
+31. Command palette and honest tooltip: palette only for apps, docs and tool sites; tooltip explains, never stores the only copy of essential information. Full spec below.
+32. Swipe actions with a visible equivalent: row swipe reveals archive/delete, and the same actions exist as visible buttons for keyboard, touch and assistive tech. Full spec below.
+33. Directional tabs: panel slides from the side the chosen tab lives on, height settles without jump, full tabs keyboard pattern kept. Full spec below.
+34. Real stepper: named steps, current step announced, validation per step, error returns to the step that owns it, progress is real. Full spec below.
+35. Empty state with an exit: designed emptiness that says what is missing and offers the next action, never a blank region. Full spec below.
+36. Upload dropzone: drag target lights up, choose-file button always present, real progress, per-file error in words. Full spec below.
+37. OTP boxes: segmented code entry that advances, accepts a pasted whole code, and keeps one real accessible field semantics. Full spec below.
+38. Contained reveal, bento and static noise: title/image reveal once and fast, bento as layout not six animations, subtle static grain or dot pattern instead of animated backgrounds. Full spec below.
+39. Optional spotlight, border beam and logo marquee: one shine moment per screen, desktop hover declared, marquee pausable and still under reduced motion. Full spec below.
+40. Optional rare moments: confetti for a real milestone only, pull-to-refresh in feeds only, dynamic-island status only for real live status, stacked cards three to five, parallax of a few px on one layer. Full spec below.
 
 General rules for all of these:
 
@@ -254,12 +303,15 @@ General rules for all of these:
 - Use one easing family per page. A spring feel can come from cubic-bezier(0.34, 1.56, 0.64, 1) for small overshoot, or from a real spring in JS when velocity matters.
 - Every animation needs a prefers-reduced-motion path. Reduce to a short fade or an instant state change, and never remove the state change itself.
 - Keyboard and touch must reach the same result as the mouse. Hover only effects need a focus and tap equivalent.
-- Do not stack all ten on one screen. Pick the two or three that answer real actions on that page. Motion that answers an action shows what changed. Decoration that moves on its own gets cut.
+- Do not stack all of these on one screen. Pick the two or three that answer real actions on that page. Motion that answers an action shows what changed. Decoration that moves on its own gets cut.
 - Test on a mid phone at 360px wide. If it drops frames there, simplify before shipping.
 - State is spoken, not only shown. Loading, success, error and copied states change the visible label and are announced with `aria-live` (polite for success and copied, assertive or `role="alert"` only for errors that block). Color, shake, a check glyph or a vibration never carry the result alone.
 - Confirmation gestures are rationed. Hold-to-confirm and slide-to-confirm are for money leaving, irreversible deletion and similarly consequential steps, never for routine reversible actions like saving a draft, liking or navigating. Spending friction everywhere teaches people to push through it where it matters.
 - Haptics are seasoning. A short vibration (`navigator.vibrate(10)` or the platform equivalent) may land exactly on the visual moment, a like popping, a confirm completing, only where the platform really supports it, never as the sole feedback, and never on error loops or routine taps. If support is unknown, the visual state must already be complete without it.
 - Glass is optional. The glass or liquid-glass look (item 25) is never required and never the default: reach for it only when the user or brand asks, or rich content behind the control earns it. The safe recipe is blur, saturation, light border and inner highlight, with no fragile refraction or distortion recipe, and a solid or plain translucent control is always acceptable. Skipping glass is never a failed build.
+- Optional means optional, with a named motive: spotlight, border beam, marquee, confetti, pull-to-refresh, dynamic-island status, stacked cards, small parallax, drag-to-reorder and glass each need a reason on that screen, at most one shine moment per screen, and skipping any of them never fails a build. Hover-only optional effects declare desktop-only and keep a complete touch/keyboard page without them.
+- Rejected as defaults, do not ship: custom cursor or trail, particles/meteors/shader backgrounds, spinning globe or icon cloud, dock magnification or tilt grids on touch, decorative preloader, autoplay sound, scroll hijacking, auto-advancing carousel, hover-only content, liquid glass as default, shape-library costumes, sparse desktop-tool styling on consumer mobile, and vendoring any kit, collection, CSV or binary whole. Merge principles adapted, with credit, or leave them out.
+- Every gesture has a visible alternative: swipe, drag-reorder, pull-to-refresh, long-press and sheet drag never are the only path; buttons, menus and keyboard reach the same result, and system gestures (back, edge swipe, page scroll) are never repurposed.
 - Never fake the result. No success check, copied label, paid state or progress percentage before the real operation confirms it. A demo may simulate, labeled as an example next to the demo; a product may not.
 
 ### 1. Elastic toggle, squash and stretch
@@ -394,6 +446,84 @@ General rules for all of these:
 - Do not build a fragile refraction or liquid-distortion recipe for this: displacement filters and layered SVG warps break across browsers, cost frames on weak phones and distort the glyph. Blur, saturation, border and highlight read as glass and survive real devices. One glass layer on the view, functional controls only, never glass cards over glass; where backdrop-filter is unsupported, an opaque tinted surface with the same border is the fallback, checked for contrast. Label the control in words for assistive tech; a beautiful unlabeled circle is a failed build.
 - Reduced motion: press morph drops to a color change, state still obvious.
 
+### 26. Toast stack with undo
+
+- Use for saved, deleted, copied, sent and network-error outcomes. Prefer undo over confirmation: act, announce, offer Desfazer/Undo for a few seconds; confirm dialogs stay for irreversible or money actions.
+- Stack at most three, newest nearest the thumb or corner, transform/opacity only, pause the timer on hover and focus, never steal focus, `aria-live` polite (assertive only for blocking errors), dismiss button reachable, and the same outcome also reflected inline where the thing changed. Toast as the only record of an error is a failed build.
+
+### 27. Mobile drawer/sheet with detents
+
+- Use on phones for filters, details, actions and short forms instead of a small centered modal. Detents are named stops (peek, half, full) chosen by content; dragging tracks 1:1 with snap to the nearest detent by projected landing, rubber-band past the ends.
+- Close without the gesture always: visible close, scrim tap, Escape, and browser/Android back where the platform allows. Focus moves in on open, is trapped only while truly modal, and returns to the trigger on close. Confirm before discarding unsaved input. Content behind a half detent stays readable context, not decoration.
+
+### 28. FLIP list and optimistic rollback
+
+- Reorder, filter and delete animate from measured old positions to new ones (FLIP: first, last, invert, play) with transform only; siblings close the gap while the leaving item exits, focus never lands on a removed node, long lists virtualize instead of animating hundreds of rows.
+- Optimistic UI only where failure is cheap and reversible: show the result at once, and if the server refuses, revert visibly in place, restore the prior value and announce the failure with retry. Optimistic success with no rollback path is faking the result.
+
+### 29. View Transitions, progressive
+
+- Use for list-to-detail continuity, shared image/title, and theme change where the browser supports it; name few elements, keep the rest a short crossfade, focus and URL/title move with the view, back reverses the path.
+- No support means plain navigation, never a broken wait. Reduced motion disables the transition entirely. A full-screen snapshot that janks on a weak phone loses to the crossfade; measure before keeping it.
+
+### 30. Animated state icons
+
+- Icons that carry state morph with it: play/pause, menu/close, check draw, bell once, chevron flip, heart fill. Same family, stroke weight matched to adjacent text, optical size aligned, still final state readable without motion.
+- The accessible label changes with the state, animation stays under roughly 300ms and never loops for attention. Animated icons everywhere is noise; two or three stateful places per screen is plenty.
+
+### 31. Command palette and honest tooltip
+
+- Palette only where searching actions/pages is the job: apps, docs, dashboards, tool sites. On a landing or store page it is costume. Opens fast with almost no animation (frequency gate), arrows plus type-ahead, `aria-activedescendant` or roving focus, Escape closes and returns focus, empty results say so, every result is a real destination or action.
+- Tooltip explains a control or term; essential information, prices, errors and the only path to an action never live only in a tooltip. Touch and focus get the same content as hover, dismissal is easy, and it never covers the control it explains on a small screen.
+
+### 32. Swipe actions with a visible equivalent
+
+- Row swipe reveals at most two actions per side, tracks 1:1, threshold with resistance, destructive action still confirms or offers undo, and the row springs back cleanly when released short.
+- The identical actions exist as visible buttons or a menu on the row, reachable by keyboard and assistive tech, because a hidden gesture excludes people. Swipe as the only way to delete is a failed build.
+
+### 33. Directional tabs
+
+- Panel enters from the direction of the chosen tab relative to the previous one, exits the opposite way, height settles to the new panel without jump, exactly one panel visible at any frame (never two text panels cross-fading stacked).
+- This layers on item 4, it does not replace it: drag-selection pill, live panel change, containment clamp, arrows/Home/End and roving tabindex all still hold. Rapid switching lands on the last tab; stale timers are cancelled by token.
+
+### 34. Real stepper
+
+- Steps are named in words, current step announced (`aria-current`), completed steps reachable back, future steps not fake-enabled. Validate per step, errors focus the first invalid field in that step, and submitting from a later step returns to the step that owns the error.
+- Progress shown is steps actually completed, never a bar inching forward on a timer. On a phone the stepper compresses to current step plus count before it squeezes labels unreadable.
+
+### 35. Empty state with an exit
+
+- Empty, no-results, offline and first-run states are designed in the same space as the content: what is missing in plain words, why if known, and one clear next action (create, clear filters, retry, go back). First-run emptiness teaches the one action that fills it.
+- Never a blank region, never invented sample data presented as the user's, and a labeled demo example stays labeled. Skeleton, empty and error replace each other in place without layout jump.
+
+### 36. Upload dropzone
+
+- Drag-over state lights the target and names what can be dropped; a choose-file button is always present for touch and keyboard; accepted types and size limits are stated before choosing, not after failing.
+- Progress is the real transfer, per file, with cancel; errors are per file in words with retry; success is announced only after the server confirms. Paste-to-upload where it helps, never block paste anywhere else.
+
+### 37. OTP boxes
+
+- Segmented digits advance on entry, backspace returns, pasting the whole code fills every box, `autocomplete="one-time-code"` on the field, numeric keyboard on phones, and assistive tech hears one code field with a clear label, not six mysteries.
+- Wrong code shakes once with the error written and announced (item 20), attempts remaining stated honestly, resend has a real cooldown shown in words. Never block paste; blocking paste in a code field is a failed build.
+
+### 38. Contained reveal, bento, static noise
+
+- Text reveal: title lines rise and fade once, fast, real text in the DOM from the start, never waiting on animation to be readable, blur only on large type and dropped on weak phones. Image reveal: mask, clip or blur-up that does not delay seeing the photo, aspect-ratio reserved, alt present from the start.
+- Bento is a layout for genuinely unequal content, stacking in reading order on phones; six simultaneous animations inside it is a vitrine, not quality. One cell may carry the motion moment, the rest stay quiet.
+- Static subtle noise or dot/grid pattern is the cheap anti-plastic texture: small static asset, low opacity, contrast rechecked over it. Animated grain, animated aurora and shader backgrounds are rejected defaults (see general rules).
+
+### 39. Optional spotlight, border beam, logo marquee
+
+- Optional, one shine moment per screen. Spotlight/card glow follows the pointer on desktop only, declared as such, throttled to animation frames, content fully readable with no hover; on touch it simply does not exist and nothing is hidden behind it.
+- Border beam orbits one highlighted element that truly needs the eye (featured plan, running task); five beams is a Christmas tree. Pause offscreen and under reduced motion.
+- Logo marquee only with real logos the user may show, pause on hover, focus and a visible control, still under reduced motion, duplicated track hidden from assistive tech. Text meant to be read never marquees.
+
+### 40. Optional rare moments
+
+- Confetti: once per real milestone (first publish, goal reached), short, never blocking the next step, off under reduced motion, never on routine clicks. If it fires weekly for the same person, it is too often.
+- Pull-to-refresh: feeds and lists that genuinely change only, with a visible refresh button too, never hijacking page scroll elsewhere. Dynamic-island status: only real live status (timer, upload, order) in a glanceable pill with one action, never a fake notch costume, never covering content.
+- Stacked cards: three to five, sticky stack for storytelling steps, reading and focus order stay linear, skip path exists. Parallax: one layer, a few px, transform only, off under reduced motion; strong parallax is the nauseating classic and is rejected. Tilt and lens stay desktop-only curiosities, excluded on touch and never required to read or buy anything.
+
 ## Libraries and references
 
 Use these as starting points, not as a parts bin to empty into the page. Search for the one piece the page needs, then adapt it to the user's content, palette and type. A component pasted blind keeps the demo text, the demo colors and the demo weight, and the page reads as a template again.
@@ -527,6 +657,11 @@ Design for the device in the person's hand first, then let the layout grow. A pa
 - Animate `transform` and `opacity` only, and keep blur, big shadows and backdrop filters rare. They are the first things to drop frames on weak GPUs.
 - Respect `prefers-reduced-motion` and `prefers-reduced-data` where the platform exposes them. Less motion and lighter media for people who asked.
 - Test with CPU throttling and a slow network profile. If the page is only smooth unthrottled, it is not smooth.
+- Frame budget arithmetic: 60Hz leaves about 10ms of own work per frame, 90Hz about 7ms, 120Hz about 4ms. Never hardcode one refresh rate. Animate transform and opacity freely; width, height, top, left and margin force layout and paint every frame; shadow, filter, backdrop-filter, clip-path and border-radius paint. Substitute: pre-painted shadow layer faded by opacity, stacked layers cross-faded for color, child transformed inside an overflow-hidden frame.
+- Interaction budget: visible feedback on the next frame after a tap, long tasks over roughly 50ms broken or yielded before non-urgent work, never await an animation before applying the result, heavy measurement kept out of the click handler. Target INP at or under 200ms; test at 4-6x CPU throttle because mid phones run script several times slower than a dev laptop.
+- `will-change` is surgical: promote the element about to animate, remove it after; permanent promotion wastes GPU memory (layer cost grows with area and pixel ratio). Bound invalidation with containment on panels/cards, and `content-visibility` with intrinsic size for long lists, never on elements being animated.
+- Layout-shift diagnosis: hunt on a slow, no-cache load and after interactions, not only first paint; reserve aspect-ratio and space for entrances, fonts and late content; an opacity-zero element with no reserved space is a shift waiting to happen. Prove the fix with before/after at the same width.
+- Library ladder, cheapest first: CSS, then WAAPI/View Transitions, then a motion library's small feature pack, then GSAP for timeline/scroll choreography. Every added kilobyte of motion code pays rent on the weak phone; checkout and conversion surfaces add near zero.
 
 ### Respect the system theme, dark and light
 
@@ -662,6 +797,8 @@ Condensed from the same HIG pages above, in own words. Check each line against t
 - [ ] Animation has a purpose named before it ships: feedback, spatial consistency, state change or explanation. Interruptible or cancelable, never blocks input, frequent actions get the least. Reduced motion swaps travel/scale/bounce for short fades and keeps every state readable.
 - [ ] Feedback is immediate and complete: press state on pointer-down, progress for anything that takes time, result stated in words. Loading, error and empty states are designed in place, with direction and a retry or next step, never blank space or a bare spinner with no label.
 - [ ] Familiarity and agency: familiar controls do familiar things, labels say what happens, nothing surprising or irreversible without warning. Undo is offered for destructive or mistaken actions wherever the platform allows, instead of a confirm dialog for every small thing.
+- [ ] Sheets and feedback ladder: sheet detents named, close without gesture, focus in/out correct; feedback climbs pressed, inline, toast with undo, alert only when critical; every gesture has a visible alternative and system gestures are not repurposed.
+- [ ] Material budget: persistent surfaces solid, translucency transient only, at most one or two static backdrop-filter regions with solid fallback, elevation from the named ramp.
 
 ## Drag-selection vs drag-scroll, and Apple-like scrollbars
 
@@ -700,6 +837,13 @@ Full mechanics in micro-interaction 4. The short version: hold and drag, only th
 - Overflowing nav and chip rails usually hide the bar entirely (`scrollbar-width: none` plus `::-webkit-scrollbar { display: none }`) and rely on drag-scroll plus edge fade instead; hiding is allowed there because drag, fade and keyboard carry the affordance. A segmented/tab control has no scrollbar to hide: all segments fit, and its drag moves the pill, not the bar.
 - Respect people who need a visible scrollbar: do not fully hide the page scrollbar on desktop, keep the thumb discoverable on hover and while scrolling, and never make the thumb so faint it cannot be found. Quiet is the goal, invisible is a defect.
 
+## Worst-case data and the layered gate
+
+- Break it with data before users do: very long and unbreakable names, one-letter names, missing fields, huge counts and prices, zero items, one item, hundreds of items, non-Latin scripts, emoji in user text, slow and failed responses. Report what broke and what held; fix layout to wrap, stack or truncate with the full value reachable, never clip essential content silently.
+- Gate in layers. **Floor, never ships broken:** contrast, focus visible, keyboard path, reduced motion, no invented facts, phone layout intact, theme settled. **Reflex:** alignment grid, one bar, drag pill containment, skeleton rationing, honest buttons, designed states. **Craft:** surface mode respected, one emphasized element, choreography budget, anti-repetition vs recent builds, optional effects each with a motive.
+- Self-score before delivering, 1-5 each: philosophy (does it fit the subject), hierarchy, execution, specificity (real content, not filler), restraint, variety (not the last build again). Any axis under 3 means revise that axis, not ship with a note. Score honestly; a generous self-score is how templated work ships.
+- Quarter-size check: shrink screenshots to a quarter and confirm hierarchy, alignment edges and the one emphasized element still read. If it only works full-size, it does not work.
+
 ## Regression gate: pass before deliver
 
 A new site, redesign or fix must not regress theme or animation. Run this checklist on the built page, in a real browser, before reporting done. Every applicable item must pass; a failed item means fix and re-check, not deliver with a note. Do not report done, ready or verified while any item is unchecked or failing.
@@ -723,6 +867,11 @@ A new site, redesign or fix must not regress theme or animation. Run this checkl
 - [ ] Apple-like scrollbar, page and inner areas: thin overlay bar, rounded thumb, transparent track, themed from tokens in both light and dark, strengthening on hover/scroll and fading when idle where the platform allows. Check the page bar plus dropdown menu, modal, code block, table and sidebar. No default thick or gray scrollbar anywhere, no light bar on dark. Overflowing nav/chip rails may hide the bar only with drag-scroll plus edge fade present. Page scrollbar stays discoverable on desktop hover, never fully hidden.
 - [ ] Real icons, one family: every icon is real vector artwork from one set (Lucide, Phosphor, Tabler or Heroicons), same stroke weight and size scale, optically aligned with its text, colored from theme tokens in both themes; brand marks from Simple Icons or official brand assets only, used to refer to that brand under its guidelines, license recorded. No emoji as icon, no unicode symbol, gray box, letter-in-a-circle or invented wobbly path anywhere; icon-only buttons carry `aria-label`, decorative icons are `aria-hidden`.
 - [ ] Buttons answer, honestly: press every primary button and watch the full state chain in its own box, idle, press, loading with in-progress verb, then check plus done word only after the real result, error in words with retry on failure. No success check, copied label, paid state or percentage before the operation confirms it, no spinner blink on sub-300ms waits, no double submit while loading. Hold and slide confirms appear only on money or irreversible steps, fill or travel shows how close the point of no return is, releasing early does nothing, and both complete by keyboard alone. A gray disabled button is reachable by tap and tab and names the first missing thing, moving focus to that field; it never sits silent. Errors shake at most once and are always written and announced; copy flips to Copied for about a second and announces; like pop, count and any vibration land together and the state reads without them. Speed dial opens two to four labeled actions over a scrim and closes by scrim, close mark and Escape with focus returned. Glass is optional and never the default, so its absence never fails this gate; where glass controls over media are used because the user or brand asked or the media earns it, they use the safe blur, saturation, border and highlight recipe with an opaque fallback, no fragile refraction recipe, contrast checked over the busiest frame, label in words, and a solid alternative would have been equally acceptable.
+- [ ] Surface mode and craft bans: mode named (persuade/operate/read/experience) and ambition matches it; no card in card, gradient text, purple AI gradient, automatic centered hero plus three cards, one radius everywhere, non-concentric nested corners; browser surfaces (selection, caret, scrollbar) themed from tokens.
+- [ ] New patterns behave: toast speaks and undo works, sheet closes without gesture and returns focus, FLIP list keeps focus and optimistic rollback announces, view transition degrades plainly, palette/tooltip/swipe/stepper/empty/upload/OTP each pass keyboard, touch, error and reduced-motion paths; optional effects are one per screen with a motive and the page is complete without them.
+- [ ] Rejected defaults absent: no custom cursor, particles/shader background, spinning globe, touch dock magnification, decorative preloader, autoplay sound, scroll hijack, auto carousel, hover-only content, default liquid glass, or vendored kit pasted whole.
+- [ ] Worst-case data and self-score: long/unbreakable/missing/huge/zero data tested, quarter-size hierarchy reads, six-axis self-score recorded with no axis under 3, anti-repetition vs recent builds checked.
+- [ ] Performance budget: frame and interaction budgets checked throttled 4-6x, backdrop-filter regions counted at most two and static, no layout-property animation where transform works, layout shift hunted slow/no-cache and after interaction.
 - [ ] Rich brief, rich result: if the brief expected a rich, animated page, a plain, boring, no-animation result is a failed build, however clean the code. Go back and build the motion and detail the brief asked for.
 
-The user's screenshot beats builder QA. If a user screenshot shows a mixed theme, missing animation, blue flash, overlap, clipped header, misaligned edges with an orphan empty side, a segmented bar that drags whole instead of its pill, one segmented/tab instance that only clicks while another drag-selects, a selection pill sticking out past either side of its track's edge or inset, an overflowing rail that will not drag-scroll, a default thick gray scrollbar, emoji and placeholder icons, a success check that appears before the result, a gray button that will not say why, a confirm gesture with no keyboard path, a skeleton blinking on instant content or covering regions that were already loaded, or a screen that looks frozen while it waits, the gate has failed on their device: believe it, reproduce at that width and theme, fix the cause, and re-run the whole checklist before reporting again. Never argue a clean local check against their screenshot.
+The user's screenshot beats builder QA. If a user screenshot shows a mixed theme, missing animation, blue flash, overlap, clipped header, misaligned edges with an orphan empty side, a segmented bar that drags whole instead of its pill, one segmented/tab instance that only clicks while another drag-selects, a selection pill sticking out past either side of its track's edge or inset, an overflowing rail that will not drag-scroll, a default thick gray scrollbar, emoji and placeholder icons, a success check that appears before the result, a gray button that will not say why, a confirm gesture with no keyboard path, a skeleton blinking on instant content or covering regions that were already loaded, a screen that looks frozen while it waits, a toast with no undo, a sheet that only closes by dragging, a swipe-only delete, gradient text or a card inside a card, the gate has failed on their device: believe it, reproduce at that width and theme, fix the cause, and re-run the whole checklist before reporting again. Never argue a clean local check against their screenshot.
