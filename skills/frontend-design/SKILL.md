@@ -443,3 +443,20 @@ Every control on the page is part of the design. A generic browser-default butto
 - Name the action each animation answers before adding it. If there is no action, it is decoration and probably goes.
 - One memorable motion moment per page beats ten small ones competing.
 - When the user asks for an animation by name from this list, use the name they used and build that one properly instead of adding generic fades everywhere.
+
+## Regression gate: pass before deliver
+
+A new site, redesign or fix must not regress theme or animation. Run this checklist on the built page, in a real browser, before reporting done. Every applicable item must pass; a failed item means fix and re-check, not deliver with a note. Do not report done, ready or verified while any item is unchecked or failing.
+
+- [ ] Settled full page, both themes: toggle to light, wait past the transition, scroll every section top to bottom; repeat in dark. No half-light/half-dark surface, section, card, nav or footer anywhere.
+- [ ] Toggle agrees and persists: toggle position, icon and `aria-checked`/`aria-pressed` match the settled theme; choice survives reload and close/reopen, both directions, with no flash of the system theme.
+- [ ] Contrast: header, titles, body, muted text, cards, buttons and footer at least 4.5 to 1 in both settled themes, lower sections included.
+- [ ] Elastic detailed toggle: designed sliding switch, knob squash-and-stretch, sun/moon and track detail swap with the theme, never a plain icon in a gray circle.
+- [ ] Sliding exclusive tabs and skeletons: where tabs exist, the indicator slides and exactly one panel is visible at every frame, even under rapid taps; where content loads async, skeletons match the real layout size and swap without a jump.
+- [ ] Motion where content calls for it: counters count, bars fill, hero has its motion moment when the brief or content calls for them; each animation answers an action or state, reduced-motion path included.
+- [ ] Press feedback, no blue flash: every pressable element shows its own scale/color feedback on pointer-down; no blue tap highlight, no selection box, no lingering focus outline after tap.
+- [ ] Nav in its own bar: section nav lives in its own bar, never crammed into the title area; every anchor lands with its title fully below header plus nav, active state correct.
+- [ ] Screenshots at 360px, 390px and desktop: full page or every section, both themes, controls included; no sideways scroll, clipped header, overlap or unreadable text at any width.
+- [ ] Rich brief, rich result: if the brief expected a rich, animated page, a plain, boring, no-animation result is a failed build, however clean the code. Go back and build the motion and detail the brief asked for.
+
+The user's screenshot beats builder QA. If a user screenshot shows a mixed theme, missing animation, blue flash, overlap or clipped header, the gate has failed on their device: believe it, reproduce at that width and theme, fix the cause, and re-run the whole checklist before reporting again. Never argue a clean local check against their screenshot.
