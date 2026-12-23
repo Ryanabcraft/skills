@@ -109,6 +109,57 @@ if (Get-Command npx -ErrorAction SilentlyContinue) {
   }
 }
 
+# --- Deliver references/ + frontend appendices ------------------------------
+# The skills CLI installs skills/*/ only, so the repo-root references/
+# catalog would never reach the machine. Copy it into every installed
+# skill folder (skills look for references/ beside their SKILL.md first),
+# and re-copy frontend-design appendices/examples in case a CLI stripped
+# subfolders. Only folders that already hold our skills are touched.
+$skillNames = @("frontend-design","website-compliance","gsap-animation","webgl-animation","debugging","security-check","ship-it","research","code-review","planning","motion-design","chart-animation","kinetic-typography","product-demo-video","explainer-video","lower-thirds","caption-animation","video-editing","social-ad-design")
+if ($Scope -eq "global") {
+  $skillRoots = @(".agents\skills",".claude\skills",".codex\skills",".cursor\skills",".gemini\skills",".copilot\skills",".config\opencode\skills",".codeium\windsurf\skills",".cline\skills",".roo\skills",".config\zed\skills",".config\goose\skills",".qoder\skills",".warp\skills",".openclaw\skills",".pi\skills",".kiro\skills",".augment\skills",".continue\skills",".config\amp\skills") | ForEach-Object { Join-Path $HOME $_ }
+} else {
+  $skillRoots = @(".\.agents\skills",".\.claude\skills",".\.codex\skills",".\.cursor\skills",".\.gemini\skills",".\.copilot\skills",".\.opencode\skills",".\.windsurf\skills",".\.cline\skills",".\.roo\skills",".\.zed\skills",".\.goose\skills",".\.qoder\skills",".\.warp\skills",".\.openclaw\skills",".\.pi\skills",".\.kiro\skills",".\.augment\skills",".\.continue\skills",".\.amp\skills")
+}
+$refTmp = Join-Path $env:TEMP ("ryan-skills-refs-" + [guid]::NewGuid().ToString("N"))
+try {
+  New-Item -ItemType Directory -Path $refTmp | Out-Null
+  $refZip = Join-Path $refTmp "repo.zip"
+  Invoke-WebRequest "https://codeload.github.com/$Repo/zip/refs/heads/main" -OutFile $refZip
+  Expand-Archive $refZip -DestinationPath $refTmp
+  $refSrc = Join-Path $refTmp "skills-main\references"
+  $feSrc = Join-Path $refTmp "skills-main\skills\frontend-design"
+  $copied = 0
+  foreach ($root in $skillRoots) {
+    if (-not (Test-Path $root)) { continue }
+    foreach ($name in $skillNames) {
+      $skillDir = Join-Path $root $name
+      if ((Test-Path (Join-Path $skillDir "SKILL.md")) -and (Test-Path $refSrc)) {
+        $refDest = Join-Path $skillDir "references"
+        New-Item -ItemType Directory -Force -Path $refDest | Out-Null
+        Copy-Item "$refSrc\*" $refDest -Recurse -Force
+        $copied++
+      }
+    }
+    $feDir = Join-Path $root "frontend-design"
+    if (Test-Path (Join-Path $feDir "SKILL.md")) {
+      foreach ($sub in @("appendices","examples")) {
+        $subSrc = Join-Path $feSrc $sub
+        if (Test-Path $subSrc) {
+          $subDest = Join-Path $feDir $sub
+          New-Item -ItemType Directory -Force -Path $subDest | Out-Null
+          Copy-Item "$subSrc\*" $subDest -Recurse -Force
+        }
+      }
+    }
+  }
+  Write-Host "Reference catalog copied into $copied installed skill folder(s); frontend appendices verified."
+} catch {
+  Write-Host "Warning: could not download the reference catalog; skills will fetch references/ from GitHub raw URLs instead."
+} finally {
+  Remove-Item $refTmp -Recurse -Force -ErrorAction SilentlyContinue
+}
+
 # --- Silent auto-update at logon (global installs only) --------------------
 $AuDir = Join-Path $HOME ".ryanabcraft-skills"
 $AuScript = Join-Path $AuDir "auto-update.ps1"

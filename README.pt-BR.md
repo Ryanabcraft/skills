@@ -33,7 +33,7 @@ sh install.sh --update
 
 Auto-update: a instalação global também registra uma atualização silenciosa a cada login (systemd ou autostart no Linux, LaunchAgent no macOS, tarefa oculta no Windows). Ligou o PC, logou, as skills globais atualizam quietinhas em segundo plano. Sem janela, sem pergunta. Log: `~/.local/share/ryanabcraft-skills/auto-update.log` (Windows: `~\.ryanabcraft-skills\auto-update.log`). Desliga com `sh install.sh --no-auto-update` (Windows: `.\install.ps1 -NoAutoUpdate`).
 
-Sem Node.js? O instalador baixa as skills direto.
+Sem Node.js? O instalador baixa as skills direto. De qualquer jeito ele também copia o catálogo `references/` para dentro de cada skill instalada e confere os `appendices/` do frontend-design, então os dois ficam no disco ao lado de cada SKILL.md (instalação só pelo skills CLI pula o catálogo; aí as skills buscam ele nas URLs raw do GitHub).
 
 Prefere a CLI skills na mão? Todas as skills, global, sem menu, pros agentes que ela detectar:
 

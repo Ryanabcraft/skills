@@ -33,7 +33,7 @@ sh install.sh --update
 
 Auto-update: a global install also registers a silent update at every login (systemd or autostart on Linux, LaunchAgent on macOS, hidden scheduled task on Windows). Turn the PC on, log in, and the global skills quietly update in the background. No window, no prompt. Log: `~/.local/share/ryanabcraft-skills/auto-update.log` (Windows: `~\.ryanabcraft-skills\auto-update.log`). Turn it off with `sh install.sh --no-auto-update` (Windows: `.\install.ps1 -NoAutoUpdate`).
 
-No Node.js? The installer downloads the skills directly instead.
+No Node.js? The installer downloads the skills directly instead. Either way it also copies the `references/` catalog into every installed skill folder and verifies the frontend-design `appendices/`, so both are on disk beside each SKILL.md (a bare skills-CLI install skips the catalog; skills then fetch it from GitHub raw URLs).
 
 Prefer the skills CLI by hand? All skills, global, no menus, for the agents it detects:
 

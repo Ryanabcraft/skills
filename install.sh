@@ -146,6 +146,47 @@ else
   echo "Installed to:$DESTS"
 fi
 
+# --- Deliver references/ + frontend appendices ------------------------------
+# The skills CLI installs skills/*/ only, so the repo-root references/
+# catalog would never reach the machine. Copy it into every installed
+# skill folder (skills look for references/ beside their SKILL.md first),
+# and re-copy frontend-design appendices/examples in case a CLI stripped
+# subfolders. Only folders that already hold our skills are touched; no
+# agent folders are created here.
+SKILL_NAMES="frontend-design website-compliance gsap-animation webgl-animation debugging security-check ship-it research code-review planning motion-design chart-animation kinetic-typography product-demo-video explainer-video lower-thirds caption-animation video-editing social-ad-design"
+if [ "$SCOPE" = "global" ]; then
+  SKILL_ROOTS="$HOME/.agents/skills $HOME/.claude/skills $HOME/.codex/skills $HOME/.cursor/skills $HOME/.gemini/skills $HOME/.copilot/skills $HOME/.config/opencode/skills $HOME/.codeium/windsurf/skills $HOME/.cline/skills $HOME/.roo/skills $HOME/.config/zed/skills $HOME/.config/goose/skills $HOME/.qoder/skills $HOME/.warp/skills $HOME/.openclaw/skills $HOME/.pi/skills $HOME/.kiro/skills $HOME/.augment/skills $HOME/.continue/skills $HOME/.config/amp/skills"
+else
+  SKILL_ROOTS="./.agents/skills ./.claude/skills ./.codex/skills ./.cursor/skills ./.gemini/skills ./.copilot/skills ./.opencode/skills ./.windsurf/skills ./.cline/skills ./.roo/skills ./.zed/skills ./.goose/skills ./.qoder/skills ./.warp/skills ./.openclaw/skills ./.pi/skills ./.kiro/skills ./.augment/skills ./.continue/skills ./.amp/skills"
+fi
+REF_TMP="$(mktemp -d)"
+if { command -v curl >/dev/null 2>&1 && curl -fsSL "https://codeload.github.com/$REPO/tar.gz/refs/heads/main" -o "$REF_TMP/repo.tar.gz"; } \
+   || { command -v wget >/dev/null 2>&1 && wget -q "https://codeload.github.com/$REPO/tar.gz/refs/heads/main" -O "$REF_TMP/repo.tar.gz"; }; then
+  tar -xzf "$REF_TMP/repo.tar.gz" -C "$REF_TMP"
+  REF_SRC="$REF_TMP/skills-main/references"
+  FE_SRC="$REF_TMP/skills-main/skills/frontend-design"
+  copied=0
+  for root in $SKILL_ROOTS; do
+    [ -d "$root" ] || continue
+    for name in $SKILL_NAMES; do
+      if [ -f "$root/$name/SKILL.md" ] && [ -d "$REF_SRC" ]; then
+        mkdir -p "$root/$name/references"
+        cp -R "$REF_SRC"/. "$root/$name/references"/
+        copied=$((copied + 1))
+      fi
+    done
+    if [ -f "$root/frontend-design/SKILL.md" ]; then
+      mkdir -p "$root/frontend-design/appendices" "$root/frontend-design/examples"
+      cp -R "$FE_SRC/appendices"/. "$root/frontend-design/appendices"/ 2>/dev/null || true
+      cp -R "$FE_SRC/examples"/. "$root/frontend-design/examples"/ 2>/dev/null || true
+    fi
+  done
+  echo "Reference catalog copied into $copied installed skill folder(s); frontend appendices verified."
+else
+  echo "Warning: could not download the reference catalog; skills will fetch references/ from GitHub raw URLs instead." >&2
+fi
+rm -rf "$REF_TMP"
+
 # --- Silent auto-update at login (global installs only) --------------------
 AU_DIR="$HOME/.local/share/ryanabcraft-skills"
 AU_SCRIPT="$AU_DIR/auto-update.sh"

@@ -1,5 +1,7 @@
 # Reference catalog
 
+Delivery: the installer copies this folder into every installed skill as `references/` beside its SKILL.md; in the repo it lives at the root. If neither is on disk, fetch the files from `https://raw.githubusercontent.com/Ryanabcraft/skills/main/references/<file>` and say the local catalog was missing.
+
 Search here FIRST, by subject, before building or rendering. This catalog is links, tags and
 principles only. It never stores other people's screenshots, footage, logos or copy: linking
 is safe, copying images is not (copyright + trademark + bloat). The only media in this repo
