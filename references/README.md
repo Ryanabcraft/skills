@@ -3,8 +3,10 @@
 Delivery: the installer copies this folder into every installed skill as `references/` beside its SKILL.md; in the repo it lives at the root. If neither is on disk, fetch the files from `https://raw.githubusercontent.com/Ryanabcraft/skills/main/references/<file>` and say the local catalog was missing.
 
 Search here FIRST, by subject, before building or rendering. This catalog is links, tags and
-principles only. It never stores other people's screenshots, footage, logos or copy: linking
-is safe, copying images is not (copyright + trademark + bloat). The only media in this repo
+principles and rights routes. The catalog itself stores links, not other people's media
+(copyright + trademark + bloat in this repo); builds use real material rights-aware:
+user-owned/provided, official press kit or embed, licensed, or clearly labeled
+demo/fan study with source credit; commercial use requires rights or permission. The only media in this repo
 is in `examples/`, supplied or approved by the owner, credited, study-only.
 
 ## How an agent uses it (first actions)
@@ -36,7 +38,7 @@ One entry, own words, no copied text or images:
 
 ```
 - Name — URL — tags: subject, surface, pattern, style — skill: frontend-design
-  Viewed: YYYY-MM-DD, screenshots/contact sheet/frames. Take: principles. Never copy: brand/assets/copy.
+  Viewed: YYYY-MM-DD, screenshots/contact sheet/frames. Take: principles. Material: rights route + credit; commercial use needs rights/permission.
   Access/license: free|freemium|paid; link only.
 ```
 
