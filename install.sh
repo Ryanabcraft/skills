@@ -74,11 +74,13 @@ fi
 # agents you do not have.
 AGENTS=""
 NAMES=""
+DETECTED_IDS=""
 detect() {
   id="$1"; dir="$2"; cmd="$3"; label="$4"
   if [ -d "$HOME/$dir" ] || { [ -n "$cmd" ] && command -v "$cmd" >/dev/null 2>&1; }; then
     AGENTS="$AGENTS -a $id"
     NAMES="$NAMES $label"
+    DETECTED_IDS="$DETECTED_IDS $id"
   fi
 }
 detect claude-code    ".claude"            claude   "Claude Code"
@@ -105,6 +107,7 @@ if [ -z "$AGENTS" ]; then
   # Nothing detected: install to the universal folder plus Claude Code's,
   # so the skills are already there when an agent shows up.
   AGENTS=" -a codex -a claude-code"
+  DETECTED_IDS=" codex claude-code"
   NAMES=" universal (~/.agents/skills) + Claude Code"
   echo "No agent detected, installing to the universal skills folder."
 else
@@ -153,7 +156,7 @@ fi
 # and re-copy frontend-design appendices/examples in case a CLI stripped
 # subfolders. Only folders that already hold our skills are touched; no
 # agent folders are created here.
-SKILL_NAMES="frontend-design website-compliance gsap-animation webgl-animation debugging security-check ship-it research code-review planning motion-design chart-animation kinetic-typography product-demo-video explainer-video lower-thirds caption-animation video-editing social-ad-design"
+SKILL_NAMES="frontend-design website-compliance gsap-animation webgl-animation debugging security-check ship-it research code-review planning motion-design chart-animation kinetic-typography product-demo-video explainer-video lower-thirds caption-animation video-editing social-ad-design ux-design app-idea-mining grill-me"
 if [ "$SCOPE" = "global" ]; then
   SKILL_ROOTS="$HOME/.agents/skills $HOME/.claude/skills $HOME/.codex/skills $HOME/.cursor/skills $HOME/.gemini/skills $HOME/.copilot/skills $HOME/.config/opencode/skills $HOME/.codeium/windsurf/skills $HOME/.cline/skills $HOME/.roo/skills $HOME/.config/zed/skills $HOME/.config/goose/skills $HOME/.qoder/skills $HOME/.warp/skills $HOME/.openclaw/skills $HOME/.pi/skills $HOME/.kiro/skills $HOME/.augment/skills $HOME/.continue/skills $HOME/.config/amp/skills"
 else
@@ -186,6 +189,75 @@ else
   echo "Warning: could not download the reference catalog; skills will fetch references/ from GitHub raw URLs instead." >&2
 fi
 rm -rf "$REF_TMP"
+
+
+# --- Skills router block in global instruction files ----------------------
+# Ryan approved: installer writes an idempotent marked router block into each
+# detected agent's global instructions file, preserving all user content.
+# Re-running replaces only the marked block. Agents with native skills also
+# auto-trigger from each SKILL.md description; this block is the always-on
+# lean router for agents that read a global instructions file.
+write_router_block() {
+  file="$1"
+  mkdir -p "$(dirname "$file")"
+  tmp="$(mktemp)"
+  if [ -f "$file" ]; then
+    awk '
+      /<!-- ryanabcraft-skills-router:start -->/ {skip=1; next}
+      /<!-- ryanabcraft-skills-router:end -->/ {skip=0; next}
+      !skip {lines[++n]=$0; if ($0 ~ /[^ \t]/) last=n}
+      END {for (i=1;i<=last;i++) print lines[i]}
+    ' "$file" > "$tmp"
+  fi
+  # Ensure exactly one blank line before block when file has content.
+  if [ -s "$tmp" ]; then printf '\n' >> "$tmp"; fi
+  cat >> "$tmp" <<'ROUTER_EOF'
+<!-- ryanabcraft-skills-router:start -->
+## Ryanabcraft skills router (auto-load)
+
+Before any task, detect the subject (Portuguese included) and load only the
+1-3 matching installed SKILL.md files before working; do not load all skills.
+Switch skills when the subject changes. Direct order with no open decision:
+execute. Vague build with open decisions: grill-me first.
+
+- site/pagina/landing/portfolio/loja/frontend/UI -> frontend-design (+ ux-design)
+- UX/usabilidade/checkout/formulario/onboarding/acessibilidade -> ux-design
+- grill-me/me pergunta/plano vago -> grill-me; planejar/decisao -> planning
+- video motion/motion graphics/showreel -> motion-design
+- demo de produto -> product-demo-video; explicativo -> explainer-video
+- editar footage -> video-editing; legenda animada -> caption-animation
+- grafico animado -> chart-animation; tipografia animada -> kinetic-typography
+- lower third/OBS -> lower-thirds; post/anuncio estatico -> social-ad-design
+- GSAP/scroll -> gsap-animation; WebGL/shader/3D -> webgl-animation
+- bug/erro/crash -> debugging; revisar codigo/PR -> code-review
+- seguranca/pentest -> security-check; LGPD/Pix/termos -> website-compliance
+- publicar/deploy/release -> ship-it; pesquisar/comparar -> research
+- ideia de app/SaaS/demanda -> app-idea-mining
+
+Full table: ROUTER.md in the Ryanabcraft/skills repo / installed skills.
+<!-- ryanabcraft-skills-router:end -->
+ROUTER_EOF
+  mv "$tmp" "$file"
+  echo "Router block written: $file"
+}
+if [ "$SCOPE" = "global" ]; then
+  for id in $DETECTED_IDS; do
+    case "$id" in
+      claude-code) write_router_block "$HOME/.claude/CLAUDE.md" ;;
+      codex) write_router_block "$HOME/.codex/AGENTS.md" ;;
+      opencode) write_router_block "$HOME/.config/opencode/AGENTS.md" ;;
+      gemini-cli) write_router_block "$HOME/.gemini/GEMINI.md" ;;
+      cursor) write_router_block "$HOME/.cursor/rules/ryanabcraft-skills.mdc" ;;
+      github-copilot) write_router_block "$HOME/.copilot/muse-instructions.md" ;;
+      windsurf) write_router_block "$HOME/.codeium/windsurf/memories/global_rules.md" ;;
+      *) : ;; # native skills description triggers; no known global file
+    esac
+  done
+else
+  write_router_block "./AGENTS.md"
+  write_router_block "./CLAUDE.md"
+  write_router_block "./GEMINI.md"
+fi
 
 # --- Silent auto-update at login (global installs only) --------------------
 AU_DIR="$HOME/.local/share/ryanabcraft-skills"
