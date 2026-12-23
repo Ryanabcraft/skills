@@ -30,3 +30,5 @@ Stills at start/mid/end inspected: no clipped descenders in masks, no overflow a
 
 ## Bans
 Same entrance for every element, bounce on serious type, glow, gradient text by default, splitting that breaks screen readers, invented quotes or numbers.
+
+Reference catalog first: grep `kinetic` in this repo's `references/` (`by-subject.md`, `sources.md`, `archived.md`) before researching; view/watch the fitting references whole, one style anchor, list take / do-not-copy, and propose a catalog entry on a miss. Catalog links are pointers, never proof of viewing and never assets to copy.
