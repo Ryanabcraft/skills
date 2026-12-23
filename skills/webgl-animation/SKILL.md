@@ -9,6 +9,8 @@ Adapted in own words from https://github.com/iart-ai/webgl-animation-skills (MIT
 
 ## When to use
 
+**Reference research, mandatory:** Before building, research beautiful reference sites/demos for this subject and effect: the subject's official site plus 2-3 best-in-category WebGL examples when available; view them visually, list the principles taken and what is not copied, and follow this skill. Generic shader/template galleries do not set the bar. If offline, say so and use archived examples. Never copy brand, artwork, shaders or code wholesale. Final QA compares side by side and names gaps; skipping reachable references means the piece is not done.
+
 - Use WebGL for a generative background, a 3D product or scene, particles, image distortion or a transition CSS and GSAP cannot do.
 
 - Do not reach for WebGL for a normal landing page. It costs battery, data and frame rate, most on the weak phones most visitors use. One GPU moment per page, with a static fallback.
