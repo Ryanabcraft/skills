@@ -1,6 +1,6 @@
 ---
 name: product-demo-video
-description: Turn real product screenshots into animated demo videos: device frames, synthetic cursor with click ripple, zoom to region, feature captions, screen transitions. Use for app/site demos and launch clips.
+description: Turn real product screenshots into animated demo videos: device frames, synthetic cursor with click ripple, zoom to region, feature captions, screen transitions. Use for app/site demos and launch clips. Auto-trigger PT/EN: demo, vídeo do produto, vídeo do site, lançamento, product demo.
 ---
 
 # Product Demo Video
