@@ -1,6 +1,6 @@
 ---
 name: debugging
-description: Find the real cause of a bug before fixing it. Build a tight reproduction loop, minimise it, rank falsifiable hypotheses, test one variable at a time, fix the root cause, and prove the fix with a regression check. Use for any bug, test failure, crash, wrong output, flaky behaviour, or performance regression, before proposing fixes.
+description: Find the real cause of a bug before fixing it. Build a tight reproduction loop, minimise it, rank falsifiable hypotheses, test one variable at a time, fix the root cause, and prove the fix with a regression check. Use for any bug, test failure, crash, wrong output, flaky behaviour, or performance regression, before proposing fixes. Auto-trigger PT/EN: bug, erro, quebrou, crash, teste falhando, lento, debug.
 ---
 
 # Debugging
