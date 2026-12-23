@@ -36,7 +36,7 @@ Working snippets in examples/micro-interacoes.html: the ten below, plus thirty-o
 38. Contained reveal, bento and static noise: title/image reveal once and fast, bento as layout not six animations, subtle static grain or dot pattern instead of animated backgrounds. Full spec below.
 39. Optional spotlight, border beam and logo marquee: one shine moment per screen, desktop hover declared, marquee pausable and still under reduced motion. Full spec below.
 40. Optional rare moments: confetti for a real milestone only, pull-to-refresh in feeds only, dynamic-island status only for real live status, stacked cards three to five, parallax of a few px on one layer. Full spec below.
-41. Fitts, Hick and Doherty in one view: a large near primary target, two choices with one recommended instead of a wall of plans, and an answer inside roughly 400ms with instant acknowledgment. Full spec in the three-laws section above.
+41. Fitts, Hick and Doherty in one view: a large near primary target, two choices with one recommended instead of a wall of plans, and an answer inside roughly 400ms with instant acknowledgment. Full spec in the laws section of the core skill.
 
 General rules for all of these:
 
