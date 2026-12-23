@@ -32,3 +32,5 @@ Text walls, reading the slide aloud, analogy switched mid-piece, stock footage f
 
 ## Word-timestamp editing (2026-12-23 batch)
 Real footage is edited from word-level transcript timestamps: cuts on phrase boundaries, animation synced to the spoken word, captions retimed after every cut. Credits adapted: Oswald Frame, Nate Herk herk-edit-kit.
+
+Long narrated explainer (45-60s) may carry a numbered chapter HUD with segmented progress and one background color per chapter, keyword in italic serif, self-referential proof when true, and a rehearsed CTA in a simulated interface. This never applies to chart pieces. Credit adapted: @design.by.kawakami (video, 2026). Reference catalog: grep `explainer` in this repo's `references/` first.
