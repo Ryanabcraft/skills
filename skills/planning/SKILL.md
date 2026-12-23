@@ -79,3 +79,6 @@ One or two sentences framing the decision and why it matters.
 - Turn the confirmed plan into ordered steps, each with a verifiable done condition. A step without a check is a hope.
 - Keep the settled-decisions list with the work. When reality contradicts a decision mid-build, stop and re-grill that branch instead of quietly improvising.
 - If the user reverses a decision mid-stream, stop immediately, confirm what has and has not happened yet, show the exact change, and let them decide again.
+
+## Interview output contract and persistence (2026-12-23 batch)
+When enough is known to remove guesswork, stop asking and produce: concise spec summary, every assumption listed, open risks listed, then ask whether to turn it into an implementation plan. Long or multi-session work persists plan, findings and progress in files that survive a cleared conversation; short tasks do not create file litter. Credits adapted: Codesistency, Andre Lug.
