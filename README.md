@@ -60,3 +60,5 @@ npx -y skills@latest add Ryanabcraft/skills -g --skill '*' -y
 - [explainer-video](skills/explainer-video/SKILL.md): narrated explainers, one analogy, script and caption sync.
 - [lower-thirds](skills/lower-thirds/SKILL.md): transparent broadcast overlays, WebM alpha and ProRes 4444.
 - [caption-animation](skills/caption-animation/SKILL.md): word-by-word captions, karaoke highlight, safe areas, burn-in or sidecar.
+- [video-editing](skills/video-editing/SKILL.md): edit real talking footage transcript-first, reviewable cut list, retimed captions, beat and loudness gates.
+- [social-ad-design](skills/social-ad-design/SKILL.md): static campaign creative, one-sentence concepts, thumbnail dominance, two-second test, recompose per format.
