@@ -29,3 +29,5 @@ Stills with shipped screenshots inspected: cursor target exact, ripple on click 
 
 ## Bans
 Screen recording with no choreography, cursor teleporting, zoom blur, feature list read as walls of text, stock mockups with fake data presented as the product.
+
+Reference catalog first: grep `product-demo` in this repo's `references/` (`by-subject.md`, `sources.md`, `archived.md`) before researching; view/watch the fitting references whole, one style anchor, list take / do-not-copy, and propose a catalog entry on a miss. Catalog links are pointers, never proof of viewing and never assets to copy.
