@@ -12,7 +12,7 @@ First actions, in order: research and view best references for this format, extr
 Transcribe with word timestamps. Cut silences and mistakes from the transcript, show a reviewable cut list (EDL) before rendering, preserve speaker meaning, never splice words into claims not said. Retime captions after cuts from the same word data.
 
 ## Assembly
-Voice first, silences removed, visuals fitted to spoken phrases, B-roll only where it proves or clarifies, music under voice, cuts validated on music beats, loudness about -14 LUFS measured, whole timeline watched before export. Talking-head graphics reserve presenter space and move the mask before collisions.
+Voice first, silences removed, visuals fitted to spoken phrases, B-roll only where it proves or clarifies, music under voice, cuts validated on music beats, loudness at the platform/user target (about -14 LUFS default for social feeds) measured, whole timeline watched before export. Talking-head graphics reserve presenter space and move the mask before collisions.
 
 ## Gates
 Contact sheet one frame per shot inspected before final render, cropped text, caption drift, jump cuts and audio pops checked, fast preview reviewed before expensive render, preflight format/safe-area/loudness. Credits adapted: Nate Herk herk-edit-kit (MIT original material), Oswald Frame, Felipe Borges. Never vendor card/template libraries.

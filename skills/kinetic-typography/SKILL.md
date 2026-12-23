@@ -28,7 +28,7 @@ Choose per meaning: character for hero words (stagger about 45ms), word for sent
 Entrance about 450ms, exit about 320ms, springs closed-form, no linear robotic easing outside tickers. Holds drift slightly; near-static frames under 5%. Beat-sync: word arrival is the sound hit, within 50ms.
 
 ## Gates, blocking
-Stills at start/mid/end inspected: no clipped descenders in masks, no overflow at 360px, contrast holds in both themes for web, proofread hero text character by character. For video: duration exact, loudness about -14 LUFS measured. Alpha-only, dead hold, or illegible phone type blocks delivery.
+Stills at start/mid/end inspected: no clipped descenders in masks, no overflow at 360px, contrast holds in both themes for web, proofread hero text character by character. For video: duration exact, loudness at the platform/user target (about -14 LUFS default for social feeds) measured. Alpha-only, dead hold, or illegible phone type blocks delivery.
 
 ## Bans
 Same entrance for every element without intent, bounce that fights the tone the user asked for, glow or gradient text as unexamined default, splitting that breaks screen readers, invented quotes or numbers.

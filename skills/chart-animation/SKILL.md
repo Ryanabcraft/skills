@@ -34,7 +34,7 @@ Separate value scale (data to px), frame interpolation (frame to eased progress)
 Template x data: one design, N datasets, same timing chart, per-dataset stills checked. Wrong column mapping is the classic batch bug; verify one still per dataset, not only the first.
 
 ## Gates, blocking
-Frame-exact stills at start/mid/end with shipped data, inspected as images: axis/value/year/rank/unit exact, no overflow, no clipped safe area, no wrong binding. Near-static frames under 5%, overlap visible in mid-transition stills, loudness about -14 LUFS measured on final file. Any failure blocks delivery; report blocked draft with numbers instead of shipping.
+Frame-exact stills at start/mid/end with shipped data, inspected as images: axis/value/year/rank/unit exact, no overflow, no clipped safe area, no wrong binding. Near-static frames under 5%, overlap visible in mid-transition stills, loudness at the platform/user target (about -14 LUFS default for social feeds) measured on final file. Any failure blocks delivery; report blocked draft with numbers instead of shipping.
 
 ## Bans
 Dashboard look (glowing number, small identical bars, half frame empty), invented or rounded-away data, glow, default AI palette, sentence captioning every beat, chart library timers.

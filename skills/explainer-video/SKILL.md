@@ -27,7 +27,7 @@ Voice route per motion-design: ElevenLabs if available and permitted, else very 
 Deterministic `seek(t)` or frame-driven render, real screenshots/diagrams where the subject is real, diagram reveals progressive node by node, connectors draw toward what they explain. Static frame designed first per scene, then motion.
 
 ## Gates, blocking
-Stills inside each scene hold inspected: narration line, caption and visual agree at that frame; no overflow; analogy consistent. Near-static under 5%, loudness about -14 LUFS measured, audio listened to or deviation named. Unsynced caption, invented fact or slide look blocks delivery.
+Stills inside each scene hold inspected: narration line, caption and visual agree at that frame; no overflow; analogy consistent. Near-static under 5%, loudness at the platform/user target (about -14 LUFS default for social feeds) measured, audio listened to or deviation named. Unsynced caption, invented fact or slide look blocks delivery.
 
 ## Bans
 Text walls, reading the slide aloud, analogy switched mid-piece, stock footage filler, music fighting voice.

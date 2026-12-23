@@ -27,7 +27,7 @@ Ken Burns for UI: scale toward the region that matters, keep target inside safe 
 Device frame only when it adds context; full-bleed UI usually reads bigger. Screen-to-screen: morph container, slide with parallax, or match-cut on a surviving element (pill, logo, number). Facts traced to the real product: prices, counts and claims sourced or omitted, never invented.
 
 ## Gates, blocking
-Stills with shipped screenshots inspected: cursor target exact, ripple on click frame, captions legible at phone size, no clipped UI, safe areas clear. Near-static under 5%, loudness about -14 LUFS measured, duration exact. Fake UI, invented numbers or alpha-only transitions block delivery.
+Stills with shipped screenshots inspected: cursor target exact, ripple on click frame, captions legible at phone size, no clipped UI, safe areas clear. Near-static under 5%, loudness at the platform/user target (about -14 LUFS default for social feeds) measured, duration exact. Fake UI, invented numbers or alpha-only transitions block delivery.
 
 ## Bans
 Screen recording with no choreography, cursor teleporting, zoom blur, feature list read as walls of text, stock mockups with fake data presented as the product.
