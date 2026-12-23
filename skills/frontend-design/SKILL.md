@@ -575,6 +575,13 @@ Use these as starting points, not as a parts bin to empty into the page. Researc
 - Never copy: Discord's brand, blurple identity as a default, mascot, artwork, photos, copy or wordmark. Transfer the rhythm, column contrast, accent rationing and overflow staging to the subject's own identity.
  Search for the one piece the page needs, then adapt it to the user's content, palette and type. A component pasted blind keeps the demo text, the demo colors and the demo weight, and the page reads as a template again.
 
+### Reference library: Ryan's portfolio, developer portfolio slide design
+
+- Site: https://ryanabcraft.vercel.app (live portfolio, read 2026-12-23; structure and copy verified from the live page, visual principles from the approved petroleum-blue slide design).
+- Use when: developer/creator portfolios that must read formal and factual for clients and family, not as an AI-generated showcase.
+- What to study: petroleum-blue slide design, one accent rationed across numbered sections; formal direct copy, every claim factual and checkable (public repos, languages, certificates counted, never invented); structure in numbered chapters: introduction with proof numbers, projects as numbered cards with category, stack and real link, technologies only from real code, services only already delivered at least once, trajectory timeline with dates, certificates summarized with a dedicated full page, contact closing. Project cards show a small real artifact (terminal snippet, install command) instead of stock imagery.
+- Principles only: transfer numbered-chapter rhythm, proof-number hero, formal copy discipline and one-accent rationing to the subject's own identity. Never copy Ryan's name, projects, certificates, avatar or copy into another person's portfolio. A redesign preview that the owner rejects stays unpublished; the live portfolio is the reference, not the rejected draft.
+
 ### 21st.dev, animated components and elements
 
 - Site: https://21st.dev
