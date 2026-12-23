@@ -9,7 +9,7 @@ Adapted in own words from https://github.com/iart-ai/webgl-animation-skills (MIT
 
 ## When to use
 
-**Reference research, mandatory:** Before building, research beautiful reference sites/demos for this subject and effect: the subject's official site plus 2-3 best-in-category WebGL examples when available; view them visually, list the principles taken and what is not copied, and follow this skill. Generic shader/template galleries do not set the bar. If offline, say so and use archived examples. Never copy brand, artwork, shaders or code wholesale. Final QA compares side by side and names gaps; skipping reachable references means the piece is not done.
+**Reference research, mandatory:** Before building, research beautiful reference sites/demos for this subject and effect: the subject's official site plus 2-3 best-in-category WebGL examples when available; view them visually, list the principles taken and what is not copied, and follow this skill. Generic shader/template galleries do not set the bar. If offline, say so and use archived examples. Never copy brand, artwork, shaders or code wholesale. Final QA compares side by side and names gaps; skipping reachable references means the piece is not done. Proof, not promises: show the person the references consulted, with links, before the main work; no visible proof means it did not happen, and opening only what the user sent does not count.
 
 - Use WebGL for a generative background, a 3D product or scene, particles, image distortion or a transition CSS and GSAP cannot do.
 
