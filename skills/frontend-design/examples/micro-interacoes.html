@@ -334,24 +334,19 @@
   .grow-detail p{margin:0;color:var(--muted)}
   .grow-card.open .grow-media{height:230px}
   .grow-card.open .grow-detail{grid-template-rows:1fr}
-  /* 25 vidro sobre mídia: blur + saturação + borda + brilho interno.
-     Nada de refração/distorção frágil. */
-  .glass-stage{position:relative;border-radius:16px;overflow:hidden;min-height:260px;
+  /* 25 botão sólido sobre mídia: superfície opaca, sem vidro. */
+  .media-stage{position:relative;border-radius:16px;overflow:hidden;min-height:260px;
     background:linear-gradient(200deg,#a5f3fc,#0891b2 45%,#164e63 80%);
     display:grid;place-items:center;color:#fff}
-  .glass-stage .glass-title{position:absolute;left:18px;top:14px;font-weight:800;
+  .media-stage .media-title{position:absolute;left:18px;top:14px;font-weight:800;
     text-shadow:0 1px 8px rgb(0 0 0/.45)}
-  .glass-stage .glass-sub{position:absolute;left:18px;top:40px;font-size:14px;
+  .media-stage .media-sub{position:absolute;left:18px;top:40px;font-size:14px;
     text-shadow:0 1px 8px rgb(0 0 0/.45)}
-  .glass-btn{width:84px;height:84px;border-radius:999px;color:#fff;font-size:30px;
-    background:rgb(255 255 255/.18);border:1px solid rgb(255 255 255/.55);
-    box-shadow:inset 0 1px 0 rgb(255 255 255/.7),inset 0 -12px 24px rgb(255 255 255/.12),
-      0 16px 36px rgb(0 0 0/.35);
-    backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);
+  .media-btn{width:84px;height:84px;border-radius:999px;color:#fff;font-size:30px;
+    background:rgb(8 47 73/.92);border:1px solid rgb(255 255 255/.55);
+    box-shadow:0 16px 36px rgb(0 0 0/.35);
     transition:transform .18s var(--spring),background .2s var(--ease)}
-  .glass-btn:active{transform:scale(.94);background:rgb(255 255 255/.28)}
-  @supports not (backdrop-filter:blur(1px)){
-    .glass-btn{background:rgb(8 47 73/.72)}}
+  .media-btn:active{transform:scale(.94);background:rgb(8 47 73)}
   .like-row{display:inline-flex;align-items:center;gap:4px}
   .like-count{font-weight:700;font-variant-numeric:tabular-nums}
 
@@ -787,14 +782,14 @@ rail.addEventListener('pointerup', soltar);     // embalo ao soltar
     </div>
   </section>
 
-  <section><h2>25. Vidro sobre mídia (opcional)</h2>
-    <p class="note">Opcional, nunca padrão: só quando o usuário ou a marca pede, ou a mídia atrás merece. Vidro premium sem refração frágil: blur, saturação, borda clara e brilho interno. Um controle só, com rótulo em palavras, e um botão sólido serve igual.</p>
-    <div class="glass-stage">
-      <span class="glass-title">Oceano ao amanhecer</span>
-      <span class="glass-sub">Sons pra dormir · 45 min (exemplo)</span>
-      <button class="glass-btn" id="glassBtn" aria-label="Tocar Oceano ao amanhecer" aria-pressed="false">▶</button>
+  <section><h2>25. Botão sólido sobre mídia</h2>
+    <p class="note">Controle sólido e opaco sobre a mídia, contraste conferido no frame mais cheio, rótulo em palavras. Sem vidro.</p>
+    <div class="media-stage">
+      <span class="media-title">Oceano ao amanhecer</span>
+      <span class="media-sub">Sons pra dormir · 45 min (exemplo)</span>
+      <button class="media-btn" id="mediaBtn" aria-label="Tocar Oceano ao amanhecer" aria-pressed="false">▶</button>
     </div>
-    <p class="note" id="glassStatus" aria-live="polite" style="margin:12px 0 0"></p>
+    <p class="note" id="mediaStatus" aria-live="polite" style="margin:12px 0 0"></p>
   </section>
 
   <section id="padroes"><h2>26. Toast com desfazer</h2>
@@ -1549,12 +1544,12 @@ growBtn.onclick=()=>{const open=growCard.classList.toggle('open');
   growBtn.setAttribute('aria-expanded',open);
   growBtn.textContent=open?'Voltar':'Ver quartos'};
 
-/* 25: vidro sobre mídia, blur + saturação + borda + brilho, sem refração */
-const glassBtn=$('#glassBtn'),glassStatus=$('#glassStatus');
-glassBtn.onclick=()=>{const on=glassBtn.getAttribute('aria-pressed')!=='true';
-  glassBtn.setAttribute('aria-pressed',on);glassBtn.textContent=on?'❚❚':'▶';
-  glassBtn.setAttribute('aria-label',(on?'Pausar ':'Tocar ')+'Oceano ao amanhecer');
-  glassStatus.textContent=on?'Tocando (exemplo).':'Pausado.'};
+/* 25: botão sólido sobre mídia, sem vidro */
+const mediaBtn=$('#mediaBtn'),mediaStatus=$('#mediaStatus');
+mediaBtn.onclick=()=>{const on=mediaBtn.getAttribute('aria-pressed')!=='true';
+  mediaBtn.setAttribute('aria-pressed',on);mediaBtn.textContent=on?'❚❚':'▶';
+  mediaBtn.setAttribute('aria-label',(on?'Pausar ':'Tocar ')+'Oceano ao amanhecer');
+  mediaStatus.textContent=on?'Tocando (exemplo).':'Pausado.'};
 
 /* 26: toast com desfazer, pausa no hover/foco, nunca rouba foco */
 const toastStack=$('#toastStack'),toastStatus=$('#toastStatus');let toastN=0;
