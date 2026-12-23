@@ -51,7 +51,7 @@ Adapted in own words from https://github.com/iart-ai/webgl-animation-skills (MIT
 
 - Ambient particles, shader backgrounds and spinning globes are optional decoration, never a default: one GPU moment per page only when the subject earns it, with a static image that looks finished without it. Fake data in a 3D chart or globe is a failed build.
 
-- Frame budget: adapt pixel ratio and particle count down when frames miss, pause on visibilitychange and offscreen, and keep interaction responsive (INP under ~200ms). Blur over a live canvas multiplies cost; solid surface is the default, no glass material.
+- Frame budget: adapt pixel ratio and particle count down when frames miss, pause on visibilitychange and offscreen, and keep interaction responsive (INP under ~200ms). Blur over a live canvas multiplies cost; material is neutral, solid or glass per subject/user request, neither mandated nor banned, never default filler, with frame-budget, contrast and opaque-fallback checks.
 
 ## Model budget, low fidelity first (2026-12-23 batch)
 Declare a numeric web budget before shipping a model: file MB and triangle count measured, retopology and about 1K textures as the starting point, multi-angle source images for generated models, logo and texture checked after optimization. Build low fidelity first to validate idea, copy and sections, swap only the model keeping animation; concept image of the scene before generating props, few props, minimal scene weight. Credits adapted: Gustavo Campelo.
