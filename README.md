@@ -54,3 +54,9 @@ npx -y skills@latest add Ryanabcraft/skills -g --skill '*' -y
 - [code-review](skills/code-review/SKILL.md): review for real bugs first, findings by severity with file and line, no style nitpick flood.
 - [planning](skills/planning/SKILL.md): grill the plan before building: design tree, frontier questions, recommended answer each.
 - [motion-design](skills/motion-design/SKILL.md): code-rendered motion graphics in the viral Opus 5.5 style: one HTML file, seek(t) as a pure function of time, closed-form springs, beat grid, one-shape UI morphs, fluid overlapping choreography with measured numeric defaults from a 19-video reference corpus in examples/motion-design/, kinetic type at speaking pace, camera travelling between UI rooms, subframe motion blur, headless-browser frame capture, FFmpeg MP4 encode, and contact-sheet critique.
+- [chart-animation](skills/chart-animation/SKILL.md): datasets into animated charts, bar races, counters and rankings, values as pure functions of frame.
+- [kinetic-typography](skills/kinetic-typography/SKILL.md): text as hero, mask reveals, word staggers, variable-font weight.
+- [product-demo-video](skills/product-demo-video/SKILL.md): real screenshots into demo videos, cursor actor, zoom to region, feature captions.
+- [explainer-video](skills/explainer-video/SKILL.md): narrated explainers, one analogy, script and caption sync.
+- [lower-thirds](skills/lower-thirds/SKILL.md): transparent broadcast overlays, WebM alpha and ProRes 4444.
+- [caption-animation](skills/caption-animation/SKILL.md): word-by-word captions, karaoke highlight, safe areas, burn-in or sidecar.
