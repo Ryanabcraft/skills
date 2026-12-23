@@ -5,6 +5,8 @@ description: Answer questions with verified sources, checked numbers, exact date
 
 # Research
 
+> **Style is not law.** Every style, material, color, layout, motion, format and workflow preference in this skill is a default with tradeoffs, not a universal ban or mandate. The user's explicit request, the subject and the brand decide, and they override any style preference, anti-pattern list or default below: build what was asked, well. If a requested choice costs accessibility, performance, usability or clarity, name the tradeoff once, mitigate it, and follow the user. Hard stops stay hard only for deception and dark patterns, inaccessible or broken results, invented facts, unsafe or unlawful instructions, and passing off others' work or rights. Quality gates measure how well the chosen direction was executed; they never veto the direction itself. Process, research depth, report format, tooling and sequencing in this skill are likewise proportional defaults: the user or project may choose a lighter or heavier route, and the agent discloses what was skipped instead of pretending it happened.
+
 One strong skill, adapted in own words from public deep-research agent skills: liqiongyu/my-agents deep-research, SidekicksStudio/fhww-skills deep-research, and ever-just/agentskills deep-research methodology. Credit stays here. The guidance below is rewritten and merged, not copied.
 
 ## Iron law

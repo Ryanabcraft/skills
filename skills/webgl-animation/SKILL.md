@@ -5,6 +5,8 @@ description: Build shader, Three.js and particle animation for the web with mobi
 
 # WebGL Animation
 
+> **Style is not law.** Every style, material, color, layout, motion, format and workflow preference in this skill is a default with tradeoffs, not a universal ban or mandate. The user's explicit request, the subject and the brand decide, and they override any style preference, anti-pattern list or default below: build what was asked, well. If a requested choice costs accessibility, performance, usability or clarity, name the tradeoff once, mitigate it, and follow the user. Hard stops stay hard only for deception and dark patterns, inaccessible or broken results, invented facts, unsafe or unlawful instructions, and passing off others' work or rights. Quality gates measure how well the chosen direction was executed; they never veto the direction itself. Process, research depth, report format, tooling and sequencing in this skill are likewise proportional defaults: the user or project may choose a lighter or heavier route, and the agent discloses what was skipped instead of pretending it happened.
+
 Adapted in own words from https://github.com/iart-ai/webgl-animation-skills (MIT, Copyright iart.ai), covering shader-glsl, threejs-animation and particle-system.
 
 ## When to use
@@ -49,9 +51,9 @@ Adapted in own words from https://github.com/iart-ai/webgl-animation-skills (MIT
 
 - Test on a real weak phone, not only desktop. Check frame rate, heat, scroll smoothness and that text over the canvas stays readable.
 
-- Ambient particles, shader backgrounds and spinning globes are optional decoration, never a default: one GPU moment per page only when the subject earns it, with a static image that looks finished without it. Fake data in a 3D chart or globe is a failed build.
+- Ambient particles, shader backgrounds and spinning globes are decoration options, chosen deliberately rather than by default: usually one GPU moment per page, more when the user asks and the frame budget holds, with a static image that looks finished without it. Fake data in a 3D chart or globe is a failed build.
 
-- Frame budget: adapt pixel ratio and particle count down when frames miss, pause on visibilitychange and offscreen, and keep interaction responsive (INP under ~200ms). Blur over a live canvas multiplies cost; material is neutral, solid or glass per subject/user request, neither mandated nor banned, never default filler, with frame-budget, contrast and opaque-fallback checks.
+- Frame budget: adapt pixel ratio and particle count down when frames miss, pause on visibilitychange and offscreen, and keep interaction responsive (INP under ~200ms). Blur over a live canvas multiplies cost; material is neutral, solid or glass per subject/user request, neither mandated nor banned, not unexamined filler, with frame-budget, contrast and opaque-fallback checks.
 
 ## Model budget, low fidelity first (2026-12-23 batch)
 Declare a numeric web budget before shipping a model: file MB and triangle count measured, retopology and about 1K textures as the starting point, multi-angle source images for generated models, logo and texture checked after optimization. Build low fidelity first to validate idea, copy and sections, swap only the model keeping animation; concept image of the scene before generating props, few props, minimal scene weight. Credits adapted: Gustavo Campelo.

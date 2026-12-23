@@ -64,9 +64,9 @@ Use these as starting points, not as a parts bin to empty into the page. Researc
 - How: look at the detail, name why it works in one sentence, then apply that principle to the user's content. Inspiration is the principle, not the screenshot. If you cannot say why it works, do not use it.
 - Watch out: do not rebuild another site's signature piece pixel for pixel. Take the idea, change the form, and keep the page's own identity.
 
-### Real icons, never placeholders
+### Icons: real set by default, emoji by choice
 
-Icons are real vector artwork from a real set, never emoji, never a unicode symbol standing in for an icon, never a gray box, letter-in-a-circle or hand-drawn wobbly path invented on the spot. An emoji in a nav, button or feature card reads as placeholder and renders differently on every platform; it is a failed build on a designed page.
+Icons are usually real vector artwork from a real set. Emoji and unicode symbols are legitimate choices when the user, brand or tone asks for them, with the tradeoff named: they render differently per platform and read casual, so keep them consistent in size and alignment and never let them carry meaning alone without a label. A gray box or letter-in-a-circle pretending to be a finished icon is unfinished work, not a style.
 
 Where to get them, pick one family per page:
 

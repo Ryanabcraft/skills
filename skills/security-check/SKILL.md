@@ -5,6 +5,8 @@ description: Run an authorized security check or penetration test on a web app, 
 
 # Security Check
 
+> **Style is not law.** Every style, material, color, layout, motion, format and workflow preference in this skill is a default with tradeoffs, not a universal ban or mandate. The user's explicit request, the subject and the brand decide, and they override any style preference, anti-pattern list or default below: build what was asked, well. If a requested choice costs accessibility, performance, usability or clarity, name the tradeoff once, mitigate it, and follow the user. Hard stops stay hard only for deception and dark patterns, inaccessible or broken results, invented facts, unsafe or unlawful instructions, and passing off others' work or rights. Quality gates measure how well the chosen direction was executed; they never veto the direction itself. Process, research depth, report format, tooling and sequencing in this skill are likewise proportional defaults: the user or project may choose a lighter or heavier route, and the agent discloses what was skipped instead of pretending it happened.
+
 One strong skill, adapted in own words from the OWASP Top 10:2025, the OWASP Web Security Testing Guide (WSTG) and ASVS, PTES-style pentest skills (HoangNguyen0403/agent-skills-standard `pentest`, alirezarezvani/claude-skills `security-pen-testing`, gonimar/claude-web-studio `pentest`, all MIT), and hard lessons from real client work. Credit stays here. The guidance below is rewritten and merged, not copied.
 
 ## Iron law: authorization or nothing
@@ -72,7 +74,7 @@ A client pays for decisions, not for a dump of tool output. Write for the owner 
 - **Blocked and not tested**: named plainly, with what unblocks each item.
 - **Cleanup**: test accounts and records created, deleted or left, with IDs the owner can remove.
 - No real data, no secret values, no other customers' names anywhere in the report. If evidence would contain them, describe it instead.
-- Do not send the full report for free to prove value. Send the summary and one sample finding, agree price and scope, then deliver the rest. Value first, price after interest, discount requests go back to the person who set the price.
+- Report packaging and pricing are business choices for the owner/contract, not security rules: full report, summary plus sample, value-first or price-first, and discount routing follow the agreement made with the client.
 - Offer the retest: after fixes, re-run the exact proofs and mark each finding fixed, still open, or regressed. A retest is a second deliverable, not a favour buried in the first.
 
 ## Rules that keep you trusted

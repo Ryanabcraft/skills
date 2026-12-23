@@ -5,6 +5,8 @@ description: Make narrated explainer videos: script, storyboard, one analogy, sc
 
 # Explainer Video
 
+> **Style is not law.** Every style, material, color, layout, motion, format and workflow preference in this skill is a default with tradeoffs, not a universal ban or mandate. The user's explicit request, the subject and the brand decide, and they override any style preference, anti-pattern list or default below: build what was asked, well. If a requested choice costs accessibility, performance, usability or clarity, name the tradeoff once, mitigate it, and follow the user. Hard stops stay hard only for deception and dark patterns, inaccessible or broken results, invented facts, unsafe or unlawful instructions, and passing off others' work or rights. Quality gates measure how well the chosen direction was executed; they never veto the direction itself. Process, research depth, report format, tooling and sequencing in this skill are likewise proportional defaults: the user or project may choose a lighter or heavier route, and the agent discloses what was skipped instead of pretending it happened.
+
 Adapted in own words from iart-ai/motion-skills (MIT, https://github.com/iart-ai/motion-skills), merged with this repo's measured motion grammar. Credit the source; never copy a reference's brand, footage or copy.
 
 **Reference research, mandatory, first actions:** before any code, research beautiful reference videos/sites for this subject and format (official subject material plus 2-3 best-in-category when available), watch/view them whole, extract frames/contact sheets, list what is taken and what is not copied, and show that proof to the person. No visible proof means it did not happen; opening only what the user sent does not count. If offline, say so plainly and use archived examples, never claim viewing that did not occur.
@@ -16,10 +18,10 @@ Decide structure before design: hook question, one analogy ridden through the wh
 Write the script, count words, time it: about 150 words per minute spoken, scene duration from its narration line plus hold. Timing chart before code: time, narration line, visual change, caption, sound cue. Facts sourced; invented numbers, testimonials or mechanisms are banned. Repo/product launch variant: every on-screen fact traced to a file or official page, spine picked from real material, directed as one stage not slides.
 
 ## Look: a film, not slides
-One canvas, scenes as rooms, camera travels. Subject fills frame, about six words on screen per beat besides captions, one accent, overlap exit/entrance 200-500ms, holds drift. Slide decks with fade transitions fail this skill.
+One canvas, scenes as rooms, camera travels. Subject fills frame, about six words on screen per beat besides captions, one accent by default, overlap exit/entrance 200-500ms, holds drift. Slide decks with fade transitions fail this skill.
 
 ## Narration and captions
-Voice route per motion-design: ElevenLabs if available and permitted, else very good local model chosen from machine config, asking before download/run; never flat generic AI voiceover, never cloud TTS without permission. Captions synced word by word (see caption-animation), piece reads muted, captions for all spoken words.
+Voice route per motion-design: ElevenLabs if available and permitted, else very good local model chosen from machine config, asking before download/run; avoid flat generic AI voiceover unless the user chooses it, never cloud TTS without permission. Captions synced word by word (see caption-animation), piece reads muted, captions for all spoken words.
 
 ## Scene build
 Deterministic `seek(t)` or frame-driven render, real screenshots/diagrams where the subject is real, diagram reveals progressive node by node, connectors draw toward what they explain. Static frame designed first per scene, then motion.
@@ -44,4 +46,4 @@ Long narrated explainer (45-60s) may carry a numbered chapter HUD with segmented
 - Labeled demo exception to the real-material block: only when the person asks for a demo/mock/concept, or no real material exists yet, invented data/screens may be used if labeled beside the demo itself in readable type (example data, scripted demo, concept), never presented as real product, users, or results, and swapped for real material before publishing as real. Unlabeled invented material still blocks.
 - Near-static under 5% by motion-design's reproducible method (10 fps, grayscale 320px, MAD < 0.35), count/total reported; loudness two-pass loudnorm to -14 LUFS measured on the final file where the piece has audio.
 
-- Illustration quality gate: one illustration style system per piece, subject-specific, checked at final size. Generic blob/corporate-flat illustration, mixed styles, broken anatomy/hands, or AI mush at final size fails. If illustration cannot meet the reference bar, use real photo, type, or a clean diagram instead; a weak illustration is worse than none.
+- Illustration quality gate: one illustration style system per piece, subject-specific, checked at final size. Blob/corporate-flat illustration is a valid style when chosen deliberately and executed cleanly; mixed styles without intent, broken anatomy/hands, or AI mush at final size fails. If illustration cannot meet the reference bar, use real photo, type, or a clean diagram instead; a weak illustration is worse than none.

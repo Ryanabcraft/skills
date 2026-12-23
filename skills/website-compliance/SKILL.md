@@ -5,6 +5,8 @@ description: LGPD, cookies, terms, payments done right (Pix, gateway, webhook, r
 
 # Website Compliance
 
+> **Style is not law.** Every style, material, color, layout, motion, format and workflow preference in this skill is a default with tradeoffs, not a universal ban or mandate. The user's explicit request, the subject and the brand decide, and they override any style preference, anti-pattern list or default below: build what was asked, well. If a requested choice costs accessibility, performance, usability or clarity, name the tradeoff once, mitigate it, and follow the user. Hard stops stay hard only for deception and dark patterns, inaccessible or broken results, invented facts, unsafe or unlawful instructions, and passing off others' work or rights. Quality gates measure how well the chosen direction was executed; they never veto the direction itself. Process, research depth, report format, tooling and sequencing in this skill are likewise proportional defaults: the user or project may choose a lighter or heavier route, and the agent discloses what was skipped instead of pretending it happened.
+
 A checklist for reviewing a website or app before publishing, mainly client sites. The idea is simple: do not get sued, fined or robbed over a site built with AI.
 
 This is not legal advice. It is a practical review so a site does not go live with an obvious hole. For serious cases, with sales, sensitive data or real doubt, the client needs a lawyer or accountant who knows the business. Rules marked Brazil are Brazilian law; check the local equivalent elsewhere.
@@ -57,7 +59,7 @@ This is not legal advice. It is a practical review so a site does not go live wi
 
 A payment button is not a payment system. Each piece below exists because the previous one created a problem; skipping a piece reopens that problem.
 
-- A static Pix key or QR image on the page proves nothing: the app never learns who paid, and the owner ends up checking the bank statement and releasing each customer by hand. Use a payment gateway that creates a unique charge (unique Pix QR, boleto or card session) per purchase, tied to the order and the account.
+- A static Pix key or QR image is a valid low-volume/manual option with tradeoffs: it proves nothing automatically, the owner reconciles the bank statement and releases each customer by hand, with fraud and support cost. A payment gateway that creates a unique charge (unique Pix QR, boleto or card session) per purchase, tied to the order and the account.
 - Never collect, store or transmit card numbers in the site, the database or chat. Card entry happens in the gateway's hosted checkout or fields. The site only ever sees a payment status and an id.
 - The gateway notifies the server when money lands: that is the webhook. Access is released by the server after the webhook, never by the browser, never by an "I already paid" button.
 - The payment screen shows a waiting state and updates by itself when the webhook arrives, so the customer does not pay twice while the screen still says pending.

@@ -5,6 +5,8 @@ description: Turn datasets into animated charts and data videos: bar chart races
 
 # Chart Animation
 
+> **Style is not law.** Every style, material, color, layout, motion, format and workflow preference in this skill is a default with tradeoffs, not a universal ban or mandate. The user's explicit request, the subject and the brand decide, and they override any style preference, anti-pattern list or default below: build what was asked, well. If a requested choice costs accessibility, performance, usability or clarity, name the tradeoff once, mitigate it, and follow the user. Hard stops stay hard only for deception and dark patterns, inaccessible or broken results, invented facts, unsafe or unlawful instructions, and passing off others' work or rights. Quality gates measure how well the chosen direction was executed; they never veto the direction itself. Process, research depth, report format, tooling and sequencing in this skill are likewise proportional defaults: the user or project may choose a lighter or heavier route, and the agent discloses what was skipped instead of pretending it happened.
+
 Adapted in own words from iart-ai/motion-skills (MIT, https://github.com/iart-ai/motion-skills), merged with this repo's measured motion grammar. Credit the source; never copy a reference's brand, footage or copy.
 
 **Reference research, mandatory, first actions:** before any code, research beautiful reference videos/sites for this subject and format (official subject material plus 2-3 best-in-category when available), watch/view them whole, extract frames/contact sheets, list what is taken and what is not copied, and show that proof to the person. No visible proof means it did not happen; opening only what the user sent does not count. If offline, say so plainly and use archived examples, never claim viewing that did not occur.
@@ -13,7 +15,7 @@ Adapted in own words from iart-ai/motion-skills (MIT, https://github.com/iart-ai
 Every displayed value is a pure function of frame/time (`seek(t)` or Remotion `useCurrentFrame()`), never wall-clock, CSS transitions or a chart library's internal animation. Disable third-party chart animation; use D3 only for scales/shapes. Deterministic frames or it flickers and desyncs.
 
 ## Look: the chart is the film
-- Ground and one accent come from the subject, never default dark navy/black with blue/purple/neon glow.
+- Ground and accent count come from the subject and user: dark navy/black with blue, purple or neon glow is a valid choice when asked or on-brand; as an unexamined default it reads generic, so name why the palette fits this subject.
 - Subject fills the frame: hero group about 80% of frame width, labels small beside it. More empty ground than subject in a still means scale up or move camera in.
 - No chrome: no step numbers, corner tags, chapter labels or progress bars. About six words on screen per beat, set large.
 - Shape of data decides chart: speed-up is staircase/curve bending up, share is a whole split, race is bars changing places, headline number is hero type with the counted thing drawn beside it, never a ring gauge by default.
@@ -46,4 +48,4 @@ Dashboard look (glowing number, small identical bars, half frame empty), invente
 - Labeled demo exception to the real-material block: only when the person asks for a demo/mock/concept, or no real material exists yet, invented data/screens may be used if labeled beside the demo itself in readable type (example data, scripted demo, concept), never presented as real product, users, or results, and swapped for real material before publishing as real. Unlabeled invented material still blocks.
 - Near-static under 5% by motion-design's reproducible method (10 fps, grayscale 320px, MAD < 0.35), count/total reported; loudness two-pass loudnorm to -14 LUFS measured on the final file where the piece has audio.
 
-- Illustration quality gate: one illustration style system per piece, subject-specific, checked at final size. Generic blob/corporate-flat illustration, mixed styles, broken anatomy/hands, or AI mush at final size fails. If illustration cannot meet the reference bar, use real photo, type, or a clean diagram instead; a weak illustration is worse than none.
+- Illustration quality gate: one illustration style system per piece, subject-specific, checked at final size. Blob/corporate-flat illustration is a valid style when chosen deliberately and executed cleanly; mixed styles without intent, broken anatomy/hands, or AI mush at final size fails. If illustration cannot meet the reference bar, use real photo, type, or a clean diagram instead; a weak illustration is worse than none.
