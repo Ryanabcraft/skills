@@ -1,6 +1,6 @@
 ---
 name: webgl-animation
-description: Build shader, Three.js and particle animation for the web with mobile performance limits. Use for a GLSL background, 3D scene, particles or GPU effect.
+description: Build shader, Three.js and particle animation for the web with mobile performance limits. Use for a GLSL background, 3D scene, particles or GPU effect. Auto-trigger PT/EN: WebGL, shader, Three.js, partículas, 3D.
 ---
 
 # WebGL Animation
