@@ -1,6 +1,6 @@
 ---
 name: video-editing
-description: Edit real talking footage transcript-first: cut silences and mistakes with a reviewable cut list, retime captions, validate music beats, preflight export. Use for editing recorded video, not code-rendered motion.
+description: Edit real talking footage transcript-first: cut silences and mistakes with a reviewable cut list, retime captions, validate music beats, preflight export. Use for editing recorded video, not code-rendered motion. Auto-trigger PT/EN: editar vídeo, cortar silêncio, footage, edição.
 ---
 # Video Editing
 
