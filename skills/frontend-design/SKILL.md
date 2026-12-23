@@ -31,7 +31,7 @@ Yes, this belongs in the skill: quality is judged against the best real work in 
 
 - List, before coding, what is taken from each researched reference and what is deliberately not copied: layout rhythm, type scale, color discipline, media treatment, motion restraint, interaction patterns. Principles only, never a reference site's brand, mascot, artwork, photos, screenshots or copy.
 - If research tools are offline or a reference cannot be opened, say so plainly, use this skill's archived reference library, and never claim a site was viewed when only a description or search snippet was read.
-- Final QA compares the built page side by side with the researched reference principles and names the gaps; a gap is fixed and retested. Skipping subject reference research or viewing, or building from memory of a reference, means the build is not done, however clean the code.
+- Final QA compares the built page side by side with the researched reference principles and names the gaps; a gap is fixed and retested. Skipping subject reference research or viewing, or building from memory of a reference, means the build is not done, however clean the code. Proof, not promises: before coding, show the person the research log with each reference link and its screenshots/contact sheet and the principles taken; no visible proof means it did not happen.
 
 - Brainstorm a short design plan first. Name 4 to 6 palette colors, one or two typefaces with clear roles, a layout concept and the principles that make the page unique.
 
