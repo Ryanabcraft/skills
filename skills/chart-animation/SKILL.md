@@ -1,6 +1,6 @@
 ---
 name: chart-animation
-description: Turn datasets into animated charts and data videos: bar chart races, line reveals, counters, rankings over time, template by data batch renders. Use when numbers are the subject of a video.
+description: Turn datasets into animated charts and data videos: bar chart races, line reveals, counters, rankings over time, template by data batch renders. Use when numbers are the subject of a video. Auto-trigger PT/EN: gráfico animado, ranking, corrida de barras, chart, data video.
 ---
 
 # Chart Animation
