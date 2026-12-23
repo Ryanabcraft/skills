@@ -29,3 +29,6 @@ Stills inside each scene hold inspected: narration line, caption and visual agre
 
 ## Bans
 Text walls, reading the slide aloud, analogy switched mid-piece, stock footage filler, music fighting voice.
+
+## Word-timestamp editing (2026-12-23 batch)
+Real footage is edited from word-level transcript timestamps: cuts on phrase boundaries, animation synced to the spoken word, captions retimed after every cut. Credits adapted: Oswald Frame, Nate Herk herk-edit-kit.
