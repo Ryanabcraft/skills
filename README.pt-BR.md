@@ -60,3 +60,5 @@ npx -y skills@latest add Ryanabcraft/skills -g --skill '*' -y
 - [explainer-video](skills/explainer-video/SKILL.md): explainer narrado, uma analogia, roteiro e legenda sincronizados.
 - [lower-thirds](skills/lower-thirds/SKILL.md): overlay transparente de transmissão, WebM com alpha e ProRes 4444.
 - [caption-animation](skills/caption-animation/SKILL.md): legenda palavra a palavra, destaque karaokê, área segura, queimada ou sidecar.
+- [video-editing](skills/video-editing/SKILL.md): editar vídeo real de pessoa falando pela transcrição, lista de cortes revisável, legenda retimada, gates de beat e loudness.
+- [social-ad-design](skills/social-ad-design/SKILL.md): criativo estático de campanha, conceitos numa frase, dominante na miniatura, teste de dois segundos, recompor por formato.
