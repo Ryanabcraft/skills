@@ -27,7 +27,7 @@ old one unless it still governs part of the work.
 | UX, usabilidade, checkout, formulário, onboarding, acessibilidade, usuário travado | `ux-design` |
 | grill-me, me pergunta, stress-test, plano vago, antes de construir | `grill-me` (then build skill) |
 | planejar, migração, compra grande, decisão aberta | `planning` |
-| vídeo motion, motion graphics, showreel, animação de logo, clip | `motion-design` |
+| vídeo motion, montion, motion graphics, showreel, animação de logo, clip | `motion-design` |
 | demo do produto/site/app, vídeo de lançamento com screenshots | `product-demo-video` |
 | vídeo explicativo, como funciona, narrado, educacional | `explainer-video` |
 | editar vídeo gravado, cortar silêncio, footage | `video-editing` |
