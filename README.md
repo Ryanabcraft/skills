@@ -52,6 +52,7 @@ npx -y skills@latest add Ryanabcraft/skills -g --skill '*' -y
 - [security-check](skills/security-check/SKILL.md): authorized pentest and report: scope first, fake data only, no leaking real data, proof for every finding.
 - [ship-it](skills/ship-it/SKILL.md): publish and prove it is live: version bump, deploy, cache-aware verification, rollback plan.
 - [research](skills/research/SKILL.md): verified sources, checked numbers, exact dates, honest gaps, citations the reader can check.
+- [app-idea-mining](skills/app-idea-mining/SKILL.md): mine app/SaaS ideas from real public pain: launch showcases, complaint sites, search trends and communities, clustered and scored on evidence, with a cheap validation test before building.
 - [code-review](skills/code-review/SKILL.md): review for real bugs first, findings by severity with file and line, no style nitpick flood.
 - [planning](skills/planning/SKILL.md): grill the plan before building: design tree, frontier questions, recommended answer each.
 - [motion-design](skills/motion-design/SKILL.md): code-rendered motion graphics in the viral Opus 5.5 style: one HTML file, seek(t) as a pure function of time, closed-form springs, beat grid, one-shape UI morphs, fluid overlapping choreography with measured numeric defaults from a 19-video reference corpus in examples/motion-design/, kinetic type at speaking pace, camera travelling between UI rooms, subframe motion blur, headless-browser frame capture, FFmpeg MP4 encode, and contact-sheet critique.
