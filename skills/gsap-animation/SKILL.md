@@ -9,7 +9,7 @@ Adapted in own words from the official GSAP skills at https://github.com/greenso
 
 ## When to use
 
-**Reference research, mandatory:** Before animating, research beautiful reference sites/animations for this subject and surface: the subject's official site plus 2-3 best-in-category examples when available; view them visually, list the motion principles taken and what is not copied, and follow this skill. Generic template/AI-gallery demos do not set the bar. If offline, say so and use archived examples. Never copy brand, artwork or code wholesale. Final QA compares side by side and names gaps; skipping reachable references means the animation is not done.
+**Reference research, mandatory:** Before animating, research beautiful reference sites/animations for this subject and surface: the subject's official site plus 2-3 best-in-category examples when available; view them visually, list the motion principles taken and what is not copied, and follow this skill. Generic template/AI-gallery demos do not set the bar. If offline, say so and use archived examples. Never copy brand, artwork or code wholesale. Final QA compares side by side and names gaps; skipping reachable references means the animation is not done. Proof, not promises: show the person the references consulted, with links, before the main work; no visible proof means it did not happen, and opening only what the user sent does not count.
 
 - Use GSAP when animation needs sequencing, pause, reverse, seek, scroll control or dynamic values. CSS alone fits a simple transition.
 
