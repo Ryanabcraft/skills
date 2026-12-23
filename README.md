@@ -65,3 +65,7 @@ npx -y skills@latest add Ryanabcraft/skills -g --skill '*' -y
 - [caption-animation](skills/caption-animation/SKILL.md): word-by-word captions, karaoke highlight, safe areas, burn-in or sidecar.
 - [video-editing](skills/video-editing/SKILL.md): edit real talking footage transcript-first, reviewable cut list, retimed captions, beat and loudness gates.
 - [social-ad-design](skills/social-ad-design/SKILL.md): static campaign creative, one-sentence concepts, thumbnail dominance, two-second test, recompose per format.
+
+## Auto-loading
+
+Skills auto-detect: each `description` carries PT/EN trigger words, so agents with native skills support load only the matching skill per task. [ROUTER.md](ROUTER.md) is the lean always-on map (site → frontend-design, motion → motion-design, bug → debugging, vague plan → grill-me); point your agent global instructions (`AGENTS.md`/`CLAUDE.md`/`GEMINI.md`) at it. Never load all skills every session.
