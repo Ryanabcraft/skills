@@ -19,7 +19,17 @@ Design for the device in the person's hand first, then let the layout grow. A pa
 ### Fluid type and spacing
 
 - Scale type and spacing with `clamp()`, so sizes grow smoothly instead of jumping at breakpoints. Example: `font-size: clamp(1.75rem, 1.2rem + 2.5vw, 3rem)` for a display heading, `padding: clamp(1rem, 4vw, 3rem)` for section padding.
-- Set a floor and a ceiling on every fluid size. Body text never goes below 16px on mobile, which also stops iOS from zooming into form fields. Display type stops growing before it eats the whole desktop screen.
+- Set a floor and a ceiling on every fluid size. Body text never goes below 16px on mobile, which also stops iOS from zooming into form fields. Routine display type stops growing before it eats the whole desktop screen; the giant-type hero below is the deliberate exception, not the default heading size.
+
+### Giant typography hero (recipe)
+
+Use when the subject earns one huge word, name or number as the image itself (brand, portfolio, event, product launch, stat-led story). One giant element per screen, never repeated section after section.
+
+- Scale: `font-size: clamp(3.5rem, 14vw, 11rem)` for a short word/name, `clamp(4rem, 18vw, 14rem)` for a hero number; line-height 0.9-1.0, letter-spacing -0.03em to -0.02em, weight contrast against a small mono/eyebrow label and one short paragraph. Long words shrink by character count (`clamp` with smaller vw) so nothing clips at 360px; test the longest real word, not a placeholder.
+- Word as image: the giant word may bleed off one edge, sit behind/over real material (photo, product, screenshot) with contrast checked, or fill with the subject's real image clipped to the glyphs (`background-clip: text` with a real photo, solid-color fallback). Number as hero: real metric only, unit and source beside it, counts up fluidly on entry.
+- Composition: giant type plus at most one supporting line and one action in the first screen; the rest of the page returns to normal scale so the giant moment stays rare. Alignment still on the shared grid: bleed is deliberate and balanced, never an orphan offset.
+- Motion: letters/words rise with stagger 30-60ms, blur 8-12px to 0, spring settle; on scroll it may scale down or hand off to the nav wordmark (shared-element feel). Reduced motion: static, fully legible.
+- Failures: giant type with invented claim, clipped descenders, contrast lost over busy photo, same giant name repeated every section, hero so big the action falls below the fold on a 360px phone.
 - Keep line length readable at every size, roughly 45 to 75 characters. A paragraph that is fine on desktop and runs edge to edge on a wide monitor needs a `max-width`, not a smaller font.
 - Use relative units, `rem` for type and spacing, so the page respects the font size the person set in their system.
 
