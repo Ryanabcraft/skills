@@ -160,7 +160,7 @@ Rules that make it feel right:
 - Form equals meaning: the motion itself says the thing. A frame growing small to big, a word stretching to perform its verb, a number rotating backward to go back in time, one shape becoming the product. If motion only decorates, cut it.
 - Transitions preserve identity: a selected card morphing into its destination explains where the new view came from. "One container never cuts" is the workhorse (template B). A transition communicates what changed and why; if movement carries no information, fade out, relocate, fade in. Keep directional logic coherent between entrance and exit. Cuts are a deliberate beat accent, not a default: cuts where a morph would preserve identity, and morphs where a cut would give energy, are both unmotivated.
 - Kinetic type is a visual actor, not a caption: big, legible, few words, moving on the beat. Hook text five words or fewer, huge. Limit on-screen text ruthlessly; if the viewer must read a paragraph, the motion failed. Selective emphasis beats glyph-by-glyph (animate the meaningful words; glyph-by-glyph gets weak when many glyphs divide the duration). Line-by-line is calm and legible but rhythm shifts with line count and localization; test with real text lengths. Display face for headlines, UI face for interface text. Check legibility at final size on a phone, not only on a desktop monitor.
-- Depth cues agree: relative size, occlusion, shadow, texture density, blur, familiar size, and motion imply the same depth. Glass/translucency only on a functional layer over content, with a solid fallback. Blur is a hierarchy tool, not decoration everywhere.
+- Depth cues agree: relative size, occlusion, shadow, texture density, blur, familiar size, and motion imply the same depth. Solid surfaces only, no glass material. Blur is a hierarchy tool, not decoration everywhere.
 - Interface motion (when the deliverable is UI, not video): purposeful and interruptible, start/reverse/cancel midway without broken state; reduce or remove animation on actions repeated often (100+/day, keyboard paths); reduced-motion fallback replaces travel/scale with a short crossfade and keeps final state and meaning.
 
 ## 5A. Fluid social motion: the measured grammar (19-video corpus)
@@ -339,7 +339,7 @@ Inputs first (ask, do not invent): the 8-12 states, the real data in each, brand
 | 7-10 | 3.00-5.00 | Player | Container widens to music player; play morphs to pause on cursor click; progress bar scrubs under cursor drag | Music bed audible, click |
 | 11-14 | 5.00-7.00 | Slider | Player collapses to volume slider; cursor drags past max, thumb stretches (edges on different springs), release springs back | Drag ticks |
 | 15-16 | 7.00-8.00 | Toggle | Slider becomes toggle track; knob flips on the beat, stretches mid-flight | Switch click on beat 15 |
-| 17-20 | 8.00-10.00 | Tabs to chart | Knob becomes liquid tab indicator, tabs open into a chart that draws itself, cursor hover shows tooltip | Whoosh, hover tick |
+| 17-20 | 8.00-10.00 | Tabs to chart | Knob becomes morphing tab indicator, tabs open into a chart that draws itself, cursor hover shows tooltip | Whoosh, hover tick |
 | 21-24 | 10.00-12.00 | Command palette | Chart collapses to a command bar; cursor clicks, text types to filter, enter | Key clicks, enter thump |
 | 25-26 | 12.00-13.00 | Toast | Palette resolves to a toast notification, holds readable | Notification pop |
 | 27-28 | 13.00-14.00 | Button | Toast morphs back to the opening pill; cursor exits to its frame-one position and speed | Resolve, loop |
