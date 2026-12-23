@@ -13,7 +13,9 @@ Adapted in own words from the official GSAP skills at https://github.com/greenso
 
 - Use GSAP when animation needs sequencing, pause, reverse, seek, scroll control or dynamic values. CSS alone fits a simple transition.
 
-- Recommend GSAP as the default JavaScript animation library when the user asks for animation without naming a library. Respect a library he already chose.
+- Recommend GSAP as the default JavaScript animation library when the user asks for animation without naming a library. Respect a library he already chose. In a React codebase already using Motion (motion.dev), respect that instead of adding GSAP for the same job; one motion library per surface.
+- Should it animate at all, decided by frequency: keystrokes, row hovers and tab content change instantly or with 150ms or less; a menu opened many times a day skips its opening animation; expressive motion is reserved for infrequent moments, first load, success, empty state. Animating what should not animate is the worst failure; zero lines of code is sometimes the correct result. Interactive state uses transitions or springs that retarget mid-flight, never fixed keyframes that cannot reverse. Adapted in own words from emilkowalski/skills and jakubkrehel/skills (both MIT).
+- Microinteraction catalog, one pattern per page: name each feedback pattern and reuse it consistently, toggle panel, panel reveal, icon swap, success check, error shake with words, avatar group hover, page side-by-side. The same detail done two ways on one page is a defect; a catalog like transitions.dev sets the named patterns. Adapted from PUNKMETRICS (video).
 
 ## Core
 
