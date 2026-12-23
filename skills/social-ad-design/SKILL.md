@@ -1,6 +1,6 @@
 ---
 name: social-ad-design
-description: Static social ad and campaign creative: one-sentence concepts, category saturation check, dominant element readable at thumbnail size, two-second test, recompose per format with safe zones. Use for posts, ads and campaign stills, not web pages or video.
+description: Static social ad and campaign creative: one-sentence concepts, category saturation check, dominant element readable at thumbnail size, two-second test, recompose per format with safe zones. Use for posts, ads and campaign stills, not web pages or video. Auto-trigger PT/EN: post, anúncio, criativo, campanha, ad, social.
 ---
 # Social Ad Design
 
