@@ -9,7 +9,7 @@ One strong skill, adapted in own words from mattpocock/skills code-review (MIT),
 
 ## Iron law
 
-**Reference research, mandatory:** Before reviewing, research the best real references for this subject: the project's own standards/docs and 2-3 strong examples of the same kind of change or review when available; read them, list what standard is taken and what is not copied, and judge against that bar. If offline, say so and use the repo's own conventions as the archived fallback. Never copy protected code or review text wholesale. Final QA compares findings against those references; skipping this when references are reachable means the review is not done.
+**Reference research, mandatory:** Before reviewing, research the best real references for this subject: the project's own standards/docs and 2-3 strong examples of the same kind of change or review when available; read them, list what standard is taken and what is not copied, and judge against that bar. If offline, say so and use the repo's own conventions as the archived fallback. Never copy protected code or review text wholesale. Final QA compares findings against those references; skipping this when references are reachable means the review is not done. Proof, not promises: show the person the references consulted, with links, before the main work; no visible proof means it did not happen, and opening only what the user sent does not count.
 
 A finding is a claim about behaviour. Every finding needs evidence: the exact file and line, the input or state that triggers it, and the wrong result. If you cannot state the trigger, it is a hunch, not a finding. Label it as a question or drop it.
 
