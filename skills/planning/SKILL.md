@@ -9,7 +9,7 @@ Adapted in own words from mattpocock/skills grill-me and grilling (MIT, Copyrigh
 
 ## The point
 
-**Reference research, mandatory:** Before planning, research the best real references for this subject: official docs and 2-3 strong examples of the same kind of project/plan when available; read them, list what structure or risks are taken and what does not apply, and plan against that bar. If offline, say so and state assumptions as the fallback. Never copy protected plans or text wholesale. Final QA compares the plan against those references; skipping reachable references means the plan is not done.
+**Reference research, mandatory:** Before planning, research the best real references for this subject: official docs and 2-3 strong examples of the same kind of project/plan when available; read them, list what structure or risks are taken and what does not apply, and plan against that bar. If offline, say so and state assumptions as the fallback. Never copy protected plans or text wholesale. Final QA compares the plan against those references; skipping reachable references means the plan is not done. Proof, not promises: show the person the references consulted, with links, before the main work; no visible proof means it did not happen, and opening only what the user sent does not count.
 
 Most bad builds are decided badly, not coded badly. Planning means exposing every decision the work depends on, settling each one with the user, and only then acting. A plan the user never confirmed is a guess with headings.
 
