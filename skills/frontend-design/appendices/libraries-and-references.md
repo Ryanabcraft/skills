@@ -104,6 +104,56 @@ Rules that keep icons looking designed:
 - Meaning: familiar symbol for familiar actions (search, close, back, share, trash), label beside the icon when the meaning is not universal, `aria-label` on icon-only buttons, decorative icons `aria-hidden`. If no icon in the set says it clearly, use text instead of a vague glyph.
 - Animated icons (Animate UI above) are the exception for two or three action moments, same family discipline, still final state.
 
+
+### Motion, primitives, type and color stack (checked 2026-12-23, recheck licenses/versions)
+
+Style is not law: pick by job and budget, one motion engine per surface by default. Ladder cheapest first: modern CSS, WAAPI/View Transitions, AutoAnimate, anime.js v4 or a motion pack, GSAP+Lenis for scroll choreography. Every kilobyte pays rent on a weak phone; checkout/conversion adds near zero. All routes below are no-login: npm/GitHub/docs public. Record package, version and license in project notes; keep notices.
+
+| Tool | Use when | Install | License |
+|---|---|---|---|
+| GSAP + all plugins | Scroll story, pinned/scrub, SplitText headline, Flip layout, Draggable, DrawSVG/MorphSVG logo/icon, timeline | `npm i gsap` (+ `@gsap/react` in React), import `gsap/ScrollTrigger`, `gsap/SplitText`, `gsap/Flip`, `gsap/Draggable`, `gsap/DrawSVGPlugin`, `gsap/MorphSVGPlugin`; `gsap.registerPlugin(...)` always | Free incl. commercial since 3.13 (2025), standard GSAP license, not MIT; no key/private registry. Restriction: no competing no-code visual animation tool. Recheck gsap.com |
+| Lenis | Award-style smooth scroll feeding ScrollTrigger/parallax/WebGL | `npm i lenis`, `import Lenis from 'lenis'`, `import 'lenis/dist/lenis.css'` | MIT, keep notice |
+| Modern CSS | Tooltip/menu position, enter/exit, stagger, page morph with zero JS weight | Native, `@supports` gated | Platform |
+| Base UI | Accessible unstyled React primitives: dialog, menu, popover, select, tabs, tooltip; shadcn base choice | `npm i @base-ui/react` | MIT, keep notice |
+| Fontsource variable | Self-hosted variable font, weight/width axis animated | `npm i @fontsource-variable/<family>` | Per font, mostly OFL 1.1; check family, keep license |
+| OKLCH + color-mix | Palette from one brand color, dark/light tokens | Native CSS | Platform |
+| AutoAnimate | List/grid add/remove/move animates itself, one line | `npm i @formkit/auto-animate` | MIT, keep notice |
+| anime.js v4 (optional) | Light vanilla timelines/SVG when GSAP is overkill | `npm i animejs`, named ESM imports `animate, createTimeline, stagger, onScroll, svg` | MIT, keep notice |
+
+**GSAP recipes.** SplitText: split lines/words/chars only on the hero headline, mask reveal, stagger 20-45ms, revert on resize/after, keep accessible name (aria-label on container, split parts aria-hidden). Flip: capture state before layout change, change DOM, `Flip.from(state,{duration:.45,ease:'power3.inOut',absolute:true})` for filter/grid reorder and card-to-detail; keyboard focus follows the moved item. Draggable: pill/sheet/card drag with bounds, inertia only where momentum is real, touch alternative buttons always. DrawSVG: logo/route/check draws once, final state visible without JS. MorphSVG: icon/logo/state morph, same viewBox, reduced motion swaps instantly. ScrollTrigger: pin only inside the budgeted Apple story (core recipe), scrub 1:1, `invalidateOnRefresh`, refresh after fonts/images load, kill on unmount. Performance: transform/opacity only, `will-change` on the moving few, no layout thrash in onUpdate, test 360px throttled. Reduced motion: `gsap.matchMedia()` branch sets end states, no pin/scrub/split travel.
+
+**Lenis + ScrollTrigger (exact sync, partial setup judders).**
+```js
+const lenis = new Lenis({ autoRaf: false });
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add((time) => lenis.raf(time * 1000));
+gsap.ticker.lagSmoothing(0);
+```
+Native scroll stays: sticky, anchors, keyboard and find-in-page keep working. Rules: never smooth-touch hijack by default on product/checkout; `data-lenis-prevent` on modals/nested scrollers; stop Lenis when a modal/sheet opens, restart on close; anchor links use `lenis.scrollTo(target)` with focus moved; reduced motion or weak phone: do not init Lenis at all, native scroll is the fallback. No CSS scroll-snap with Lenis (use lenis/snap only if snap is the design). Safari/low-power frame caps: keep effects transform-only.
+
+**Modern CSS recipes, always `@supports` + visible fallback.**
+- Anchor positioning: trigger `anchor-name:--t`; popover/tooltip `position:fixed; position-anchor:--t; position-area:top center; position-try-fallbacks:flip-block,flip-inline`. Fallback: centered/static popover that still opens, never top-left pinned. Replaces Floating UI for simple cases; collision-heavy menus keep Base UI/Floating logic.
+- `@starting-style` + `transition-behavior:allow-discrete`: dialog/popover/toast enter from `display:none` (opacity, translateY 8-12px, scale .96) and exit the same path; fallback is instant show/hide, content never trapped invisible.
+- `sibling-index()` stagger: `transition-delay:calc(sibling-index()*40ms)` capped by design (long lists: delay only first screenful via nth-child limit); fallback `--i` inline custom property or no delay.
+- Cross-document View Transitions (MPA): `@view-transition{navigation:auto}` on both pages, shared `view-transition-name` on hero/card image only, unique per page; unsupported browser navigates normally. Same-document SPA: `document.startViewTransition` guarded, reduced motion = plain swap.
+- Scroll-driven: `animation-timeline:view()/scroll()` inside `@supports`, content visible by default before the animation applies; load-bearing story keeps GSAP fallback.
+
+**Base UI routing.** New React product surface: shadcn components on Base UI primitives (check current shadcn base choice at init; existing Radix project stays Radix, do not migrate for fashion). Style parts with page tokens, keep focus trap/Escape/aria from the primitive, never rebuild dialog/menu/select behavior by hand. Non-React: native dialog/popover + anchor positioning first.
+
+**Fontsource variable recipe.** One display + one text family max by default, subset/latin-ext for Portuguese accents, `font-display:swap`, preload only the hero weight. Animate `font-variation-settings:'wght'` on hover/scroll for the hero word only; layout shift guard: reserve line box, test longest word at 360px. Static weights when variable file is heavier than the 2 weights actually used. Never hotlink a font CDN that can vanish when self-hosting is one install.
+
+**OKLCH palette recipe.** One brand seed -> tokens by lightness steps, chroma rationed:
+```css
+:root{--brand:oklch(62% .17 255);--bg:oklch(98% .01 255);--ink:oklch(22% .03 255);
+--brand-soft:color-mix(in oklch,var(--brand) 14%,var(--bg));--line:color-mix(in oklch,var(--ink) 14%,transparent)}
+@media (prefers-color-scheme:dark){:root{--bg:oklch(16% .02 255);--ink:oklch(94% .01 255)}}
+```
+Verify contrast numerically (text 4.5:1, large 3:1) in both themes; OKLCH lightness is perceptual, not a contrast guarantee. Fallback hex before oklch for ancient browsers only if analytics demand it.
+
+**AutoAnimate recipe.** `autoAnimate(listEl,{duration:220,easing:'ease-out'})` for filter results, cart lines, toasts stack, accordion siblings. One parent per list, disable under reduced motion, never on huge virtualized lists. It animates layout: cap item count/size, test weak phone.
+
+**anime.js v4 (optional, not both engines).** Vanilla/no-framework page needing timeline/stagger/SVG draw where GSAP bundle is not justified: named ESM imports only (v3 global `anime` code does not run), `onScroll` for reveal, scope cleanup on unmount. If GSAP is already in, anime.js stays out; two engines on one surface is weight and timing drift.
+
 ### Workflow with these libraries
 
 - Start from the brief and the page plan, then search. Searching first turns the page into a pile of other people's demos.
