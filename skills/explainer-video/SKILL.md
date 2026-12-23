@@ -1,6 +1,6 @@
 ---
 name: explainer-video
-description: Make narrated explainer videos: script, storyboard, one analogy, scene build, narration and caption sync. Use for how-it-works, educational and product explanation films.
+description: Make narrated explainer videos: script, storyboard, one analogy, scene build, narration and caption sync. Use for how-it-works, educational and product explanation films. Auto-trigger PT/EN: vídeo explicativo, como funciona, narrado, explainer.
 ---
 
 # Explainer Video
