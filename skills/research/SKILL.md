@@ -9,7 +9,7 @@ One strong skill, adapted in own words from public deep-research agent skills: l
 
 ## Iron law
 
-**Reference research, mandatory:** Reference research is the job: according to the subject, find the best primary/official sources plus 2-3 strong independent references when available; read/view them directly, list what is taken and what is not relied on, and follow this skill. Search snippets and generic summaries never set the bar. If a source cannot be opened, say so plainly and never claim it was read. Final QA compares claims side by side with the references; skipping reachable primary references means the research is not done.
+**Reference research, mandatory:** Reference research is the job: according to the subject, find the best primary/official sources plus 2-3 strong independent references when available; read/view them directly, list what is taken and what is not relied on, and follow this skill. Search snippets and generic summaries never set the bar. If a source cannot be opened, say so plainly and never claim it was read. Final QA compares claims side by side with the references; skipping reachable primary references means the research is not done. Proof, not promises: show the person the references consulted, with links, before the main work; no visible proof means it did not happen, and opening only what the user sent does not count.
 
 No claim without a source you actually opened. A search snippet is a lead, not evidence. A number you cannot point to on a page does not go in the answer, however plausible it sounds. Invented precision is worse than an honest gap.
 
