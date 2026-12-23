@@ -54,3 +54,9 @@ npx -y skills@latest add Ryanabcraft/skills -g --skill '*' -y
 - [code-review](skills/code-review/SKILL.md): revisar achando bug de verdade primeiro, achado por gravidade com arquivo e linha, sem enxurrada de estilo.
 - [planning](skills/planning/SKILL.md): interrogar o plano antes de construir: árvore de decisão, pergunta da fronteira, resposta recomendada em cada uma.
 - [motion-design](skills/motion-design/SKILL.md): motion graphics renderizado em código, no estilo viral do Opus 5.5: um arquivo HTML, seek(t) como função pura do tempo, springs fechados, grade de beats, morph de UI com uma forma só, coreografia fluida sobreposta com números medidos de um corpus de referência de 19 vídeos em examples/motion-design/, tipografia cinética no ritmo da fala, câmera viajando entre telas de UI, motion blur por subframes, captura de frames em navegador headless, MP4 com FFmpeg e crítica por contact sheet.
+- [chart-animation](skills/chart-animation/SKILL.md): dados virando gráfico animado, corrida de barras, contadores e rankings, valor como função pura do frame.
+- [kinetic-typography](skills/kinetic-typography/SKILL.md): texto como herói, reveal por máscara, stagger de palavras, peso de fonte variável.
+- [product-demo-video](skills/product-demo-video/SKILL.md): screenshot real virando vídeo demo, cursor ator, zoom na região, legenda por feature.
+- [explainer-video](skills/explainer-video/SKILL.md): explainer narrado, uma analogia, roteiro e legenda sincronizados.
+- [lower-thirds](skills/lower-thirds/SKILL.md): overlay transparente de transmissão, WebM com alpha e ProRes 4444.
+- [caption-animation](skills/caption-animation/SKILL.md): legenda palavra a palavra, destaque karaokê, área segura, queimada ou sidecar.
