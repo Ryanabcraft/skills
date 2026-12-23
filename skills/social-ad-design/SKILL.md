@@ -11,3 +11,5 @@ Brief, insight, then 6-10 concepts from different idea engines, each in one sent
 
 ## Design gates
 One dominant element readable at 200px, hierarchy in one glance, real product/photo honesty, no invented price or claim. Mandatory two-second test by a fresh eye on the thumbnail only. Recompose per format (1080x1080, 1080x1350, 1080x1920, 1920x1080), never mere resize; Stories keep lower 35% clear. Contrast, overlap, crop, safe zone and type size checked. At most three correction loops, then change the idea, not the polish. Credits adapted: Devilkil social-media-ad-design-skill (MIT). Never vendor ad databases or scraped references.
+
+Reference catalog first: grep `social ad` in this repo's `references/` (`by-subject.md`, `sources.md`, `archived.md`) before researching; view/watch the fitting references whole, one style anchor, list take / do-not-copy, and propose a catalog entry on a miss. Catalog links are pointers, never proof of viewing and never assets to copy.
