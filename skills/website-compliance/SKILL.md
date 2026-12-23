@@ -11,6 +11,8 @@ This is not legal advice. It is a practical review so a site does not go live wi
 
 ## When to use
 
+**Reference research, mandatory:** Before applying rules, research the best real references for this subject: current official law/regulator guidance for the exact country, sector and surface, plus 2-3 strong compliant examples when available; read/view them, list what is taken and what does not apply, and follow this skill. Generic checklists and AI summaries never set the bar. If offline or a source cannot be opened, say so plainly and mark items pending instead of claiming compliance. Never copy another site's legal text wholesale. Final QA compares the site side by side with those references; skipping reachable official references means the check is not done.
+
 - Before publishing a client site, store, SaaS, landing page with a form, or any page that collects data or charges money.
 - When adding payment, Pix, subscriptions or access control to an existing site.
 - When reviewing a live site that never went through this check.
