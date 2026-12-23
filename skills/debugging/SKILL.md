@@ -9,7 +9,7 @@ One strong skill, adapted in own words from obra/superpowers systematic-debuggin
 
 ## Iron law
 
-**Reference research, mandatory:** Before fixing, research the best real references for this subject: official docs/issues for the exact error, version and stack, plus 2-3 strong worked examples when available; read/watch them, list what is taken and what does not apply, and test hypotheses against that evidence. If offline, say so and rely on local reproduction and logs as the fallback. Never paste protected code or answers wholesale. Final QA compares the fix against the reference behavior; skipping reachable references means the debug is not done.
+**Reference research, mandatory:** Before fixing, research the best real references for this subject: official docs/issues for the exact error, version and stack, plus 2-3 strong worked examples when available; read/watch them, list what is taken and what does not apply, and test hypotheses against that evidence. If offline, say so and rely on local reproduction and logs as the fallback. Never paste protected code or answers wholesale. Final QA compares the fix against the reference behavior; skipping reachable references means the debug is not done. Proof, not promises: show the person the references consulted, with links, before the main work; no visible proof means it did not happen, and opening only what the user sent does not count.
 
 No fix before a reproduced failure and a testable hypothesis. Random fixes waste time, mask the cause, and create new bugs. A symptom patch is a failed fix, even when the symptom disappears.
 
