@@ -29,3 +29,5 @@ Stills at start, sampled active-word frame, end, with shipped transcript/audio: 
 
 ## Bans
 Auto-captions shipped unchecked, tiny type, karaoke color chaos, captions covering CTA, invented transcript words.
+
+Editor-box variant: active word inside a selection box with handles, future words dimmed, spoken words full strength, 2-4 words per pill above the platform safe area; it signals edited-by-code and must pass the same legibility/safe-area gates, never decoration over face or CTA. Credit adapted: @design.by.kawakami (video, 2026). Reference catalog: grep `caption` in this repo's `references/` first.
