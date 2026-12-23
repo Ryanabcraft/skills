@@ -7,6 +7,8 @@ description: Mine and validate app or SaaS ideas from real public pain instead o
 
 > **Style is not law.** Every source list, scoring weight, niche preference and format below is a default with tradeoffs, not a mandate. The user's explicit request, market and constraints decide and override any default here: mine where they point, for whom they name. Hard stops stay hard only for deception, inaccessible or broken results, invented demand numbers, scraping against a site's rules or law, and passing off someone else's product, text or data as your own. Quality gates measure how well the evidence supports an idea; they never veto a direction the user chose knowing the tradeoff.
 
+> **No excuses. Do it right the first time.** Verify the actual result before delivering: look at it, run it, measure it. A defect you could have caught by checking is your defect: own it in one plain sentence, fix it, re-verify, and deliver the fixed result. Never deliver broken, placeholder, or unchecked work as done, and never answer a defect report with an apology loop, agreement theater ("you're right, sorry"), or excuses instead of the fix. The report is the fix and its proof, not the apology.
+
 Adapted in own words from a short video by @ovinifontes on TikTok ("4 sites pra nunca te faltar ideias de app/saas", 2026): the four sources and the pain-first inversion are his; the clustering, scoring and gates below are this skill's own method built on top. Credit stays here. No footage, text or data of his is reused.
 
 ## Iron law: pain first, idea second
