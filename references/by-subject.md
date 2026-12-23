@@ -16,6 +16,9 @@ Find your subject, open 2-3 sources, view visually, one style anchor. Tags are g
 - `minimal dark brutalist typographic experimental style` — Minimal Gallery, Dark Mode Design, Httpster, SiteInspire, Awwwards.
 - `design-system design-md brand tokens agent` — see `design-md.md`: VoltAgent/awesome-design-md, getdesign.md, Open Design, Refero Styles.
 - `type font typography` — Fonts In Use, Typewolf, Fontshare. Licensed icon/type choice is a coherence contract; record the license.
+- `animated component hero card button section react tailwind` — component libraries in `sources.md`: 21st.dev (broad search, 2 free copies/day, login), React Bits (text/backgrounds, free), Magic UI (landing motion, free MIT), Aceternity UI (showy hero/3D, free components), Cult UI (niche/AI inputs, free MIT), Kokonut UI (AI chat/agent UI, free MIT), Uiverse (plain CSS micro-elements, free MIT). Pick by job + license + weight, adapt to tokens, never paste demo as-is.
+- `dashboard form dialog table product system shadcn` — shadcn/ui deterministic base first; Cult/Kokonut only for the animated/AI pieces on top.
+- `micro-interaction toggle success error icon-swap transition css` — transitions.dev named recipes (free CSS/CLI, custom license) + Uiverse elements; one pattern per page.
 
 ## Motion / video
 
