@@ -24,6 +24,14 @@ is in `examples/`, supplied or approved by the owner, credited, study-only.
 5. Catalog miss: research the web for the subject's best real work, view it the same way,
    and propose adding an entry here (format below). Never build generic from memory because
    the catalog had no entry; a blocked report beats a generic build.
+6. Login gate: if a reference/component site needs an account for the needed action
+   (21st.dev copy/install and similar), stop that route at the gate and tell the user
+   which site and action need login. Ask the user to sign in themselves in the browser
+   or save the login through the secure vault/card entry; never ask for or accept a
+   password in chat, never create an account silently, guess credentials, or bypass
+   login/paywall/copy limits. Pause only that gated piece and keep working through a
+   no-login alternative meanwhile; resume the gated route only after the user confirms
+   they signed in or the vault entry is ready.
 
 ## Files
 
