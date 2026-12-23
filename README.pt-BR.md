@@ -65,3 +65,7 @@ npx -y skills@latest add Ryanabcraft/skills -g --skill '*' -y
 - [caption-animation](skills/caption-animation/SKILL.md): legenda palavra a palavra, destaque karaokê, área segura, queimada ou sidecar.
 - [video-editing](skills/video-editing/SKILL.md): editar vídeo real de pessoa falando pela transcrição, lista de cortes revisável, legenda retimada, gates de beat e loudness.
 - [social-ad-design](skills/social-ad-design/SKILL.md): criativo estático de campanha, conceitos numa frase, dominante na miniatura, teste de dois segundos, recompor por formato.
+
+## Carregamento automático
+
+As skills se auto-detectam: cada `description` tem palavras-gatilho PT/EN, então agentes com suporte nativo a skills carregam só a skill certa por tarefa. O [ROUTER.md](ROUTER.md) é o mapa enxuto sempre ativo (site → frontend-design, motion → motion-design, bug → debugging, plano vago → grill-me); aponte as instruções globais do agente (`AGENTS.md`/`CLAUDE.md`/`GEMINI.md`) pra ele. Nunca carregue todas as skills em toda sessão.
