@@ -4,7 +4,7 @@ Part of the frontend-design skill. The core SKILL.md decides when this appendix 
 
 ## Product page that shows the work
 
-For a tool, app or agent landing page, structure the page as evidence, not adjectives. Inspiration: Freefall (https://freefall.run/), principles only. Build the subject's own identity, mascot, images and words.
+For a tool, app or agent landing page, structure the page as evidence, not adjectives. Inspiration: Freefall (https://freefall.run/). Build with the subject's own identity, mascot, real images and words, material through the rights-aware route in the core.
 
 ### Hero: verb, proof, honest demo
 
