@@ -14,7 +14,7 @@ Use these as starting points, not as a parts bin to empty into the page. Researc
 - Type and color discipline: display weight about 800, uppercase, tight tracking, H1 roughly 72-84px, H2 52-64px, body 18-20px at 1.5 line height. About 85-90% of the page is dark neutral plus white; the brand accent (blurple there, the subject's own accent here) is rare and spent in large blocks, secondary hues are seasoning only, and gradients live inside the number cards, never as a generic section background.
 - Media treatment: real photography plus soft matte 3D plus vector stickers; the mascot or signature character appears large, cut out, overlapping borders, never boxed in a card; photos get large radius (24-40px), slight rotation and overlap. Nav starts transparent, then shrinks on scroll into a floating logo pill plus action pill; its dropdown is a rounded violet panel with background blur and a 3D object overflowing it.
 - Motion and spacing: restrained and functional, scroll reveal, timeline progress, nav transform; no marquee and no gratuitous parallax. Blocks breathe 120-200px apart, one subject per screen.
-- Never copy: Discord's brand, blurple identity as a default, mascot, artwork, photos, copy or wordmark. Transfer the rhythm, column contrast, accent rationing and overflow staging to the subject's own identity.
+- Real material, rights-aware: Discord material (mascot, artwork, photos, wordmark) only through official or press assets, or in a clearly labeled demo/fan study with source credit; commercial use requires rights or permission, and blurple is never the default accent for an unrelated subject. Transfer the rhythm, column contrast, accent rationing and overflow staging to the subject's own identity.
  Search for the one piece the page needs, then adapt it to the user's content, palette and type. A component pasted blind keeps the demo text, the demo colors and the demo weight, and the page reads as a template again.
 
 ### Reference library: Ryan's portfolio, developer portfolio slide design
@@ -22,7 +22,7 @@ Use these as starting points, not as a parts bin to empty into the page. Researc
 - Site: https://ryanabcraft.vercel.app (live portfolio, read 2026-12-23; structure and copy verified from the live page, visual principles from the approved petroleum-blue slide design).
 - Use when: developer/creator portfolios that must read formal and factual for clients and family, not as an AI-generated showcase.
 - What to study: petroleum-blue slide design, one accent rationed across numbered sections; formal direct copy, every claim factual and checkable (public repos, languages, certificates counted, never invented); structure in numbered chapters: introduction with proof numbers, projects as numbered cards with category, stack and real link, technologies only from real code, services only already delivered at least once, trajectory timeline with dates, certificates summarized with a dedicated full page, contact closing. Project cards show a small real artifact (terminal snippet, install command) instead of stock imagery.
-- Principles only: transfer numbered-chapter rhythm, proof-number hero, formal copy discipline and one-accent rationing to the subject's own identity. Never copy Ryan's name, projects, certificates, avatar or copy into another person's portfolio. A redesign preview that the owner rejects stays unpublished; the live portfolio is the reference, not the rejected draft.
+- Transfer numbered-chapter rhythm, proof-number hero, formal copy discipline and one-accent rationing to the subject's own identity, using the subject's own real material. Ryan's name, projects, certificates, avatar and copy belong in Ryan's portfolio; another person's portfolio carries their own, never his passed off as theirs. A redesign preview that the owner rejects stays unpublished; the live portfolio is the reference, not the rejected draft.
 
 ### 21st.dev, animated components and elements
 
@@ -37,7 +37,7 @@ Use these as starting points, not as a parts bin to empty into the page. Researc
 - Site: https://styles.refero.design
 - What it is: a library of DESIGN.md files taken from real professional sites, with colors, type, spacing and rules written for an AI to read, plus a full prompt.
 - Use when: starting a page and the brief has no visual direction yet, or when the user points at a site and says he wants that level of finish.
-- How: treat the DESIGN.md as a brief, not as a skin to clone. Read it, extract the system, then write the page plan from it in the subject's own materials. Borrow the discipline, spacing scale, type hierarchy, restraint. Do not copy a brand's identity onto the user's page.
+- How: treat the DESIGN.md as a brief, not as a skin to clone. Read it, extract the system, then write the page plan from it in the subject's own materials. Borrow the discipline, spacing scale, type hierarchy, restraint, and use real subject material through the rights-aware route in the core; a third party's identity on a commercial page requires rights or permission.
 - Watch out: a borrowed system that fights the subject loses. If the DESIGN.md says dense finance dashboard and the page is a clothing store, take the spacing discipline and leave the rest.
 
 ### Animate UI, animated minimalist icons
@@ -91,7 +91,7 @@ Rules that keep icons looking designed:
 ### Workflow with these libraries
 
 - Start from the brief and the page plan, then search. Searching first turns the page into a pile of other people's demos.
-- For each piece taken, record where it came from and its license in the project notes. No license found means rebuild the idea from scratch, not copy the code.
+- For each piece taken, record where it came from, its license or rights route, and its credit in the project notes. No license found for code means rebuild the idea from scratch; for visual material it means labeled demo with credit only, or ask/swap before commercial use.
 - Adapt before judging. Swap in real content, real colors and real type, then look again. Many components only look good with their demo content.
 - Budget the weight. Each animated component brings code and often a motion library. On mobile, test at 360px on a mid phone and cut what drops frames.
 - Keep the reduced motion and keyboard paths from the micro-interactions section. Library code often skips both.
