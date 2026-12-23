@@ -9,7 +9,7 @@ One strong skill, adapted in own words from shipping-and-launch style agent skil
 
 ## Iron law
 
-**Reference research, mandatory:** Before shipping, research the best real references for this subject: the platform's official release/deploy docs and 2-3 strong examples of the same release path when available; read them, list what steps are taken and what does not apply, and follow this skill. If offline, say so and use the project's own runbook as fallback. Never copy protected scripts or credentials. Final QA compares the live result against the reference path; skipping reachable references means the ship is not done.
+**Reference research, mandatory:** Before shipping, research the best real references for this subject: the platform's official release/deploy docs and 2-3 strong examples of the same release path when available; read them, list what steps are taken and what does not apply, and follow this skill. If offline, say so and use the project's own runbook as fallback. Never copy protected scripts or credentials. Final QA compares the live result against the reference path; skipping reachable references means the ship is not done. Proof, not promises: show the person the references consulted, with links, before the main work; no visible proof means it did not happen, and opening only what the user sent does not count.
 
 Shipped means verified live, not pipeline green. A deploy command that exits 0, a merged PR, and a published tag are claims. The live URL, the installed app, and the downloaded file are the evidence.
 
