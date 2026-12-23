@@ -1,6 +1,6 @@
 ---
 name: grill-me
-description: Relentless one-question-at-a-time interview that sharpens a vague plan, site, app, or decision before anything is built. Use when the user says grill-me, wants their thinking stress-tested, or asks for a build with genuinely open decisions (goal, audience, scope, style, features). Do not use for a direct order with no open decision: execute that instead of interrogating.
+description: Relentless one-question-at-a-time interview that sharpens a vague plan, site, app, or decision before anything is built. Use when the user says grill-me, wants their thinking stress-tested, or asks for a build with genuinely open decisions (goal, audience, scope, style, features). Do not use for a direct order with no open decision: execute that instead of interrogating. Auto-trigger PT/EN: grill-me, me pergunta, entrevista, stress-test, plano vago.
 ---
 
 # Grill Me
