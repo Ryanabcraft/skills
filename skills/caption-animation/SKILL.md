@@ -1,6 +1,6 @@
 ---
 name: caption-animation
-description: Animate captions word by word: karaoke pop, active-word highlight, safe-area placement, burn-in or sidecar SRT/VTT. Use for Reels, TikTok, Shorts and narrated video.
+description: Animate captions word by word: karaoke pop, active-word highlight, safe-area placement, burn-in or sidecar SRT/VTT. Use for Reels, TikTok, Shorts and narrated video. Auto-trigger PT/EN: legenda animada, karaokê, palavra por palavra, caption, subtitles.
 ---
 
 # Caption Animation
