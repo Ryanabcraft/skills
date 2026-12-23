@@ -53,7 +53,7 @@ Link only everywhere below; never copy screenshots, thumbnails or text into this
 
 ## Animated component libraries (copy-in code, checked 2026-12-23; access/prices change, recheck)
 
-Route: no MCP, no login by default (MCP consumes quota and blocks). View public pages with Playwright (auto-install Chromium if missing, cached), then registry CLI/JSON, raw GitHub/npm, or manual public copy where license allows. Never bypass login/paywall/copy limits.
+Route: no MCP, no login by default (MCP consumes quota and blocks). View public pages with Playwright (auto-install Chromium if missing, cached), then registry CLI/JSON, raw GitHub/npm, or manual public copy where license allows. Login gate: if a site/action needs an account (21st.dev copy/install), stop that route, tell the user which site and action, ask them to sign in themselves or save the login in the secure vault/card (never a password in chat), pause only that piece and continue via a no-login alternative meanwhile; resume after user confirmation. Never bypass login/paywall/copy limits.
 
 Style is not law: these are options with tradeoffs, user/subject/brand decide. Adapt every piece to the page tokens (color, radius, type, spacing, motion scale) and delete demo copy/props; record source + license + credit in project notes. Paid is never a requirement: free route named beside it.
 
