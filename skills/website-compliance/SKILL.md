@@ -110,3 +110,6 @@ Adapted in own words from two videos the site owner sent, plus the laws they cit
 - Manual do Lucas (@manualdolucas), "Pix, webhook e controle de acesso" (TikTok): the payment chain from Pix button to gateway, webhook, status, access control, server validation, webhook signature, recurrence, dunning, refund and NFS-e.
 - Pedro Zanatta (@pedrozanattaa), legal checklist for vibe-coded apps (TikTok): privacy, terms acceptance record, cookies, separate marketing consent, retention, data rights, incident notice, consumer rights, licenses and accessibility.
 - Brazil: LGPD (Law 13,709/2018) arts. 14, 41, 48; ANPD Resolution 15/2024; CDC (Law 8,078/1990) art. 49; Decree 7,962/2013; LBI (Law 13,146/2015) art. 63; Copyright Law 9,610/1998.
+
+## Payment sandbox both paths (2026-12-23 batch)
+Test payments in sandbox on both paths before publish: valid purchase and failed purchase, plus expiry, retry and refund states; a checkout proven only on success is unfinished. Generated people or product imagery is never presented as real use or real product proof. Credits adapted: Codesistency, Gustavo Campelo.
