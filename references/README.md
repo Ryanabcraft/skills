@@ -1,0 +1,42 @@
+# Reference catalog
+
+Search here FIRST, by subject, before building or rendering. This catalog is links, tags and
+principles only. It never stores other people's screenshots, footage, logos or copy: linking
+is safe, copying images is not (copyright + trademark + bloat). The only media in this repo
+is in `examples/`, supplied or approved by the owner, credited, study-only.
+
+## How an agent uses it (first actions)
+
+1. Name the subject and surface in tags, e.g. `saas pricing web`, `gym talking-head 9:16`,
+   `portfolio developer`, `checkout app flow`.
+2. Grep this folder for those tags: `grep -ri "pricing" references/`. Start in
+   `by-subject.md` (subject -> sources), then `sources.md` (what each source is for),
+   then `archived.md` (references already viewed frame by frame, with grammar).
+3. Open 2-3 best references for that subject and VIEW them visually (screenshots or contact
+   sheet actually looked at, video watched whole with frames extracted). A catalog entry is
+   a pointer, never proof of viewing.
+4. Pick ONE style anchor to follow; the rest only check patterns, states and trust details.
+   List what is taken and what is deliberately not copied. Show that proof before code.
+5. Catalog miss: research the web for the subject's best real work, view it the same way,
+   and propose adding an entry here (format below). Never build generic from memory because
+   the catalog had no entry; a blocked report beats a generic build.
+
+## Files
+
+- `by-subject.md` - taxonomy: what you are making -> which sources + archived entries fit.
+- `sources.md` - one line per source: URL, best for, access, how to search, license note.
+- `archived.md` - references already studied visually, with grammar, take / do-not-copy.
+- `design-md.md` - ready-made DESIGN.md libraries: pick one file, adapt, never vendor all.
+
+## Adding an entry
+
+One entry, own words, no copied text or images:
+
+```
+- Name — URL — tags: subject, surface, pattern, style — skill: frontend-design
+  Viewed: YYYY-MM-DD, screenshots/contact sheet/frames. Take: principles. Never copy: brand/assets/copy.
+  Access/license: free|freemium|paid; link only.
+```
+
+Add only references actually viewed. Prices and access change; write "check", never hard-code
+a price as a promise. A paid source is never a requirement: name the free route beside it.
