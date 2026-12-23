@@ -18,7 +18,7 @@ The user usually already knows what they want. The failure is transfer: intent s
 - Grill when the user says grill-me, asks to be questioned, or wants a plan stress-tested.
 - Grill when a build request has open decisions that change the result: "quero fazer um site" with no goal, audience, content, or style settled.
 - Do not grill a direct order with no open decision. Execute it. Interrogating settled work wastes attention and teaches the user to ignore questions.
-- Size the grill to the stakes. Quick mode (5-8 questions) for a small site or feature; standard (10-20) for a real build; deep (rounds until the frontier is empty) only when the user asks or the cost of building wrong is high. Announce the mode and rough question budget up front: "umas 12 perguntas, uma por vez, tu pode falar 'chega' quando quiser".
+- Size the grill to the stakes. Quick mode (5-8 questions) for a small site or feature: merge branches to fit (audience+device, pages+features, publish+success check), and budget one spare question for chasing a vague word; standard (10-20) for a real build; deep (rounds until the frontier is empty) only when the user asks or the cost of building wrong is high. Announce the mode and rough question budget up front: "umas 12 perguntas, uma por vez, tu pode falar 'chega' quando quiser".
 
 ## Before the first question: facts are your job
 
@@ -37,10 +37,12 @@ The user usually already knows what they want. The failure is transfer: intent s
 
 - Exactly one question per turn. Ask it, then stop and wait. No question dumps, no 12-question form: forms get skimmed, not answered.
 - Exception: if the user asks for a round ("manda tudo de uma vez"), ask the whole frontier numbered, each with its recommended answer, worded so "sim" accepts the recommendation, then wait.
-- Every question carries your recommended answer with a one-line reason. The user reacts to a position instead of facing a blank. If you truly have no opinion, say so and name the tradeoff instead of faking one.
+- Every decision question carries your recommended answer with a one-line reason. Inventory questions (what material, data, or access already exists) carry no recommendation: recommending "photos and prices" can induce the user to confirm what does not exist. Ask inventory plainly, with options for what might exist. The user reacts to a position instead of facing a blank. If you truly have no opinion, say so and name the tradeoff instead of faking one.
 - Bounded decision: offer 2-4 genuinely distinct options (A, B, C, plus "outro" when the space is open), mark the recommended one, one short why. Use a structured question tool when the harness has one; still one question per message.
 - Open decision (novel, unbounded): one pointed free-form question in the user's own words. Pick the shape per question.
 - Show progress lightly: "pergunta 3 de ~12 · faltam: conteúdo, estilo, publicação". Progress the user can see is patience they do not have to spend.
+- A partial answer ("celular" when you also asked from where) gets parked, not chased: name the open half as a stated assumption in the read-back and move on. Chase only when the missing half changes the next question. Silence about the gap is the failure, not the gap.
+- Read-back rides in the same turn as the next question: one or two lines confirming the settled branch, then the next question. A read-back-only turn doubles the interview.
 - Chase the vague word. "Bonito", "moderno", "rápido", "simples" are not decisions. Ask what it means here, with options or a reference: "bonito tipo qual desses dois?"
 - Surface the implicit: ask the question whose answer the user assumes is obvious. That assumption is where builds go wrong.
 - Stress-test with concrete scenarios: "se um visitante abrir no celular e quiser X, o que acontece?" Boundaries get precise under a scenario, not under an adjective.
@@ -56,11 +58,11 @@ The user usually already knows what they want. The failure is transfer: intent s
 
 "I want a site" grills in this order, skipping branches already settled by context or material the user sent:
 
-1. Goal: what should a visitor do or feel? (buy, message on WhatsApp, trust, sign up) Recommended answer from the subject.
+1. Goal: what should a visitor do or feel? (buy, message on WhatsApp, trust, sign up) Recommended answer from the subject. Ask the main non-goal in the same breath ("e o que fica fora: pagamento no site, login?"): non-goals asked late become agent assumptions when the user tires early.
 2. Audience: who opens it, on what device, from where (link in bio, Google, QR code)?
 3. Content and material: real photos, logo, prices, texts: what exists, what the agent must fetch or the user must send? Never invent prices, testimonials, or facts to fill a page.
 4. Pages and sections: one page or several, what sections, what is explicitly out?
-5. Style anchor: show 2-3 real references of the subject, user picks the direction; one anchor, others only check patterns. Colors, dark or light, motion level.
+5. Style anchor: show 2-3 real references of the subject, user picks the direction; one anchor, others only check patterns. Colors, dark or light, motion level. Quick mode or a terse user: verbal options with concrete descriptions are an acceptable fallback when fetching references would cost more patience than the decision is worth; say references were skipped and show them before building instead.
 6. Features: form, WhatsApp button, catalog, search, login, payment: each is a branch with cost named.
 7. Tech and publish: where it lives, domain, who updates it later.
 8. Success check: how will the user judge it on their phone, and what would make them say it failed?
@@ -75,7 +77,7 @@ The user usually already knows what they want. The failure is transfer: intent s
 
 - Done when the frontier is empty: every branch visited, every fact looked up, nothing silently assumed, and the user confirms the read-back: decisions, tradeoffs, and what is explicitly not being done.
 - Done early when the plan can be written cleanly and remaining questions would not change the build. Say which branches were skipped and what assumption stands in their place.
-- The user can stop anytime: "chega", "para", "faz logo", "tu decide". Stop immediately, summarise what is settled and what you will assume for the rest, and proceed. Fatigue is data: short answers, repeated "tanto faz", or irritation mean shrink the grill, recommend defaults for the remaining branches in one message, and ask only for a yes.
+- The user can stop anytime: "chega", "para", "faz logo", "tu decide". Stop immediately and summarise what is settled and what you will assume for the rest. "Chega" alone means stop asking and show the brief for a yes; "chega, faz logo" is explicit build authorization: proceed on the named assumptions without another confirmation round. Fatigue is data, measured against the user's own baseline: answers getting shorter than they started, repeated "tanto faz", or irritation mean shrink the grill. A mic user who answers in two words from question one is not tired; that is just their style. recommend defaults for the remaining branches in one message, and ask only for a yes.
 - A generic "continua" at a real choice gate is not a choice. Ask one short confirmation instead of choosing for the user.
 - Never act on the plan before the user confirms shared understanding, unless they explicitly told you to just build. Grilling never authorizes background work, publishing, buying, or account actions; those still need explicit permission.
 
