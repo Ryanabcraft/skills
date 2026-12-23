@@ -243,6 +243,28 @@ without a morph.
 - Loop with a hidden seam: status bar, anchor, or a black frame covers the
   join; first and last frames match including drift velocity.
 
+### White / minimalist pieces need more motion discipline, not less
+
+A white or near-white ground removes every crutch: no glow, no texture, no
+dark void to hide a dead hold in. Minimalist therefore raises the bar:
+
+- Every hold carries a visible anchor: ghost word behind the sharp type, a
+  surviving pill/card/logo, hairline grid, or oversized cropped shape giving
+  parallax. Small type alone in empty white is lost, not minimal.
+- Camera or anchor moves through every hold (push, pan, drift, squash);
+  a static white frame with fading text is a slide, and fails.
+- Type scale floor at 1080x1920: hero word at least 140px, headline at
+  least 72px, body/kinetic line at least 44px, UI labels at least 32px.
+  Below that it is decoration, however clean. Scale floors proportionally
+  for other resolutions; never shrink type to fit more words, cut words.
+- Composition occupancy: the hero group (type + anchor + card) fills at
+  least 55% of frame width and sits on a deliberate grid line, not dead
+  center by default. Negative space is composed around a large subject;
+  it is not leftover emptiness around a small one.
+- Transitions still couple blur + scale + rotation + offset. On white,
+  alpha-only fades are even more visible as cheap; pre-render blurred
+  sprites or ghost copies if live blur is slow, but the blur must read.
+
 ### Anti-patterns measured in the corpus (do not copy)
 
 Dead black/white tails, strobe frames, typos in hero text, a repeated
@@ -434,6 +456,8 @@ These bans apply in the brief, the templates, the critique scoring, and the gate
 13. Believing "one prompt, fifteen minutes." The one-liner is saturated; specify intent in a real brief (inputs, direction, structure, build rules, gotchas), then iterate with editor's notes. Budget for the harness: rules, assets, reference, grid, sound, critique. That is the 90%.
 14. Motion that blocks, cannot be interrupted, or punishes repetition (interface motion).
 15. Zero-overlap hand-offs, white/black gap beats, frozen holds, single-property entrances (plain fade or plain slide alone), letter-by-letter sentences, type too small to read on a phone, typos in hero text, dead tails, filler loops, silent padding. The section 5A defaults exist because these are exactly what reads amateur.
+16. Alpha-only transitions (opacity doing all the work, no blur/scale/offset coupling), dead white/minimalist holds with no ghost type, anchor, or camera movement, and small type floating in uncomposed empty space.
+17. Delivering a render that failed a measured gate item as if it were finished, or scoring categories 8+ while a measurement (near-static %, overlap, type floor) says fail. A known-failed render is a draft; say so, iterate, or report blocked.
 
 Gotchas that burn a render:
 
@@ -454,14 +478,16 @@ Never present a first render. Never waste a full render before stills pass. The 
    - `ffmpeg -i out/final.mp4 -vf "fps=2,scale=270:-1,tile=6x5" -frames:v 1 out/contact.png` (from a render) or the same tiling from seek() stills before it.
    - `ffmpeg -i out/final.mp4 -vf "fps=1,scale=360:-1,tile=5x3" -frames:v 1 out/phone.png`
    - `ffmpeg -ss 4.1 -i out/final.mp4 -vf "scale=320:-1,tile=12x1" -frames:v 1 out/strip.png` (adjust the timestamp to the fast moment)
-3. Score 1-10, in writing: hook in first 2s, hierarchy, type legibility at phone size, choreography/variety (new thing every 2-4s or state every 1-2 beats), easing/spring feel, transitions, brand accuracy, sound sync, comfort, ending/signature. Hunt specifically for ban-list violations, settled gaps where exit and entrance should overlap, overlapping text during swaps, sliding instead of springing, blurry scaled text, dead beats, loop-seam stutter. For social motion also measure: mid-transition frames show outgoing and incoming coexisting (overlap 200-500ms), near-static frames under 5% by frame-diff, every hold drifts, hero text proofread, no dead tail.
-4. Fix only the three worst problems, with timestamps. Re-render stills (or affected seconds). Repeat at least 3 rounds, until every category is at least 8 (7-8 minimum for a quick social cut). Log scores and fixes in `docs/review_log.md` for longer pieces.
-5. Scan for one-frame pops/flashes (frame-difference spikes outside declared cuts) and fix them; a single bad frame reads as a glitch even when stills pass.
-6. Full render with subframe motion blur, then extract frames from the actual MP4 (not the source) at each beat and inspect: no black or broken frames, no clipped type, no element escaping its container, settled final frame clean, loop seam invisible when looping (`ffmpeg -stream_loop 1 -i out/final.mp4 -c copy out/loop_check.mp4` and watch the seam).
-7. Verify the file itself: ffprobe duration matches the brief exactly, resolution/fps as contracted, audio present and synced if promised, file plays start to end.
-8. Watch it three times in a row, once muted, once at phone size. If an effect annoys by the third watch, tone it down.
+3. Reference comparison, mandatory when reference examples exist (shipped corpus, user-supplied videos, or a named style): tile your contact sheet beside the reference contact sheets at the same scale and compare visually, scene by scene, including mid-transition frames. Following the numeric defaults on paper is not comparison. If your frames look emptier, slower, smaller-typed, or more settled than the reference frames, it fails however correct the numbers claim to be. Name the three biggest visual gaps with timestamps before scoring.
+4. Measured gate, blocking, not footnotes. Measure and write the numbers: near-static frames under 5% by frame-diff (5% or more fails), mid-transition frames show outgoing and incoming coexisting with 200-500ms overlap (settle-then-next fails), every hold drifts with camera or anchor movement (a dead hold fails), transitions couple blur + scale + rotation/offset (alpha-only fails), type meets the section 5A scale floors, hero occupancy composed. Any measured failure blocks delivery: iterate until it passes, or report the piece as a blocked draft with the failing numbers. Scores never override a measurement: a category with a measured failure scores at most 5, and no piece with a blocking failure is presented as finished.
+5. Score 1-10, in writing: hook in first 2s, hierarchy, type legibility at phone size, choreography/variety (new thing every 2-4s or state every 1-2 beats), easing/spring feel, transitions, brand accuracy, sound sync, comfort, ending/signature. Hunt specifically for ban-list violations, settled gaps where exit and entrance should overlap, overlapping text during swaps, sliding instead of springing, blurry scaled text, dead beats, loop-seam stutter, hero text proofread, no dead tail.
+6. Fix only the three worst problems, with timestamps. Re-render stills (or affected seconds). Repeat at least 3 rounds, until every category is at least 8 (7-8 minimum for a quick social cut) and every measured gate item passes. Log scores, measurements, and fixes in `docs/review_log.md` for longer pieces.
+7. Scan for one-frame pops/flashes (frame-difference spikes outside declared cuts) and fix them; a single bad frame reads as a glitch even when stills pass.
+8. Full render with subframe motion blur, then extract frames from the actual MP4 (not the source) at each beat and inspect: no black or broken frames, no clipped type, no element escaping its container, settled final frame clean, loop seam invisible when looping (`ffmpeg -stream_loop 1 -i out/final.mp4 -c copy out/loop_check.mp4` and watch the seam).
+9. Verify the file itself: ffprobe duration matches the brief exactly, resolution/fps as contracted, audio present and synced if promised, file plays start to end.
+10. Watch it three times in a row, once muted, once at phone size. If an effect annoys by the third watch, tone it down.
 
-A piece that skips the timing chart, the contact sheet, the scored critique, or MP4 frame extraction is not done, whatever the builder claims. Report honestly what the frames show and what is still weak; never claim professional quality from code alone.
+A piece that skips the timing chart, the contact sheet, the reference comparison, the measured gate, the scored critique, or MP4 frame extraction is not done, whatever the builder claims. A render with a known measured failure (near-static 5% or more, alpha-only transitions, dead holds, settle-then-next) delivered as finished is a gate failure on the agent, not a style choice: iterate until it passes or hand it over explicitly as a blocked draft with the failing numbers. Report honestly what the frames show and what is still weak; never claim professional quality from code alone, and never let inflated scores paper over a measurement.
 
 ## Sources
 
