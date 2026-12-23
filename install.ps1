@@ -47,13 +47,13 @@ else {
 # knows each agent's real path and links the rest, so we only pass it the
 # agents that are actually here.
 $known = @(
-  @{ id = "claude-code";    dir = ".claude";           cmd = "claude";   label = "Claude Code" },
-  @{ id = "opencode";       dir = ".config\opencode";  cmd = "opencode"; label = "OpenCode" },
-  @{ id = "codex";          dir = ".codex";            cmd = "codex";    label = "Codex" },
-  @{ id = "cursor";         dir = ".cursor";           cmd = "cursor";   label = "Cursor" },
-  @{ id = "gemini-cli";     dir = ".gemini";           cmd = "gemini";   label = "Gemini CLI" },
-  @{ id = "github-copilot"; dir = ".copilot";          cmd = "";         label = "GitHub Copilot" },
-  @{ id = "windsurf";       dir = ".codeium\windsurf"; cmd = "windsurf"; label = "Windsurf" },
+  @{ id = "claude-code";    dir = ".claude";           cmd = "claude";   label = "Claude Code"; router = ".claude\CLAUDE.md" },
+  @{ id = "opencode";       dir = ".config\opencode";  cmd = "opencode"; label = "OpenCode"; router = ".config\opencode\AGENTS.md" },
+  @{ id = "codex";          dir = ".codex";            cmd = "codex";    label = "Codex"; router = ".codex\AGENTS.md" },
+  @{ id = "cursor";         dir = ".cursor";           cmd = "cursor";   label = "Cursor"; router = ".cursor\rules\ryanabcraft-skills.mdc" },
+  @{ id = "gemini-cli";     dir = ".gemini";           cmd = "gemini";   label = "Gemini CLI"; router = ".gemini\GEMINI.md" },
+  @{ id = "github-copilot"; dir = ".copilot";          cmd = "";         label = "GitHub Copilot"; router = ".copilot\muse-instructions.md" },
+  @{ id = "windsurf";       dir = ".codeium\windsurf"; cmd = "windsurf"; label = "Windsurf"; router = ".codeium\windsurf\memories\global_rules.md" },
   @{ id = "cline";          dir = ".cline";            cmd = "";         label = "Cline" },
   @{ id = "roo";            dir = ".roo";              cmd = "";         label = "Roo Code" },
   @{ id = "augment";        dir = ".augment";          cmd = "";         label = "Augment" },
@@ -63,14 +63,15 @@ $known = @(
   @{ id = "openclaw";       dir = ".openclaw";         cmd = "openclaw"; label = "OpenClaw" },
   @{ id = "pi";             dir = ".pi";               cmd = "pi";       label = "Pi" }
 )
-$agents = @(); $names = @()
+$agents = @(); $names = @(); $detected = @()
 foreach ($a in $known) {
   $hasDir = Test-Path (Join-Path $HOME $a.dir)
   $hasCmd = $a.cmd -and (Get-Command $a.cmd -ErrorAction SilentlyContinue)
-  if ($hasDir -or $hasCmd) { $agents += $a.id; $names += $a.label }
+  if ($hasDir -or $hasCmd) { $agents += $a.id; $names += $a.label; $detected += $a }
 }
 if ($agents.Count -eq 0) {
   $agents = @("codex", "claude-code")
+  $detected = @($known | Where-Object { $_.id -in @("codex","claude-code") })
   Write-Host "No agent detected, installing to the universal skills folder."
 } else {
   Write-Host "Detected: $($names -join ', ')"
@@ -115,7 +116,7 @@ if (Get-Command npx -ErrorAction SilentlyContinue) {
 # skill folder (skills look for references/ beside their SKILL.md first),
 # and re-copy frontend-design appendices/examples in case a CLI stripped
 # subfolders. Only folders that already hold our skills are touched.
-$skillNames = @("frontend-design","website-compliance","gsap-animation","webgl-animation","debugging","security-check","ship-it","research","code-review","planning","motion-design","chart-animation","kinetic-typography","product-demo-video","explainer-video","lower-thirds","caption-animation","video-editing","social-ad-design")
+$skillNames = @("frontend-design","website-compliance","gsap-animation","webgl-animation","debugging","security-check","ship-it","research","code-review","planning","motion-design","chart-animation","kinetic-typography","product-demo-video","explainer-video","lower-thirds","caption-animation","video-editing","social-ad-design","ux-design","app-idea-mining","grill-me")
 if ($Scope -eq "global") {
   $skillRoots = @(".agents\skills",".claude\skills",".codex\skills",".cursor\skills",".gemini\skills",".copilot\skills",".config\opencode\skills",".codeium\windsurf\skills",".cline\skills",".roo\skills",".config\zed\skills",".config\goose\skills",".qoder\skills",".warp\skills",".openclaw\skills",".pi\skills",".kiro\skills",".augment\skills",".continue\skills",".config\amp\skills") | ForEach-Object { Join-Path $HOME $_ }
 } else {
@@ -158,6 +159,56 @@ try {
   Write-Host "Warning: could not download the reference catalog; skills will fetch references/ from GitHub raw URLs instead."
 } finally {
   Remove-Item $refTmp -Recurse -Force -ErrorAction SilentlyContinue
+}
+
+
+# --- Skills router block in global instruction files ----------------------
+# Ryan approved: idempotent marked block, preserving all user content.
+function Write-RouterBlock($file) {
+  $dir = Split-Path -Parent $file
+  if ($dir) { New-Item -ItemType Directory -Force -Path $dir | Out-Null }
+  $existing = ""
+  if (Test-Path $file) { $existing = Get-Content -Raw $file }
+  $existing = [regex]::Replace($existing, '(?s)<!-- ryanabcraft-skills-router:start -->.*?<!-- ryanabcraft-skills-router:end -->\r?\n?', '')
+  $existing = $existing.TrimEnd()
+  $block = @'
+<!-- ryanabcraft-skills-router:start -->
+## Ryanabcraft skills router (auto-load)
+
+Before any task, detect the subject (Portuguese included) and load only the
+1-3 matching installed SKILL.md files before working; do not load all skills.
+Switch skills when the subject changes. Direct order with no open decision:
+execute. Vague build with open decisions: grill-me first.
+
+- site/pagina/landing/portfolio/loja/frontend/UI -> frontend-design (+ ux-design)
+- UX/usabilidade/checkout/formulario/onboarding/acessibilidade -> ux-design
+- grill-me/me pergunta/plano vago -> grill-me; planejar/decisao -> planning
+- video motion/motion graphics/showreel -> motion-design
+- demo de produto -> product-demo-video; explicativo -> explainer-video
+- editar footage -> video-editing; legenda animada -> caption-animation
+- grafico animado -> chart-animation; tipografia animada -> kinetic-typography
+- lower third/OBS -> lower-thirds; post/anuncio estatico -> social-ad-design
+- GSAP/scroll -> gsap-animation; WebGL/shader/3D -> webgl-animation
+- bug/erro/crash -> debugging; revisar codigo/PR -> code-review
+- seguranca/pentest -> security-check; LGPD/Pix/termos -> website-compliance
+- publicar/deploy/release -> ship-it; pesquisar/comparar -> research
+- ideia de app/SaaS/demanda -> app-idea-mining
+
+Full table: ROUTER.md in the Ryanabcraft/skills repo / installed skills.
+<!-- ryanabcraft-skills-router:end -->
+'@
+  $out = if ($existing) { $existing + "`r`n`r`n" + $block + "`r`n" } else { $block + "`r`n" }
+  Set-Content -Path $file -Value $out -Encoding utf8 -NoNewline
+  Write-Host "Router block written: $file"
+}
+if ($Scope -eq "global") {
+  foreach ($a in $detected) {
+    if ($a.router) { Write-RouterBlock (Join-Path $HOME $a.router) }
+  }
+} else {
+  Write-RouterBlock ".\AGENTS.md"
+  Write-RouterBlock ".\CLAUDE.md"
+  Write-RouterBlock ".\GEMINI.md"
 }
 
 # --- Silent auto-update at logon (global installs only) --------------------
