@@ -60,6 +60,7 @@ Verify findings by running code when you can: the failing test, a small reproduc
 
 ## UI changes get a second look
 
+Separate reviewer rule: narration is not proof. Whoever built the interface does not certify it; review the rendered result, screenshots at real widths and open states, not the builder's description. Layout audit, adapted in own words from jakubkrehel/skills better-layout (MIT): group with space before lines, gap between groups at least twice the gap within, shared alignment edges, controls visually distinct from content, one primary action per view, hidden content hinted by a peek or disclosure, visual order matching DOM order, long translated text and RTL mirroring stress-tested. A finding needs a failure you can show, a clip, overlap, broken mirror or misread group, not a value that merely differs.
 When the diff touches interface code, also check, as Important when user-facing: fake success (check/copied/paid before the real result), error shown by shake or color alone with no words, disabled button with no explanation, hold/slide confirm with no keyboard path, blocking paste in password/OTP fields, hover-only content, nested cards, gradient text, same radius everywhere, skeleton flashing on instant/local content or covering data already loaded, animation that cannot be interrupted, and theme settling half light/half dark. These are behaviour bugs, not taste nits.
 
 ## Severity, honestly graded
