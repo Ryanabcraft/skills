@@ -1,6 +1,6 @@
 ---
 name: frontend-design
-description: Give a web page a distinctive visual identity with art direction, palette, typography and layout, fluid motion in the style the subject asks for, springs and gestures, designed loading states (skeleton only where it fits), surface modes, button patterns and micro-interactions that answer every action in words and state, image-to-code, design guidelines audit, mandatory post-build browser testing, copy that does not sound AI-written, and adaptation to every device, paired with the ux-design skill for heuristic audit, information architecture, WCAG 2.2 AA and dark-pattern bans. Use when building a new UI or redesign that should not look templated.
+description: "Give a web page a distinctive visual identity with art direction, palette, typography and layout, fluid motion in the style the subject asks for, springs and gestures, designed loading states (skeleton only where it fits), surface modes, button patterns and micro-interactions that answer every action in words and state, image-to-code, design guidelines audit, mandatory post-build browser testing, copy that does not sound AI-written, and adaptation to every device, paired with the ux-design skill for heuristic audit, information architecture, WCAG 2.2 AA and dark-pattern bans. Use when building a new UI or redesign that should not look templated."
 ---
 
 # Frontend Design
