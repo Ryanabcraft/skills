@@ -7,8 +7,6 @@ description: "Turn datasets into animated charts and data videos: bar chart race
 
 > **Style is not law.** Every style, material, color, layout, motion, format and workflow preference in this skill is a default with tradeoffs, not a universal ban or mandate. The user's explicit request, the subject and the brand decide, and they override any style preference, anti-pattern list or default below: build what was asked, well. If a requested choice costs accessibility, performance, usability or clarity, name the tradeoff once, mitigate it, and follow the user. Hard stops stay hard only for deception and dark patterns, inaccessible or broken results, invented facts, unsafe or unlawful instructions, and passing off others' work or rights. Quality gates measure how well the chosen direction was executed; they never veto the direction itself. Process, research depth, report format, tooling and sequencing in this skill are likewise proportional defaults: the user or project may choose a lighter or heavier route, and the agent discloses what was skipped instead of pretending it happened.
 
-> **No excuses. Do it right the first time.** Verify the actual result before delivering: look at it, run it, measure it. A defect you could have caught by checking is your defect: own it in one plain sentence, fix it, re-verify, and deliver the fixed result. Never deliver broken, placeholder, or unchecked work as done, and never answer a defect report with an apology loop, agreement theater ("you're right, sorry"), or excuses instead of the fix. The report is the fix and its proof, not the apology.
-
 Adapted in own words from iart-ai/motion-skills (MIT, https://github.com/iart-ai/motion-skills), merged with this repo's measured motion grammar. Credit the source; never copy a reference's brand, footage or copy.
 
 **Reference research, mandatory, first actions:** before any code, research beautiful reference videos/sites for this subject and format (official subject material plus 2-3 best-in-category when available), watch/view them whole, extract frames/contact sheets, list what is taken and what is not copied, and show that proof to the person. No visible proof means it did not happen; opening only what the user sent does not count. If offline, say so plainly and use archived examples, never claim viewing that did not occur.
@@ -32,11 +30,19 @@ Separate value scale (data to px), frame interpolation (frame to eased progress)
 - Pacing is reading time: each beat holds long enough to read labels at phone size; annotation names the insight, not every point.
 - Animated infographic variant: design static frame first, reveal in hierarchy order, cascade stagger 80-140ms, icons pop with spring, connectors draw toward the item they explain.
 
+## Unit-grid scale ladder (one object carries the film)
+For "how big / where do I stand" stories, one persistent unit grid (waffle) can carry the whole piece instead of a new chart per beat (pattern adapted with credit from @luiggi.web.dev's population/AI-adoption motion, watched whole):
+1. **Personal unit first:** one glowing cell named as the viewer ("this square is you"), with its exact unit value beside it (you + N people). The hero cell keeps a visible marker (pin, ring, glow) for the rest of the film so the viewer never loses themselves in the grid.
+2. **Multiply to the whole:** cells cascade in until the grid is the full population/total; the counter and narration land on the same word. Unit math must be exact and shown (cells x unit value = total); if rounding makes it approximate, say "about" on screen.
+3. **Recolor the same grid by segment:** shares fill the identical grid in narrative order, largest first unless the story needs otherwise, one color plus a spoken/on-screen label per segment ("never used it", "free users", "paying", "builders"). Never color alone: each segment gets its percent and name, and the shares must sum to the whole with rounding disclosed, sourced like any other number.
+4. **Reframe, then identity CTA:** the conclusion restates the viewer's position against the whole ("ahead of almost N people; you are early"), and the closing question asks which segment/color the viewer is. That question is the comment hook; one CTA only.
+Camera may tilt/orbit the grid in 3D for depth, but cell counts and labels stay legible at phone size in every settled frame; if the tilt hides cells, flatten before each number lands.
+
 ## Batch
 Template x data: one design, N datasets, same timing chart, per-dataset stills checked. Wrong column mapping is the classic batch bug; verify one still per dataset, not only the first.
 
 ## Gates, blocking
-Frame-exact stills at start/mid/end with shipped data, inspected as images: axis/value/year/rank/unit exact, no overflow, no clipped safe area, no wrong binding. Near-static frames under 5%, overlap visible in mid-transition stills, loudness at the platform/user target (about -14 LUFS default for social feeds) measured on final file. Any failure blocks delivery; report blocked draft with numbers instead of shipping.
+Frame-exact stills at start/mid/end with shipped data, inspected as images: axis/value/year/rank/unit exact (unit-grid: cells x unit value = total, segment shares sum to the whole), no overflow, no clipped safe area, no wrong binding. Near-static frames under 5%, overlap visible in mid-transition stills, loudness at the platform/user target (about -14 LUFS default for social feeds) measured on final file. Any failure blocks delivery; report blocked draft with numbers instead of shipping.
 
 ## Bans
 Dashboard look (glowing number, small identical bars, half frame empty), invented or rounded-away data, glow, default AI palette, sentence captioning every beat, chart library timers.
