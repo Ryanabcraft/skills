@@ -1,6 +1,6 @@
 ---
 name: lower-thirds
-description: Make animated lower thirds and broadcast overlays with transparent background: name straps, corner bugs, stream overlays as WebM alpha or ProRes 4444. Use for OBS, streams and video editors. Auto-trigger PT/EN: lower third, overlay, OBS, stream, tarja de nome.
+description: "Make animated lower thirds and broadcast overlays with transparent background: name straps, corner bugs, stream overlays as WebM alpha or ProRes 4444. Use for OBS, streams and video editors. Auto-trigger PT/EN: lower third, overlay, OBS, stream, tarja de nome."
 ---
 
 # Lower Thirds
