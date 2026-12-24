@@ -1,6 +1,6 @@
 ---
 name: app-idea-mining
-description: Mine and validate app or SaaS ideas from real public pain instead of brainstorming in a vacuum. Scan launch showcases, complaint sites, search trends and communities, cluster repeated pains, score each candidate on evidence, and hand over a short ranked list with sources. Use when the user wants app/SaaS ideas, a product to build, a niche to enter, or asks whether an idea has real demand. Do not use for general research questions (research skill) or for grilling an already chosen plan (planning skill). Auto-trigger PT/EN: ideia de app, SaaS, nicho, demanda, dor do cliente, app idea.
+description: "Mine and validate app or SaaS ideas from real public pain instead of brainstorming in a vacuum. Scan launch showcases, complaint sites, search trends and communities, cluster repeated pains, score each candidate on evidence, and hand over a short ranked list with sources. Use when the user wants app/SaaS ideas, a product to build, a niche to enter, or asks whether an idea has real demand. Do not use for general research questions (research skill) or for grilling an already chosen plan (planning skill). Auto-trigger PT/EN: ideia de app, SaaS, nicho, demanda, dor do cliente, app idea."
 ---
 
 # App Idea Mining
