@@ -1,6 +1,6 @@
 ---
 name: research
-description: Answer questions with verified sources, checked numbers, exact dates and honest gaps. Plan sub-questions, search primary sources first, open the page behind every claim, cross-check anything that matters, and cite so the reader can verify. Use for research, comparisons, fact checks, prices, specs, history, market or product questions, and any claim the user will act on. Auto-trigger PT/EN: pesquisar, comparar, preço, fonte, research, fact check.
+description: "Answer questions with verified sources, checked numbers, exact dates and honest gaps. Plan sub-questions, search primary sources first, open the page behind every claim, cross-check anything that matters, and cite so the reader can verify. Use for research, comparisons, fact checks, prices, specs, history, market or product questions, and any claim the user will act on. Auto-trigger PT/EN: pesquisar, comparar, preço, fonte, research, fact check."
 ---
 
 # Research
