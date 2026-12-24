@@ -49,6 +49,7 @@ Link only everywhere below; never copy screenshots, thumbnails or text into this
 - Eyecandy — eyecannndy.com — technique by name: morph, match cut, infinite loop, dolly zoom. Free. Most useful motion source for a skill.
 - Art of the Title — artofthetitle.com — title sequences, kinetic type, process interviews. Free.
 - Meta Ad Library — facebook.com/ads/library — real active FB/IG ads by brand/keyword/country. Free, no account, no performance metrics.
+- posts.design — posts.design — what 1,370+ brands actually ship to socials: launches, posts, headers, OG images, updated daily, 5,510+ posts. Free to join/browse; public feed viewable without account. Reference only, brand work is never an asset to copy.
 - TikTok Creative Center Top Ads — ads.tiktok.com/business/creativecenter — hooks, captions, UGC ads that performed, by industry/region. Free, login unlocks more.
 
 ## Animated component libraries (copy-in code, checked 2026-12-23; access/prices change, recheck)
