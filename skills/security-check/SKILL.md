@@ -1,6 +1,6 @@
 ---
 name: security-check
-description: Run an authorized security check or penetration test on a web app, API, or codebase and produce a sellable report. Scope and permission first, fake data only, no leaking real data, OWASP Top 10 checks, verified proof for every finding, CVSS-style severity, concrete fixes and retest steps. Use when asked to pentest, security-audit, or check a site or app for vulnerabilities. Auto-trigger PT/EN: segurança, pentest, vulnerabilidade, auditoria, security.
+description: "Run an authorized security check or penetration test on a web app, API, or codebase and produce a sellable report. Scope and permission first, fake data only, no leaking real data, OWASP Top 10 checks, verified proof for every finding, CVSS-style severity, concrete fixes and retest steps. Use when asked to pentest, security-audit, or check a site or app for vulnerabilities. Auto-trigger PT/EN: segurança, pentest, vulnerabilidade, auditoria, security."
 ---
 
 # Security Check
