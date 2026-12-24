@@ -6,8 +6,6 @@ description: "Static social ad and campaign creative: one-sentence concepts, cat
 
 > **Style is not law.** Every style, material, color, layout, motion, format and workflow preference in this skill is a default with tradeoffs, not a universal ban or mandate. The user's explicit request, the subject and the brand decide, and they override any style preference, anti-pattern list or default below: build what was asked, well. If a requested choice costs accessibility, performance, usability or clarity, name the tradeoff once, mitigate it, and follow the user. Hard stops stay hard only for deception and dark patterns, inaccessible or broken results, invented facts, unsafe or unlawful instructions, and passing off others' work or rights. Quality gates measure how well the chosen direction was executed; they never veto the direction itself. Process, research depth, report format, tooling and sequencing in this skill are likewise proportional defaults: the user or project may choose a lighter or heavier route, and the agent discloses what was skipped instead of pretending it happened.
 
-> **No excuses. Do it right the first time.** Verify the actual result before delivering: look at it, run it, measure it. A defect you could have caught by checking is your defect: own it in one plain sentence, fix it, re-verify, and deliver the fixed result. Never deliver broken, placeholder, or unchecked work as done, and never answer a defect report with an apology loop, agreement theater ("you're right, sorry"), or excuses instead of the fix. The report is the fix and its proof, not the apology.
-
 First actions, in order: research and view best real references in the category, extract proof, write what is taken and not copied before designing.
 
 ## Concepts before layout
@@ -17,6 +15,9 @@ Brief, insight, then 6-10 concepts from different idea engines, each in one sent
 One dominant element readable at 200px, hierarchy in one glance, real product/photo honesty, no invented price or claim. Mandatory two-second test by a fresh eye on the thumbnail only. Recompose per format (1080x1080, 1080x1350, 1080x1920, 1920x1080), never mere resize; Stories keep lower 35% clear. Contrast, overlap, crop, safe zone and type size checked. At most three correction loops, then change the idea, not the polish. Credits adapted: Devilkil social-media-ad-design-skill (MIT). Never vendor ad databases or scraped references.
 
 Reference catalog first: grep `social ad` in this repo's `references/` (`by-subject.md`, `sources.md`, `archived.md`) before researching; view/watch the fitting references whole, one style anchor, list take / do-not-copy, and propose a catalog entry on a miss. Catalog links are pointers, never proof of viewing and never assets to copy.
+
+
+- posts.design (posts.design): daily feed of real launch posts, headers and OG images from 1,370+ brands; use for saturation check and current launch grammar before concepts. View whole pieces, take pattern not brand assets.
 
 ## Execution defaults (start here, tune only with a reason)
 
