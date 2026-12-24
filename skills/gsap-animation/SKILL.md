@@ -1,6 +1,6 @@
 ---
 name: gsap-animation
-description: Animate web pages with GSAP tweens, timelines and ScrollTrigger. Use when JavaScript animation, scroll animation or motion in React, Vue or vanilla JS is needed. Auto-trigger PT/EN: GSAP, ScrollTrigger, animação de scroll, tween.
+description: "Animate web pages with GSAP tweens, timelines and ScrollTrigger. Use when JavaScript animation, scroll animation or motion in React, Vue or vanilla JS is needed. Auto-trigger PT/EN: GSAP, ScrollTrigger, animação de scroll, tween."
 ---
 
 # GSAP Animation
