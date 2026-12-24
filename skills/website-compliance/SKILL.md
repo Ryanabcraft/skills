@@ -1,6 +1,6 @@
 ---
 name: website-compliance
-description: LGPD, cookies, terms, payments done right (Pix, gateway, webhook, refunds), accessibility and commercial honesty checklist for reviewing a website or app before publishing, mainly client sites. Use before publishing, when adding payment or subscriptions, or when reviewing a live site. Auto-trigger PT/EN: LGPD, cookies, termos, Pix, pagamento, compliance.
+description: "LGPD, cookies, terms, payments done right (Pix, gateway, webhook, refunds), accessibility and commercial honesty checklist for reviewing a website or app before publishing, mainly client sites. Use before publishing, when adding payment or subscriptions, or when reviewing a live site. Auto-trigger PT/EN: LGPD, cookies, termos, Pix, pagamento, compliance."
 ---
 
 # Website Compliance
