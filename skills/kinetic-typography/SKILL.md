@@ -1,6 +1,6 @@
 ---
 name: kinetic-typography
-description: "Animate text as the hero: word/character/line staggers, mask reveals, variable-font weight, text on a path, lyric and title cards. Use when typography carries the video or page. Auto-trigger PT/EN: tipografia animada, texto herói, título cinético, kinetic type."
+description: "Animate text as the hero: word/character/line staggers, mask reveals, variable-font weight, text on a path, lyric and title cards. Use when typography carries the video or page. Auto-trigger PT/EN: tipografia animada, animação de texto, texto herói, título cinético, kinetic type, text animation presets."
 ---
 
 # Kinetic Typography
@@ -25,6 +25,18 @@ Choose per meaning: character for hero words (stagger about 45ms), word for sent
 - Variable font: animate weight/width axes for emphasis instead of color alone; check the font actually has the axis.
 - Text on a path: SVG textPath, animate startOffset as pure function of time; keep baseline readable, never decorative illegibility.
 - Ghost word: oversized outlined/faint word behind hero type fills white/minimal stages.
+
+## Named presets, chosen by meaning
+Keep a named preset vocabulary so a request like "scramble" or "liquid fill" maps to one known move instead of a fresh invention each time (catalog adapted with credit from @digify.product / Digify Motion on TikTok, 33s, "20 Text Animations"; names are generic technique names, never copy their stage, palette or copy). Pick by the word's job, one hero preset per scene, supporting text stays calm:
+
+- Calm / editorial: fade-up, blur-in (focus pull with corner brackets when framing matters), tracking-expand (letter-spacing opens and settles), marker-highlight (accent sweep or underline draws under the key word after it lands), word-stagger, rise-squiggle (hand-drawn underline draws in as the word rises).
+- Data / tech: typewriter (caret visible, per-character cadence, caret stops blinking once done), number count-up (tabular figures so width never jitters, lands on the exact real number, unit/label arrives with it), scramble-decode (random glyphs lock into the real letters left to right), decode-marker (a solid block sweeps across revealing glyphs behind it), RGB glitch (channel split + slice displacement, 2-4 frames on a beat, never sustained).
+- Playful / impact: letter-flip (each glyph flips on its axis with a short stagger), sine-wave (per-letter phase offset, one pass, settles flat), blur-bounce (drops in blurred, one squash, resolves sharp), zoom-shake (scale punch with a few decaying shake frames for a hit word like BOOM), strike-rotate (line strikes through as the word tilts, for negation or a crossed-out old price).
+- Dimensional: split-reveal (glyph halves part and rejoin), 3D-extrude (depth layers trail the face as it tilts in), liquid-fill (outline word fills bottom-up like a vessel), outline-extrude (outlined face with extruded depth, glow optional).
+
+Preset rules: every preset ends on the exact final text, fully legible and still enough to read; the effect is the entrance, not a loop fighting the hold. Scramble/typewriter/decode never hide meaning from assistive tech (full text in aria-label from frame one) and never run so long the viewer waits for the word. Count-up only for real numbers. Reduced motion or a static export shows the settled final frame. Two impact presets in one scene cancel each other; sequence them across scenes instead.
+
+Catalog / showcase format, when the piece itself demonstrates effects: same stage, same word length class, one preset at a time about 1-1.5s each, a persistent checklist with progress (n/total) and checkmarks ticking as each preset completes, then a recap grid replaying every preset at once before the single CTA. The checklist is the retention device: viewers stay to see the list finish.
 
 ## Timing
 Entrance about 450ms, exit about 320ms, springs closed-form, no linear robotic easing outside tickers. Holds drift slightly; near-static frames under 5%. Beat-sync: word arrival is the sound hit, within 50ms.
