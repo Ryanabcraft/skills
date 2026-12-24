@@ -1,6 +1,6 @@
 ---
 name: ship-it
-description: Publish finished work and prove it is live. Pre-flight checks, visible version bump, changelog, tag and release, deploy, cache-aware live verification, staged rollout when available, and a rollback plan written before shipping. Use when deploying a site or app, cutting a release, publishing a package or installer, or whenever the user says ship, publish, deploy, or release. Auto-trigger PT/EN: publicar, deploy, release, subir, ship, lançar.
+description: "Publish finished work and prove it is live. Pre-flight checks, visible version bump, changelog, tag and release, deploy, cache-aware live verification, staged rollout when available, and a rollback plan written before shipping. Use when deploying a site or app, cutting a release, publishing a package or installer, or whenever the user says ship, publish, deploy, or release. Auto-trigger PT/EN: publicar, deploy, release, subir, ship, lançar."
 ---
 
 # Ship It
