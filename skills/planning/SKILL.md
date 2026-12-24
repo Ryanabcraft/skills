@@ -1,6 +1,6 @@
 ---
 name: planning
-description: Turn a vague idea into a confirmed plan by interviewing the user over a design tree, asking only the frontier questions whose prerequisites are settled, each with a recommended answer. Use before a big build, redesign, purchase, migration, or any work with open decisions, and whenever the user asks to be grilled or to stress-test a plan. Do not use for a direct order with no open decision. Auto-trigger PT/EN: planejar, plano, migração, decisão, planning.
+description: "Turn a vague idea into a confirmed plan by interviewing the user over a design tree, asking only the frontier questions whose prerequisites are settled, each with a recommended answer. Use before a big build, redesign, purchase, migration, or any work with open decisions, and whenever the user asks to be grilled or to stress-test a plan. Do not use for a direct order with no open decision. Auto-trigger PT/EN: planejar, plano, migração, decisão, planning."
 ---
 
 # Planning
