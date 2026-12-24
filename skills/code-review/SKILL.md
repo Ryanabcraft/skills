@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Review a diff, branch, PR, or work in progress for real bugs first. Pin the fixed point, check spec and standards as separate axes, verify every finding against the code, and report by severity with file and line. Use when asked to review code, before merging, after a feature or tricky fix, or when fresh eyes are needed. No style nitpick flood. Auto-trigger PT/EN: revisar código, PR, diff, review.
+description: "Review a diff, branch, PR, or work in progress for real bugs first. Pin the fixed point, check spec and standards as separate axes, verify every finding against the code, and report by severity with file and line. Use when asked to review code, before merging, after a feature or tricky fix, or when fresh eyes are needed. No style nitpick flood. Auto-trigger PT/EN: revisar código, PR, diff, review."
 ---
 
 # Code Review
