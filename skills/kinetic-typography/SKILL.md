@@ -1,6 +1,6 @@
 ---
 name: kinetic-typography
-description: Animate text as the hero: word/character/line staggers, mask reveals, variable-font weight, text on a path, lyric and title cards. Use when typography carries the video or page. Auto-trigger PT/EN: tipografia animada, texto herói, título cinético, kinetic type.
+description: "Animate text as the hero: word/character/line staggers, mask reveals, variable-font weight, text on a path, lyric and title cards. Use when typography carries the video or page. Auto-trigger PT/EN: tipografia animada, texto herói, título cinético, kinetic type."
 ---
 
 # Kinetic Typography
