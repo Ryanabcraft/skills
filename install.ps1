@@ -130,6 +130,7 @@ try {
   Expand-Archive $refZip -DestinationPath $refTmp
   $refSrc = Join-Path $refTmp "skills-main\references"
   $feSrc = Join-Path $refTmp "skills-main\skills\frontend-design"
+  $mdExamples = Join-Path $refTmp "skills-main\examples\motion-design"
   $copied = 0
   foreach ($root in $skillRoots) {
     if (-not (Test-Path $root)) { continue }
@@ -152,6 +153,12 @@ try {
           Copy-Item "$subSrc\*" $subDest -Recurse -Force
         }
       }
+    }
+    $mdDir = Join-Path $root "motion-design"
+    if ((Test-Path (Join-Path $mdDir "SKILL.md")) -and (Test-Path $mdExamples)) {
+      $mdDest = Join-Path $mdDir "examples"
+      New-Item -ItemType Directory -Force -Path $mdDest | Out-Null
+      Copy-Item "$mdExamples\*" $mdDest -Recurse -Force
     }
   }
   Write-Host "Reference catalog copied into $copied installed skill folder(s); frontend appendices verified."
