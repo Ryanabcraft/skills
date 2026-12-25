@@ -1,6 +1,6 @@
 ---
 name: motion-apple
-description: "Apple-style motion base for any subject: white/light stage, small centered sentence arriving word by word with blur, calm spring morphs, one hero per frame, real photos/screenshots/material of the subject, scenes and words invented fresh for each subject — never the same script, objects, or ending twice. Use for Apple-style product/brand motion, premium minimal launch clips, montion apple, estilo Apple, fundo branco letras no meio."
+description: "Apple-style motion base for any subject: white/light stage, small centered sentence arriving word by word with blur, calm spring morphs, constant animation never slides, overlapping scenes, camera drift, one hero per frame, real photos/screenshots/material of the subject, scenes and words invented fresh for each subject — never the same script, objects, or ending twice. Use for Apple-style product/brand motion, premium minimal launch clips, montion apple, estilo Apple, fundo branco letras no meio."
 ---
 
 # Motion Apple
@@ -8,6 +8,8 @@ description: "Apple-style motion base for any subject: white/light stage, small 
 > **This skill is a base, not a script.** What is fixed is the Apple grammar: light stage, centered type arriving word by word, calm springs, one hero per frame, generous negative space, real material of the subject. What is NEVER fixed: the words, the scenes, the objects, the order, the ending. Every film is written fresh for its subject. Reusing the reference film's beats, phrases, pill/card/phone/player sequence, emoji pill, or DM ending because "the template says so" is a failure of this skill, not fidelity to it.
 
 > **No excuses. Do it right the first time.** Verify the actual rendered result before delivering: extract frames from the final MP4, look at them, measure timing and loudness. A defect you could have caught by checking is your defect: fix it, re-verify, deliver the fixed result. Never deliver a slide deck with fades and call it Apple-style.
+>
+> **Constant animation, never slides.** This is motion, not a deck: something meaningful moves in every frame from first to last. Scenes overlap, heroes keep travelling, the camera keeps drifting. A frame that could be a screenshot of a presentation — settled, waiting, dead — is a defect unless it is a declared readable hold (section 2). If the film can be understood from stills alone with nothing lost, it is slides; rebuild the choreography.
 
 Grammar measured from @brandlogistics' 34.4s Apple-style film (TikTok 7710005845664255265, credited; grammar only, never its text, logos, scenes, or footage), cross-checked against Apple HIG Motion and WWDC *Designing Fluid Interfaces*. Their site brandlogistics.nl sells skill-file packages for this workflow; never copy paid packages, prompts, or text. Clone the style, never the Apple brand, logo, product shots, or SF font files (use Inter or system-ui). Hard stops: deception, inaccessible or broken results, invented facts, unsafe or unlawful instructions, passing off others' work as your own.
 
@@ -37,11 +39,14 @@ Publish flow: render -> gate (section 5) on the final file -> versioned filename
 
 ## 2. The base motion
 
-- **Word-by-word sentence:** words arrive in reading order at speaking pace, stagger **260–320ms**, synced to narration word timestamps when voice exists. Each word: opacity 0→1, blur 12px→0, y +14px→0, scale 1.04→1, over **450ms**, long ease-out (`cubic-bezier(0.16,1,0.3,1)`). Sentence re-centers smoothly as it grows, never jumps. One payoff phrase may land in the accent. Hold finished sentence **0.8–1.2s** readable.
+- **Word-by-word sentence:** words arrive in reading order at speaking pace, stagger **260–320ms**, synced to narration word timestamps when voice exists. Each word: opacity 0→1, blur 12px→0, y +14px→0, scale 1.04→1, over **450ms**, long ease-out (`cubic-bezier(0.16,1,0.3,1)`). Sentence re-centers smoothly as it grows, never jumps. One payoff phrase may land in the accent. The finished sentence stays readable **0.8–1.2s** — but readable is not frozen: during that window the sentence drifts (slow scale 1→1.015 or y travel ~6px), the next hero is already entering at the edge or morphing beneath, or the camera push continues. Text never sits pixel-static while the film waits.
 - **Morphs, not cuts:** scene changes are morphs, blur-throughs, or a deliberate inversion. Morph geometry (x, y, w, h, radius) over **700–900ms** on a spring, damping ratio **0.9**, response **0.55s**; 4–8px blur mid-morph resolving on land; content crossfades after the shape is ~70% arrived. Which object morphs into what is the subject's choice: photo→device, card→chart, logo→button, screenshot→full frame. Zero hard cuts unless the user asks for one.
 - **Typing** (only when the subject involves text input): **45–60ms/char**, blinking caret, real text exactly as scripted, finished before the beat ends.
-- **Chips, cards, rows:** stagger **160–180ms**, spring settle, slight rise/rotation resolving to 0, blur resolving on land. Content is the subject's real features/numbers, max 3–4 visible.
-- **Calm regime:** deliberate holds are the style. Something small stays alive (caret, timer sweep, subtle scale breathing) but nothing bounces, spins, shakes, or flies across frame. Camera static; scale belongs to objects. No parallax rooms, particles, light sweeps, gradient text.
+- **Chips, cards, rows:** stagger **160–180ms**, spring settle, slight rise/rotation resolving to 0, blur resolving on land. Content is the subject's real features/numbers, max 3–4 visible. After landing, cards keep a slow drift/parallax offset from each other; they never park.
+- **Overlap is mandatory:** the next scene starts **300–500ms before** the current one settles. Settle-then-next (element lands, film pauses, next element starts) is banned — it is the slide tell. Choreograph one continuous chain: word arrival → hero morph begins under the last words → camera push carries into the next composition → cards stagger while the hero is still travelling. At any timestamp, at least one of these is mid-flight: type, hero geometry, camera, or a staggered group.
+- **Camera always alive:** slow push-in or pull-back (scale 1→1.04–1.08 across a scene), gentle pan following the hero, or parallax between sentence, hero, and shadow layers at different rates. Camera moves are slow and smooth — Apple calm, not handheld — but never zero. A locked-off camera for a whole scene is a fail unless declared as a readable hold.
+- **Hero never parks:** photos slowly scale/pan inside their frame (Ken Burns, subtle), screenshots scroll or zoom toward the feature being named, devices rotate a few degrees or travel across the stage, numbers count or sweep. Between beats the hero is travelling toward its next state, not waiting for it.
+- **Calm regime, constant motion:** calm means smooth springs, no bounce/spin/shake/fly-across, no particles, light sweeps, or gradient text. Calm does NOT mean still. Deliberate readable holds are the only exception: declare each hold in the storyboard with start, duration (max **1.2s**, end card max **1.5s**), and what the viewer is reading; even then a micro-drift (scale, caret, progress sweep) keeps pixels alive. Undeclared stillness is dead time and fails the gate.
 - **Audio:** narration carries timing when present; music under voice; soft whoosh/pop only on morph landings, synced within 50ms. Measure loudness (~-14 LUFS social default) and true peak; never claim audio was heard when only measured.
 
 ## 3. Scene building blocks (pick and order per subject)
@@ -50,12 +55,12 @@ These are ingredients, not a sequence. A film uses the ones its subject needs, i
 
 - **Sentence scene:** centered words build the claim; accent on the payoff.
 - **Photo hero:** real photo rises/morphs in large on the light stage, caption sentence above or below.
-- **Screenshot/device scene:** real UI in a device or browser frame, camera-static, UI state changes by morph/crossfade, callout chips naming real features.
+- **Screenshot/device scene:** real UI in a device or browser frame, camera pushing in while UI state changes by morph/crossfade and the view zooms toward the feature being named, callout chips naming real features.
 - **Number scene:** one real number counts or lands large with a small sentence; source real.
 - **Comparison:** before/after or A/B as two calm cards, one accent marking the winner.
 - **Card row:** 3–4 real proof/feature cards stagger in with real captions.
 - **List scene:** short lines arrive one by one beside a hero, each checkable fact.
-- **Logo/ending scene:** subject's real logo or name lockup, URL/date/price/CTA as the subject demands, final hold 1.5s+, end composed, never fade to empty.
+- **Logo/ending scene:** subject's real logo or name lockup, URL/date/price/CTA as the subject demands, declared readable hold max 1.5s with micro-drift, end composed, never fade to empty, never frozen.
 - **Inverted scene:** black stage, white type/object, only when contrast serves the story.
 
 Anti-repetition check before rendering: list the scenes; if words, objects, or order match the reference film or the last film made with this skill, rewrite. The reference's specific beats (answer pill, search pill with blue links, emoji pill, DM keyword ending) appear only when the subject genuinely is about that.
@@ -76,6 +81,12 @@ function spring(t,t0,zeta=0.9,resp=0.55){
   return 1-Math.exp(-zeta*w*x)*(Math.cos(wd*x)+zeta*w/wd*Math.sin(wd*x));
 }
 const wordU=(t,t0,i)=>easeOut(seg(t,t0+i*0.29,t0+i*0.29+0.45));
+// Constant motion: every scene gets a camera drift and hero travel so no
+// frame is pixel-static outside a declared readable hold.
+const camScale=(t,t0,t1,amt=0.05)=>1+amt*seg(t,t0,t1);          // slow push
+const drift=(t,t0,t1,px=8)=>px*seg(t,t0,t1);                     // hero travel
+const parallax=(t,t0,t1,depth)=>drift(t,t0,t1,10*depth);         // per-layer rate
+const overlapStart=(prevSettle,ms=0.4)=>prevSettle-ms;           // next scene early
 function morphRect(t,t0,a,b,dur=0.8){
   const u=spring(t,t0,0.9,0.55), s=seg(t,t0,t0+dur);
   return {x:lerp(a.x,b.x,u),y:lerp(a.y,b.y,u),w:lerp(a.w,b.w,u),
@@ -92,12 +103,13 @@ DOM/SVG stage preferred (real text, real images, hairlines); canvas only for a s
 2. **Subject check:** real photos/screenshots/material of the subject present where they exist, sourced and credited in the report; facts and numbers real; no invented UI presented as the real product.
 3. **Freshness check:** words, scenes, objects, and ending written for this subject; not the reference film's script and not a copy of the previous film's structure.
 4. White/light stage, centered sentence type, one accent per scene, one hero per frame, generous negative space.
-5. Word stagger 260–320ms synced to narration when voice exists; sentences hold >=0.8s; morphs 700–900ms spring-settled with resolving blur; no hard cuts, no linear easing, no bounce on calm objects.
-6. Duration/resolution/fps as contracted; loudness and true peak measured; "measured, not heard" stated when true.
-7. No Apple logo, product shot, SF font file, or reference text/footage reused.
+5. Word stagger 260–320ms synced to narration when voice exists; sentences readable >=0.8s with drift, never frozen; morphs 700–900ms spring-settled with resolving blur; no hard cuts, no linear easing, no bounce on calm objects.
+6. **Constant-motion measurement on the final MP4:** decode frames and compute mean absolute frame difference (or SSIM) per frame pair. Near-static frames (MAD below a stated threshold, e.g. <0.15/255 mean) must be **<5% of total** and the **longest undeclared dead stretch <=0.4s**; report both numbers and the worst stretch timestamp. Declared readable holds are excluded only if declared in the storyboard before rendering, each <=1.2s (end card <=1.5s), and they must still show micro-drift pixels. Grain, particles, HUD, or blinking caret alone never count as motion. Also verify overlap: at scene boundaries the next scene's first movement starts 300–500ms before the previous settles; settle-then-next anywhere is a fail. A film that passes stills but fails these numbers is slides — fix choreography, not the threshold.
+7. Duration/resolution/fps as contracted; loudness and true peak measured; "measured, not heard" stated when true.
+8. No Apple logo, product shot, SF font file, or reference text/footage reused.
 
-Failing any item = fix and re-render the affected segment. Known failure modes (all fail): same script/words/objects as the reference or last film, fake drawn UI while real screenshots exist, tiny sentence/objects lost in empty stage, placeholder bars, gray mid-inversion frame, typing unfinished when the beat ends, slide deck with fades.
+Failing any item = fix and re-render the affected segment. Known failure modes (all fail): same script/words/objects as the reference or last film, fake drawn UI while real screenshots exist, tiny sentence/objects lost in empty stage, placeholder bars, gray mid-inversion frame, typing unfinished when the beat ends, slide deck with fades, settle-then-next choreography, locked-off camera for a whole scene, hero parked between beats, undeclared dead stretch over 0.4s, near-static frames at or above 5%.
 
 ## Credits
 
-Grammar measured from @brandlogistics' TikTok film (7710005845664255265); Apple HIG Motion and WWDC *Designing Fluid Interfaces* for spring parameters; measured Apple launch-film studies (one idea per frame, calm holds) as cross-checks. Take the grammar, never content, logos, scenes, or footage.
+Grammar measured from @brandlogistics' TikTok film (7710005845664255265); Apple HIG Motion and WWDC *Designing Fluid Interfaces* for spring parameters; measured Apple launch-film studies (one idea per frame, constant calm motion, overlap) as cross-checks. Take the grammar, never content, logos, scenes, or footage.
