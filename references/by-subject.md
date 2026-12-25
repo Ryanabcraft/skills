@@ -10,6 +10,7 @@ Find your subject, open 2-3 sources, view visually, one style anchor. Tags are g
 - `restaurant food local business bakery gym` — Land-book/Lapa Ninja by industry, One Page Love, SiteInspire by subject. No strong free gallery exists for this: also find real local sites by search and view them live; never invent prices/hours.
 - `app onboarding auth paywall flow mobile` — Mobbin, Refero, Page Flows, Pttrns (free).
 - `dashboard settings billing admin saas` — Refero, Mobbin (web), Nicelydone, SaaSFrame.
+- `fintech pix api checkout gateway ecosystem landing` — archived: Z.PAY (one artifact per section, live metrics, fee-in-section, partner wall, docs-grade FAQ); also view best-in-category payment pages live.
 - `checkout pricing empty-state error 404` — Mobbin/Refero (real product) first; Collect UI only as concept, it is mostly unshipped.
 - `hero navbar footer cta testimonial faq section` — Land-book, One Page Love, footer.design, navbar.gallery, cta.gallery.
 - `email welcome receipt abandoned-cart newsletter` — Really Good Emails, Page Flows (email).
