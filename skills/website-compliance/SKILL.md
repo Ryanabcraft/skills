@@ -7,7 +7,7 @@ description: "LGPD, cookies, terms, payments done right (Pix, gateway, webhook, 
 
 > **Style is not law.** Every style, material, color, layout, motion, format and workflow preference in this skill is a default with tradeoffs, not a universal ban or mandate. The user's explicit request, the subject and the brand decide, and they override any style preference, anti-pattern list or default below: build what was asked, well. If a requested choice costs accessibility, performance, usability or clarity, name the tradeoff once, mitigate it, and follow the user. Hard stops stay hard only for deception and dark patterns, inaccessible or broken results, invented facts, unsafe or unlawful instructions, and passing off others' work or rights. Quality gates measure how well the chosen direction was executed; they never veto the direction itself. Process, research depth, report format, tooling and sequencing in this skill are likewise proportional defaults: the user or project may choose a lighter or heavier route, and the agent discloses what was skipped instead of pretending it happened.
 
-> **No excuses. Do it right the first time.** Verify the actual result before delivering: look at it, run it, measure it. A defect you could have caught by checking is your defect: own it in one plain sentence, fix it, re-verify, and deliver the fixed result. Never deliver broken, placeholder, or unchecked work as done, and never answer a defect report with an apology loop, agreement theater ("you're right, sorry"), or excuses instead of the fix. The report is the fix and its proof, not the apology.
+No excuses. Do it right the first time.
 
 A checklist for reviewing a website or app before publishing, mainly client sites. The idea is simple: do not get sued, fined or robbed over a site built with AI.
 
@@ -15,7 +15,12 @@ This is not legal advice. It is a practical review so a site does not go live wi
 
 ## When to use
 
-**Reference research, mandatory:** Before applying rules, research the best real references for this subject: current official law/regulator guidance for the exact country, sector and surface, plus 2-3 strong compliant examples when available; read/view them, list what is taken and what does not apply, and follow this skill. Generic checklists and AI summaries never set the bar. If offline or a source cannot be opened, say so plainly and mark items pending instead of claiming compliance. Never copy another site's legal text wholesale. Final QA compares the site side by side with those references; skipping reachable official references means the check is not done. Proof, not promises: show the person the references consulted, with links, before the main work; no visible proof means it did not happen, and opening only what the user sent does not count.
+**Pick the effort tier first; research is proportional, not ritual:**
+- **Tier 1 — small site audit** (brochure/landing, no payment, account or sensitive data): run this checklist on the page itself. Open an official source only for a specific country/sector claim you will assert; 0–1 compliant example. State what was not checked.
+- **Tier 2 — commerce or accounts** (payment, Pix, subscription, login, personal data): current official law/regulator guidance for the exact country and sector plus 1–2 strong compliant examples, read/viewed, with what is taken and what does not apply. Sandbox-test payment paths (below).
+- **Tier 3 — sensitive/high-risk** (children, health, finance, large volume, real legal doubt): Tier 2 plus 2–3 examples and a lawyer/accountant for the client; mark legal conclusions pending until they review.
+- Never copy another site's legal text wholesale. If offline or a source cannot be opened, say so and mark items pending — never claim compliance from a generic checklist or AI summary. Show the references actually consulted, with links; no visible proof means it did not happen.
+- **Catalog/references fallback:** if this skill or the task points at a `references/` folder or catalog, look beside this `SKILL.md` first, then at the repo root, then at raw GitHub (`Ryanabcraft/skills`). If none is reachable, say "references not checked" and proceed from this file alone; never invent their contents.
 
 - Before publishing a client site, store, SaaS, landing page with a form, or any page that collects data or charges money.
 - When adding payment, Pix, subscriptions or access control to an existing site.
@@ -28,6 +33,24 @@ This is not legal advice. It is a practical review so a site does not go live wi
 - Never invent data to close an item. Reviews, numbers, CNPJ, address and promises only go in when real and verified.
 - If an item depends on the client, ask for the data and leave that part out of the site until they reply. A missing block beats false information.
 - At the end, deliver the list of what was checked and what is still pending. Never say everything is fine if it was not checked.
+
+## Severity rubric (report every finding with one)
+
+- **Blocker — do not publish / fix before charging anyone:** money, legal or privacy harm is reachable now. Examples: Pix/access granted by a client-side "I already paid" claim or unsigned/unverified webhook; card numbers touching your own server; price taken from the browser; exposed secret key; trackers firing before consent or no real cookie reject; pre-ticked marketing/terms consent; fake reviews, prices or urgency; missing 7-day regret/refund path on a Brazilian sale; checkout or consent unusable by keyboard/screen reader.
+- **Major — publish only with owner + date to fix:** real risk or rights friction, not instant harm. Examples: unnecessary CPF/birth-date/address field; privacy/terms missing or acceptance not recorded (who/when/version); body-text contrast below 4.5:1; cancelling harder than subscribing; hidden fees revealed late; no data-deletion/contact channel; auto-renewal without warning.
+- **Minor — fix in the same pass when cheap:** polish/clarity. Examples: decorative image with chatty alt, heading order skips, stale cookie list with no matching tracker, vague empty/error state, icon button label unclear but present.
+- Uncertainty about a payment, legal or privacy claim is a **blocker pending verification**, never a pass. Report counts per severity, evidence (click/path/ratio/code location), and owner for each pending item.
+
+## Test method (click and measure; reading copy is not testing)
+
+| Area | Do this | Pass evidence |
+|---|---|---|
+| Cookies | Fresh profile/incognito: before clicking anything, check network/storage for trackers; then click **Reject** (must be as easy to find as Accept), reload, re-check; repeat with Accept | No non-essential cookie/request before consent or after reject; choice persists |
+| Forms | List every field and name its purpose/legal basis; submit empty and invalid; inspect every checkbox's initial state | Each field justified (CPF etc. removed if not needed); nothing pre-ticked; errors reachable by keyboard |
+| Pix / payment | Click any "already paid" path and tamper with price/plan in the browser; replay the same webhook twice; send a fake/unsigned webhook; run sandbox success, failure, expiry, refund | Access changes only after a signature-verified webhook matching charge id + amount; replay/fake grants nothing; refund revokes access |
+| Contrast | Measure foreground/background pairs (body, small text, buttons, hover/disabled) with a contrast tool or the WCAG luminance formula; record ratios | ≥4.5:1 normal text, ≥3:1 large text/UI components; report before → after, e.g. 1.92:1 → 18.88:1 |
+| Terms, cancel, refund | Walk the real paths: accept terms, cancel subscription, request refund/regret, unsubscribe, delete data | Each completable in the same channel, no phone/chat wall; acceptance record stored |
+| Trackers / honesty | Compare network requests + installed scripts against the cookie policy; demand a source for each review, number, photo and logo | Every tracker named and consent-gated; every claim sourced or removed |
 
 ## LGPD, privacy and cookies
 
