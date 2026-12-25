@@ -5,19 +5,25 @@ description: "Find the real cause of a bug before fixing it. Build a tight repro
 
 # Debugging
 
-> **Style is not law.** Every style, material, color, layout, motion, format and workflow preference in this skill is a default with tradeoffs, not a universal ban or mandate. The user's explicit request, the subject and the brand decide, and they override any style preference, anti-pattern list or default below: build what was asked, well. If a requested choice costs accessibility, performance, usability or clarity, name the tradeoff once, mitigate it, and follow the user. Hard stops stay hard only for deception and dark patterns, inaccessible or broken results, invented facts, unsafe or unlawful instructions, and passing off others' work or rights. Quality gates measure how well the chosen direction was executed; they never veto the direction itself. Process, research depth, report format, tooling and sequencing in this skill are likewise proportional defaults: the user or project may choose a lighter or heavier route, and the agent discloses what was skipped instead of pretending it happened.
-
-> **No excuses. Do it right the first time.** Verify the actual result before delivering: look at it, run it, measure it. A defect you could have caught by checking is your defect: own it in one plain sentence, fix it, re-verify, and deliver the fixed result. Never deliver broken, placeholder, or unchecked work as done, and never answer a defect report with an apology loop, agreement theater ("you're right, sorry"), or excuses instead of the fix. The report is the fix and its proof, not the apology.
+> Process depth in this skill is proportional to the bug (see Tiers). The user's explicit request overrides defaults; disclose what was skipped instead of pretending it happened.
 
 One strong skill, adapted in own words from obra/superpowers systematic-debugging (MIT), mattpocock/skills diagnosing-bugs (MIT), and ronsilver/agent-covenant debugging-expert (MIT). Credit stays here. The guidance below is rewritten and merged, not copied.
 
-## Iron law
+## Iron law and priority rule
 
-**Reference research, mandatory:** Before fixing, research the best real references for this subject: official docs/issues for the exact error, version and stack, plus 2-3 strong worked examples when available; read/watch them, list what is taken and what does not apply, and test hypotheses against that evidence. If offline, say so and rely on local reproduction and logs as the fallback. Never paste protected code or answers wholesale. Final QA compares the fix against the reference behavior; skipping reachable references means the debug is not done. Proof, not promises: show the person the references consulted, with links, before the main work; no visible proof means it did not happen, and opening only what the user sent does not count.
+**Priority rule — this resolves every conflict below: reproduce-first is the iron law; research is proportional.** No fix before a reproduced failure and a testable hypothesis. Reference lookup serves that loop, never replaces it: a known error class or a local bug needs no web research; unknown library/API behaviour means check the official docs or source for the exact version; an unfamiliar error string means look that string up. Never research instead of reproducing, and never let research delay a repro you can already run.
 
-No fix before a reproduced failure and a testable hypothesis. Random fixes waste time, mask the cause, and create new bugs. A symptom patch is a failed fix, even when the symptom disappears.
+Random fixes waste time, mask the cause, and create new bugs. A symptom patch is a failed fix, even when the symptom disappears. Urgency is not an exception: systematic debugging is faster than guess-and-check thrashing, especially under pressure.
 
-Urgency is not an exception. Systematic debugging is faster than guess-and-check thrashing, especially under pressure.
+No excuses. Do it right the first time.
+
+## Tiers: pick the smallest that fits, escalate on evidence
+
+- **Tiny** — local bug, known error class, obvious seam. Requires: one repro command seen red, one falsifiable hypothesis, one change, the same command green, plus the nearest existing test. No web research, no hypothesis list, one-line report (cause + proof).
+- **Standard** — unclear cause, multi-file, or a regression. Requires: a tight feedback loop (Phase 1), minimised repro, 3-5 ranked hypotheses, one-variable probes, a regression test, surrounding tests, and the four-part report. Research only for the unknown parts: unfamiliar error, library, or API behaviour.
+- **Hard** — flaky/race, performance, production, environment-only, or two fixes already failed. Requires everything in Standard plus what the bug class demands: reproduction rate, bisection, boundary logging, docs/issues for the exact version and stack, and defense-in-depth after the cause is proven.
+
+Escalate a tier when the repro will not go red, the top hypothesis dies, the bug crosses a component boundary, or a fix fails. De-escalate never skips the iron law: even Tiny reproduces before it fixes.
 
 ## Believe the report first
 
@@ -69,11 +75,11 @@ For a regression with a known-good past, bisect instead of reading history: `git
 
 ## Phase 3: Rank hypotheses, then test
 
-Generate 3 to 5 ranked hypotheses before testing any of them. One hypothesis anchors you on the first plausible idea. Each must be falsifiable and state its prediction:
+Standard and Hard: generate 3 to 5 ranked hypotheses before testing any of them. Tiny: one falsifiable hypothesis is enough. One hypothesis anchors you on the first plausible idea. Each must be falsifiable and state its prediction:
 
 > I think X is the cause because Y. If so, changing Z will make the loop pass, and removing Z will make it fail again.
 
-Include at least one hypothesis that indicts your own recent work and one that indicts the environment difference between your check and the user's report: stale cache, old published file, different version, untested width, real data shape.
+In that list include at least one hypothesis that indicts your own recent work and one that indicts the environment difference between your check and the user's report: stale cache, old published file, different version, untested width, real data shape.
 
 Test the top hypothesis with the smallest possible probe. One variable at a time. If the probe fails, revert it completely before testing the next hypothesis. Stacked probes produce evidence nobody can read.
 
@@ -117,7 +123,7 @@ Same loop, numeric signal: one command that prints the metric, run before and af
 
 ## Report like an adult
 
-Close with four things, in plain words:
+Standard and Hard close with four things, in plain words (Tiny: cause and proof in one line):
 
 1. Cause: what actually broke, in one or two sentences.
 2. Evidence: the loop that failed, and what it does now.
