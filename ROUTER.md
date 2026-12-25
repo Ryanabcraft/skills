@@ -28,6 +28,7 @@ old one unless it still governs part of the work.
 | grill-me, me pergunta, stress-test, plano vago, antes de construir | `grill-me` (then build skill) |
 | planejar, migração, compra grande, decisão aberta | `planning` |
 | vídeo motion, montion, motion graphics, showreel, animação de logo, clip | `motion-design` |
+| motion Apple, montion apple, estilo Apple, igual ao vídeo, premium minimalista | `motion-apple` |
 | demo do produto/site/app, vídeo de lançamento com screenshots | `product-demo-video` |
 | vídeo explicativo, como funciona, narrado, educacional | `explainer-video` |
 | editar vídeo gravado, cortar silêncio, footage | `video-editing` |
