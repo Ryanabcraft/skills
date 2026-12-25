@@ -116,7 +116,7 @@ if (Get-Command npx -ErrorAction SilentlyContinue) {
 # skill folder (skills look for references/ beside their SKILL.md first),
 # and re-copy frontend-design appendices/examples in case a CLI stripped
 # subfolders. Only folders that already hold our skills are touched.
-$skillNames = @("frontend-design","website-compliance","gsap-animation","webgl-animation","debugging","security-check","ship-it","research","code-review","planning","motion-design","chart-animation","kinetic-typography","product-demo-video","explainer-video","lower-thirds","caption-animation","video-editing","social-ad-design","ux-design","app-idea-mining","grill-me")
+$skillNames = @("frontend-design","website-compliance","gsap-animation","webgl-animation","debugging","security-check","ship-it","research","code-review","planning","motion-design","motion-apple","chart-animation","kinetic-typography","product-demo-video","explainer-video","lower-thirds","caption-animation","video-editing","social-ad-design","ux-design","app-idea-mining","grill-me")
 if ($Scope -eq "global") {
   $skillRoots = @(".agents\skills",".claude\skills",".codex\skills",".cursor\skills",".gemini\skills",".copilot\skills",".config\opencode\skills",".codeium\windsurf\skills",".cline\skills",".roo\skills",".config\zed\skills",".config\goose\skills",".qoder\skills",".warp\skills",".openclaw\skills",".pi\skills",".kiro\skills",".augment\skills",".continue\skills",".config\amp\skills") | ForEach-Object { Join-Path $HOME $_ }
 } else {
@@ -184,6 +184,7 @@ execute. Vague build with open decisions: grill-me first.
 - UX/usabilidade/checkout/formulario/onboarding/acessibilidade -> ux-design
 - grill-me/me pergunta/plano vago -> grill-me; planejar/decisao -> planning
 - video motion/motion graphics/showreel -> motion-design
+- Apple-style motion/montion apple/estilo Apple -> motion-apple
 - demo de produto -> product-demo-video; explicativo -> explainer-video
 - editar footage -> video-editing; legenda animada -> caption-animation
 - grafico animado -> chart-animation; tipografia animada -> kinetic-typography
