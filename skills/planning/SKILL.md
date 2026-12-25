@@ -7,15 +7,23 @@ description: "Turn a vague idea into a confirmed plan by interviewing the user o
 
 > **Style is not law.** Every style, material, color, layout, motion, format and workflow preference in this skill is a default with tradeoffs, not a universal ban or mandate. The user's explicit request, the subject and the brand decide, and they override any style preference, anti-pattern list or default below: build what was asked, well. If a requested choice costs accessibility, performance, usability or clarity, name the tradeoff once, mitigate it, and follow the user. Hard stops stay hard only for deception and dark patterns, inaccessible or broken results, invented facts, unsafe or unlawful instructions, and passing off others' work or rights. Quality gates measure how well the chosen direction was executed; they never veto the direction itself. Process, research depth, report format, tooling and sequencing in this skill are likewise proportional defaults: the user or project may choose a lighter or heavier route, and the agent discloses what was skipped instead of pretending it happened.
 
-> **No excuses. Do it right the first time.** Verify the actual result before delivering: look at it, run it, measure it. A defect you could have caught by checking is your defect: own it in one plain sentence, fix it, re-verify, and deliver the fixed result. Never deliver broken, placeholder, or unchecked work as done, and never answer a defect report with an apology loop, agreement theater ("you're right, sorry"), or excuses instead of the fix. The report is the fix and its proof, not the apology.
-
 Adapted in own words from mattpocock/skills grill-me and grilling (MIT, Copyright Matt Pocock). Credit stays here. The guidance below is rewritten, not copied.
+
+No excuses. Do it right the first time.
 
 ## The point
 
-**Reference research, mandatory:** Before planning, research the best real references for this subject: official docs and 2-3 strong examples of the same kind of project/plan when available; read them, list what structure or risks are taken and what does not apply, and plan against that bar. If offline, say so and state assumptions as the fallback. Never copy protected plans or text wholesale. Final QA compares the plan against those references; skipping reachable references means the plan is not done. Proof, not promises: show the person the references consulted, with links, before the main work; no visible proof means it did not happen, and opening only what the user sent does not count.
+Most bad builds are decided badly, not coded badly. Planning means exposing the decisions the work depends on, settling each one with the user or by an explicit reversible default (below), and only then acting. A plan the user never confirmed is a guess with headings, and must be labeled as such, never as agreed.
 
-Most bad builds are decided badly, not coded badly. Planning means exposing every decision the work depends on, settling each one with the user, and only then acting. A plan the user never confirmed is a guess with headings.
+## Pick the tier first
+
+State the tier in the first message; the user can raise or lower it. Depth follows stakes, novelty and irreversibility, not habit.
+
+- **Banal / small** (familiar, low-stakes, easily reversed: a todo app, a small page, a routine script): short plan only — goal, assumptions/defaults, at most 3 frontier questions, first step, check. No reference corpus, no storyboard. Look up official docs only when a fact is actually needed.
+- **Standard** (most builds): frontier rounds as below, official docs plus 1-2 strong references when they would change a decision, risks and non-goals named.
+- **Flagship / complex** (novel, expensive, public-facing, or hard to reverse): full research — official docs and 2-3 strong real examples, read, with what is taken and what does not apply — plus a storyboard/walkthrough of the key flow before building. Final QA compares the plan against those references.
+
+Reference honesty at any tier: show links for references actually consulted; opening only what the user sent does not count as research. If a references catalog file is used, look for it beside this skill, then at the repo root, then via raw GitHub; if none is reachable, say the catalog was not checked instead of implying it was. If offline, say so and state assumptions as the fallback. Never copy protected plans or text wholesale.
 
 ## When to grill, when to just do it
 
@@ -39,7 +47,7 @@ The frontier is every decision whose prerequisites are already settled: the ques
 - Word each question so a plain yes accepts the recommendation. The user should be able to answer a whole round with "yes, yes, no, use the other one".
 - Recommend, do not just list options. A recommendation carries your judgement and gives the user something concrete to push against. State the trade-off in one line when it matters.
 - Keep a question whose answer depends on another question still open in this round for a later round. Asking it now forces the user to decide twice.
-- Keep rounds short. Five sharp questions beat fifteen soft ones. If the frontier is huge, the trunk is probably two goals; split it.
+- Keep rounds short, scaled by tier (banal/small: at most 3). Five sharp questions beat fifteen soft ones. If the frontier is huge, the trunk is probably two goals; split it.
 
 When the decision is what to include, present three lists in plain, easy words: add, optional (only if it compensates, with the limit), and reject (with the blunt reason). Explain each item by what the user will see and feel, not by jargon. For interface work, settle the surface mode early: persuade, operate, read or experience; it decides how much layout and motion freedom the rest of the plan gets.
 
@@ -55,8 +63,18 @@ One or two sentences framing the decision and why it matters.
 
 - Finding facts is the agent's job, never the user's. If a frontier question needs a fact from the codebase, the docs, the market, or the environment, look it up before asking. Never ask the user for anything you could check yourself.
 - Bring facts into the round as settled ground: "The current system already does X, so the open decision is Y."
-- Decisions belong to the user. Put each one to them and wait. Do not silently decide scope, price, audience, or taste on their behalf and present the result as agreed.
+- Decisions belong to the user. Put each one to them and give them a round to answer. Do not silently decide scope, price, audience, or taste on their behalf and present the result as agreed; the no-answer path below is explicit, never silent.
 - When the user answers with a correction instead of a choice, take the correction. It usually means the tree was wrong, not that they are being difficult.
+
+## No answer, partial answer, or "you decide"
+
+Never stall forever waiting, and never treat silence as consent. After one frontier round with no answer, a partial answer, or "you decide / whatever":
+
+1. Keep whatever was answered as settled. For the rest, state assumptions explicitly (A1, A2, ...) and pick **reversible defaults**: choices that are cheap to change later (layout, naming, default feature set, tech already in the project).
+2. Mark each defaulted choice as a decision point (D1, D2, ...) with the default taken, why, and how/when it can be reversed. Show this list first when the user returns, so they can veto in one pass.
+3. Proceed: finish the plan, and if building was the original request, take the smallest reversible step. Label the plan "unconfirmed — defaults taken", not "agreed".
+4. **Never default an irreversible choice**: spending or pricing commitments, publishing, deleting or destructively migrating data, account/identity actions, legal or audience commitments. Do everything reversible around it, name that one blocker once, and leave it pending an explicit yes.
+5. Do not re-ask the same round. New questions are only for new frontier branches or an irreversible blocker.
 
 ## Reshape the tree each round
 
@@ -73,10 +91,10 @@ One or two sentences framing the decision and why it matters.
 
 ## Confirm shared understanding, then act
 
-- The session is done when the frontier is empty: every branch visited, every fact looked up, nothing left silently assumed.
-- Close by restating the plan in the user's own terms: goal, settled decisions, non-goals, first step, and how success will be verified. Ask them to confirm.
-- Do not act on the plan before the user confirms shared understanding. Building early converts open decisions into sunk cost.
-- Confirmation covers the plan as stated. New scope, publishing, buying, account actions, or background work still need their own explicit permission.
+- The session is done when the frontier is empty: every branch visited, every fact looked up, and anything not settled by the user is an explicit marked default, never silently assumed.
+- Close by restating the plan in the user's own terms: goal, settled decisions, defaults taken (if any), non-goals, first step, and how success will be verified. Ask them to confirm.
+- Do not act beyond reversible steps before the user confirms, unless the no-answer path applies; then proceed only as that section allows. Building early on unmarked guesses converts open decisions into sunk cost.
+- Confirmation (and silence even more so) covers only the plan as stated. New scope, publishing, buying, account actions, or background work still need their own explicit permission.
 
 ## After confirmation
 
@@ -85,4 +103,4 @@ One or two sentences framing the decision and why it matters.
 - If the user reverses a decision mid-stream, stop immediately, confirm what has and has not happened yet, show the exact change, and let them decide again.
 
 ## Interview output contract and persistence (2026-12-23 batch)
-When enough is known to remove guesswork, stop asking and produce: concise spec summary, every assumption listed, open risks listed, then ask whether to turn it into an implementation plan. Long or multi-session work persists plan, findings and progress in files that survive a cleared conversation; short tasks do not create file litter. Credits adapted: Codesistency, Andre Lug.
+When enough is known to remove guesswork, stop asking and produce: concise spec summary, every assumption and defaulted decision point listed, open risks listed, then ask whether to turn it into an implementation plan — unless the user already asked to build or took the no-answer path, in which case proceed as above instead of asking again. Long or multi-session work persists plan, findings and progress in files that survive a cleared conversation; short tasks do not create file litter. Credits adapted: Codesistency, Andre Lug.
