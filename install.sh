@@ -168,6 +168,7 @@ if { command -v curl >/dev/null 2>&1 && curl -fsSL "https://codeload.github.com/
   tar -xzf "$REF_TMP/repo.tar.gz" -C "$REF_TMP"
   REF_SRC="$REF_TMP/skills-main/references"
   FE_SRC="$REF_TMP/skills-main/skills/frontend-design"
+  MD_EXAMPLES="$REF_TMP/skills-main/examples/motion-design"
   copied=0
   for root in $SKILL_ROOTS; do
     [ -d "$root" ] || continue
@@ -182,6 +183,10 @@ if { command -v curl >/dev/null 2>&1 && curl -fsSL "https://codeload.github.com/
       mkdir -p "$root/frontend-design/appendices" "$root/frontend-design/examples"
       cp -R "$FE_SRC/appendices"/. "$root/frontend-design/appendices"/ 2>/dev/null || true
       cp -R "$FE_SRC/examples"/. "$root/frontend-design/examples"/ 2>/dev/null || true
+    fi
+    if [ -f "$root/motion-design/SKILL.md" ] && [ -d "$MD_EXAMPLES" ]; then
+      mkdir -p "$root/motion-design/examples"
+      cp -R "$MD_EXAMPLES"/. "$root/motion-design/examples"/ 2>/dev/null || true
     fi
   done
   echo "Reference catalog copied into $copied installed skill folder(s); frontend appendices verified."
