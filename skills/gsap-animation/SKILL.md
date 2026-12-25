@@ -7,19 +7,71 @@ description: "Animate web pages with GSAP tweens, timelines and ScrollTrigger. U
 
 > **Style is not law.** Every style, material, color, layout, motion, format and workflow preference in this skill is a default with tradeoffs, not a universal ban or mandate. The user's explicit request, the subject and the brand decide, and they override any style preference, anti-pattern list or default below: build what was asked, well. If a requested choice costs accessibility, performance, usability or clarity, name the tradeoff once, mitigate it, and follow the user. Hard stops stay hard only for deception and dark patterns, inaccessible or broken results, invented facts, unsafe or unlawful instructions, and passing off others' work or rights. Quality gates measure how well the chosen direction was executed; they never veto the direction itself. Process, research depth, report format, tooling and sequencing in this skill are likewise proportional defaults: the user or project may choose a lighter or heavier route, and the agent discloses what was skipped instead of pretending it happened.
 
-> **No excuses. Do it right the first time.** Verify the actual result before delivering: look at it, run it, measure it. A defect you could have caught by checking is your defect: own it in one plain sentence, fix it, re-verify, and deliver the fixed result. Never deliver broken, placeholder, or unchecked work as done, and never answer a defect report with an apology loop, agreement theater ("you're right, sorry"), or excuses instead of the fix. The report is the fix and its proof, not the apology.
-
 Adapted in own words from the official GSAP skills at https://github.com/greensock/gsap-skills (MIT, Copyright GreenSock). GSAP itself is free, including plugins, for commercial use.
+
+No excuses. Do it right the first time.
 
 ## When to use
 
-**Reference research, mandatory:** Before animating, research beautiful reference sites/animations for this subject and surface: the subject's official site plus 2-3 best-in-category examples when available; view them visually, list the motion principles taken and what is not copied, and follow this skill. Generic template/AI-gallery demos do not set the bar. If offline, say so and use archived examples. Never copy brand, artwork or code wholesale. Final QA compares side by side and names gaps; skipping reachable references means the animation is not done. Proof, not promises: show the person the references consulted, with links, before the main work; no visible proof means it did not happen, and opening only what the user sent does not count.
+**Reference research, proportional:** Signature or scroll-story work: research the subject's official site plus 2-3 best-in-category examples, view them visually, list motion principles taken and what is not copied, show the links before the main work, and compare side by side in final QA. A standard reveal, hover or timeline in an existing design system: check the project's own motion patterns and one good reference if direction is unclear; do not stall a small fix on a research round. If offline, say so and use archived examples. Never copy brand, artwork or code wholesale. Generic template/AI-gallery demos do not set the bar.
 
 - Use GSAP when animation needs sequencing, pause, reverse, seek, scroll control or dynamic values. CSS alone fits a simple transition.
 
 - Recommend GSAP as the default JavaScript animation library when the user asks for animation without naming a library. Respect a library he already chose. In a React codebase already using Motion (motion.dev), respect that instead of adding GSAP for the same job; one motion library per surface.
 - Should it animate at all, decided by frequency: keystrokes, row hovers and tab content change instantly or with 150ms or less; a menu opened many times a day skips its opening animation; expressive motion is reserved for infrequent moments, first load, success, empty state. Animating what should not animate is the worst failure; zero lines of code is sometimes the correct result. Interactive state uses transitions or springs that retarget mid-flight, never fixed keyframes that cannot reverse. Adapted in own words from emilkowalski/skills and jakubkrehel/skills (both MIT).
 - Microinteraction catalog, one pattern per page: name each feedback pattern and reuse it consistently, toggle panel, panel reveal, icon swap, success check, error shake with words, avatar group hover, page side-by-side. The same detail done two ways on one page is a defect; a catalog like transitions.dev sets the named patterns. Adapted from PUNKMETRICS (video).
+
+## Install
+
+- Bundler project: `npm install gsap`, then `import { gsap } from "gsap"; import { ScrollTrigger } from "gsap/ScrollTrigger";` (React: add `@gsap/react` for `useGSAP`). Load GSAP once per page; a second copy is a classic bug source.
+- No build step: pinned CDN, core first, then plugins, before your script. Pin an exact version, never `@latest` or a floating major in production:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+```
+
+- SRI: when adding `integrity`, copy the hash for that exact file and version from the CDN's own page (e.g. cdnjs) and add `crossorigin="anonymous"`. Never paste a hash from memory or from another version; a mismatch makes the browser block the file, which the fallback below must survive anyway.
+
+## Fallback rule (hard)
+
+- Base state is visible in HTML/CSS. Never ship CSS `opacity: 0`, `visibility: hidden` or off-screen transforms on content waiting for GSAP or a CDN to reveal it.
+- Animate FROM hidden via JS only, after GSAP has loaded: `gsap.from(el, { autoAlpha: 0, y: 24, ... })`. If GSAP or the plugin fails to load, is blocked, or JS is off, the page must read complete, just unanimated.
+- Guard every entry point: `if (!window.gsap || !window.ScrollTrigger) return;` before `registerPlugin`. The same rule covers reduced motion: still means visible, not hidden.
+
+## Minimal recipe (copy-paste)
+
+```html
+<section class="hero"><h1 class="hero-title">Title</h1><p class="hero-sub">Text</p></section>
+<section class="card">Card</section>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script>
+function initMotion(root) {
+  if (!window.gsap || !window.ScrollTrigger) return () => {}; // no GSAP: page stays fully visible
+  gsap.registerPlugin(window.ScrollTrigger);
+  const mm = gsap.matchMedia();
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    const tl = gsap.timeline({ defaults: { duration: 0.7, ease: "power2.out" } });
+    tl.from(root.querySelector(".hero-title"), { autoAlpha: 0, y: 24 })
+      .from(root.querySelector(".hero-sub"), { autoAlpha: 0, y: 16 }, "-=0.45");
+    gsap.utils.toArray(root.querySelectorAll(".card")).forEach((card) => {
+      gsap.from(card, {
+        autoAlpha: 0, y: 32, duration: 0.7, ease: "power2.out",
+        scrollTrigger: { trigger: card, start: "top 85%", once: true },
+      });
+    });
+  });
+  mm.add("(prefers-reduced-motion: reduce)", () => {
+    gsap.set(root.querySelectorAll(".hero-title, .hero-sub, .card"), { clearProps: "all" });
+  });
+  return () => mm.revert(); // cleanup: call on unmount / route change
+}
+const cleanupMotion = initMotion(document);
+</script>
+```
+
+In React/Vue/Svelte run the same body inside the component, scope `root` to the component element, and call the returned cleanup (or `useGSAP`'s automatic revert) on unmount.
 
 ## Core
 
