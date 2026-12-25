@@ -156,7 +156,7 @@ fi
 # and re-copy frontend-design appendices/examples in case a CLI stripped
 # subfolders. Only folders that already hold our skills are touched; no
 # agent folders are created here.
-SKILL_NAMES="frontend-design website-compliance gsap-animation webgl-animation debugging security-check ship-it research code-review planning motion-design chart-animation kinetic-typography product-demo-video explainer-video lower-thirds caption-animation video-editing social-ad-design ux-design app-idea-mining grill-me"
+SKILL_NAMES="frontend-design website-compliance gsap-animation webgl-animation debugging security-check ship-it research code-review planning motion-design motion-apple chart-animation kinetic-typography product-demo-video explainer-video lower-thirds caption-animation video-editing social-ad-design ux-design app-idea-mining grill-me"
 if [ "$SCOPE" = "global" ]; then
   SKILL_ROOTS="$HOME/.agents/skills $HOME/.claude/skills $HOME/.codex/skills $HOME/.cursor/skills $HOME/.gemini/skills $HOME/.copilot/skills $HOME/.config/opencode/skills $HOME/.codeium/windsurf/skills $HOME/.cline/skills $HOME/.roo/skills $HOME/.config/zed/skills $HOME/.config/goose/skills $HOME/.qoder/skills $HOME/.warp/skills $HOME/.openclaw/skills $HOME/.pi/skills $HOME/.kiro/skills $HOME/.augment/skills $HOME/.continue/skills $HOME/.config/amp/skills"
 else
@@ -224,6 +224,7 @@ execute. Vague build with open decisions: grill-me first.
 - UX/usabilidade/checkout/formulario/onboarding/acessibilidade -> ux-design
 - grill-me/me pergunta/plano vago -> grill-me; planejar/decisao -> planning
 - video motion/motion graphics/showreel -> motion-design
+- Apple-style motion/montion apple/estilo Apple -> motion-apple
 - demo de produto -> product-demo-video; explicativo -> explainer-video
 - editar footage -> video-editing; legenda animada -> caption-animation
 - grafico animado -> chart-animation; tipografia animada -> kinetic-typography
