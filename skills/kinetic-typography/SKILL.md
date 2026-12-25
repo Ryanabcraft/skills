@@ -11,13 +11,64 @@ description: "Animate text as the hero: word/character/line staggers, mask revea
 
 Adapted in own words from iart-ai/motion-skills (MIT, https://github.com/iart-ai/motion-skills), merged with this repo's measured motion grammar. Credit the source; never copy a reference's brand, footage or copy.
 
-**Reference research, mandatory, first actions:** before any code, research beautiful reference videos/sites for this subject and format (official subject material plus 2-3 best-in-category when available), watch/view them whole, extract frames/contact sheets, list what is taken and what is not copied, and show that proof to the person. No visible proof means it did not happen; opening only what the user sent does not count. If offline, say so plainly and use archived examples, never claim viewing that did not occur.
+**Reference research first, proportional tier named in the proof:** tiny fix/copy tweak/one component in an existing system = existing DESIGN.md/brand kit plus 1 viewed reference, one-line proof; standard page/film = official subject material plus 2-3 best-in-category viewed whole; flagship/new identity = 3+ watched whole with grammar extracted. Never zero research for a new visual identity, never a corpus for a button; shrinking the tier to skip work on a big job is a failed run. Grep `kinetic` in this repo's `references/` (`by-subject.md`, `sources.md`, `archived.md`) before web research; list what is taken and what is not copied. No visible proof means it did not happen; opening only what the user sent does not count. If offline, say so plainly and use archived examples, never claim viewing that did not occur.
 
 ## Static type first
 Get the still frame right before motion: hierarchy, scale floors legible at phone size, one accent word by default in the accent color, generous empty space around small type or giant type cropped by the frame edge. If the still is weak, motion will not save it.
 
 ## Split granularity
 Choose per meaning: character for hero words (stagger about 45ms), word for sentences at speaking pace (140ms, 80-250ms; with voiceover text lands 200-400ms before the spoken word finishes), line for editorial blocks. Split must preserve accessibility: aria-label with full text, split spans aria-hidden.
+
+## Hard rule: visible base state, motion only enhances
+The shipped HTML/CSS shows the final text fully readable with JavaScript off, blocked, or errored. Never put `opacity: 0`, `visibility: hidden`, or an off-mask transform in the base state waiting for JS or an animation library to rescue the hero: if that code fails, the headline must not vanish. An initial hidden state may only be applied by the same code that immediately plays the animation (WAAPI `fill: 'backwards'` below, or a `.js-armed` class added in the same frame as play, with a timeout fallback that removes it). Reduced motion means the settled final frame: do not split or animate at all, and keep a CSS backstop that forces the final state; static/video exports render that same settled frame.
+
+## Minimal recipe: split + descender-safe mask reveal
+Parent carries the full text (`aria-label`, on a heading or another element whose role takes an accessible name; for a generic wrapper use visually-hidden full text plus an `aria-hidden` visual copy instead), every mask/piece is `aria-hidden`, and plain text is the no-JS state:
+
+```html
+<h1 class="kt" data-kt="word">Typography that jumps</h1>
+<style>
+  /* Padding gives descenders (g/y/p/q/j) and accents room inside the
+     overflow-hidden mask; equal negative margins keep layout/leading
+     unchanged. Tune per font until a g/y/p test word clears. */
+  .kt-mask { display: inline-block; overflow: hidden; vertical-align: bottom;
+             padding: .08em 0 .16em; margin: -.08em 0 -.16em; }
+  .kt-piece { display: inline-block; will-change: transform; }
+  @media (prefers-reduced-motion: reduce) {
+    .kt-piece { animation: none !important; transition: none !important;
+                transform: none !important; opacity: 1 !important; }
+  }
+</style>
+<script>
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.kt').forEach(el => {
+    if (reduceMotion.matches || !el.animate) return; // settled visible base stays
+    const text = el.textContent.trim().replace(/\s+/g, ' ');
+    const mode = el.dataset.kt === 'char' ? 'char' : 'word';
+    el.setAttribute('aria-label', text);
+    el.textContent = '';
+    const pieces = [];
+    text.split(' ').forEach((word, wi, words) => {
+      (mode === 'char' ? [...word] : [word]).forEach(unit => {
+        const mask = document.createElement('span');
+        mask.className = 'kt-mask'; mask.setAttribute('aria-hidden', 'true');
+        const piece = document.createElement('span');
+        piece.className = 'kt-piece'; piece.textContent = unit;
+        mask.append(piece); el.append(mask); pieces.push(piece);
+      });
+      if (wi < words.length - 1) el.append(document.createTextNode(' '));
+    });
+    // fill:'backwards' holds the first frame only during each delay;
+    // no forwards fill, so cancel/failure returns to the visible base.
+    pieces.forEach((piece, i) => piece.animate(
+      [{ transform: 'translateY(115%)' }, { transform: 'translateY(0)' }],
+      { duration: 500, delay: i * (mode === 'char' ? 45 : 140),
+        easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }));
+  });
+</script>
+```
+
+Mixed sizes on one line: use block masks per line instead of inline-block words, or the bottom alignment shifts baselines. If the padded mask reveals glyphs too early or overlaps the next line at tight leading, drop the mask and animate `clip-path: inset(100% 0 0 0)` to `inset(-.1em 0 -.18em 0)` on the piece with `line-height` at least 1.15: the negative final inset lets descenders paint below the line box.
 
 ## Reveal techniques
 - Mask reveal: line rises inside an overflow-hidden mask, blur 8-16px resolving, scale from 0.94 or giant blurred shrinking to rest, rotation 2-6 degrees settling. Alpha-only fade is weak as the sole transition.
@@ -42,18 +93,15 @@ Catalog / showcase format, when the piece itself demonstrates effects: same stag
 Entrance about 450ms, exit about 320ms, springs closed-form, no linear robotic easing outside tickers. Holds drift slightly; near-static frames under 5%. Beat-sync: word arrival is the sound hit, within 50ms.
 
 ## Gates, blocking
-Stills at start/mid/end inspected: no clipped descenders in masks, no overflow at 360px, contrast holds in both themes for web, proofread hero text character by character. For video: duration exact, loudness at the platform/user target (about -14 LUFS default for social feeds) measured. Alpha-only, dead hold, or illegible phone type blocks delivery.
+Stills at start/mid/end inspected, plus JS-off and reduced-motion stills showing the settled readable text: no clipped descenders in masks (test a word with g/y/p), no overflow at 360px, contrast holds in both themes for web, proofread hero text character by character. For video: duration exact, loudness at the platform/user target (about -14 LUFS default for social feeds) measured. Alpha-only, dead hold, a hero that vanishes without JS, or illegible phone type blocks delivery.
 
 ## Bans
 Same entrance for every element without intent, bounce that fights the tone the user asked for, glow or gradient text as unexamined default, splitting that breaks screen readers, invented quotes or numbers.
-
-Reference catalog first: grep `kinetic` in this repo's `references/` (`by-subject.md`, `sources.md`, `archived.md`) before researching; view/watch the fitting references whole, one style anchor, list take / do-not-copy, and propose a catalog entry on a miss. Catalog links are pointers, never proof of viewing and never assets to copy.
 
 ## Harness and test corrections
 
 - Harness: motion-design is the general rendered-film harness (deterministic `seek(t)`, timing chart, contact sheet, measured gates, two-pass loudnorm, near-static method); this skill leads the subject rules and inherits those gates. If motion-design is not loaded, apply the gates named here and say so.
 - Catalog location: `references/` beside this SKILL.md when installed (the installer copies it into every skill), else the repo-root `references/`, else fetch `https://raw.githubusercontent.com/Ryanabcraft/skills/main/references/<file>`. If none is reachable, say the catalog was not checked and do web research; never claim a catalog check that did not happen.
-- Research proportionality: tiny fix, copy tweak, or one component inside an existing system = existing DESIGN.md/brand kit plus 1 viewed reference and a one-line proof; standard page/film = 2-3 references viewed whole; flagship/new identity = 3+ watched whole with grammar. Never zero research for a new visual identity, and never a 19-video corpus for a button. Tier is named in the proof; shrinking the tier to skip work on a big job is a failed run.
 - Screenshot plan B, in order: (1) browser screenshot, (2) headless browser/Playwright capture, (3) download the media and extract frames with ffmpeg, (4) an archived reference already viewed that fits. Record each failed attempt. All four failing on a standard/flagship job keeps the stop-and-report block; only the small-task tier below may proceed, with the deviation named in the proof.
 - Labeled demo exception to the real-material block: only when the person asks for a demo/mock/concept, or no real material exists yet, invented data/screens may be used if labeled beside the demo itself in readable type (example data, scripted demo, concept), never presented as real product, users, or results, and swapped for real material before publishing as real. Unlabeled invented material still blocks.
 - Near-static under 5% by motion-design's reproducible method (10 fps, grayscale 320px, MAD < 0.35), count/total reported; loudness two-pass loudnorm to -14 LUFS measured on the final file where the piece has audio.
