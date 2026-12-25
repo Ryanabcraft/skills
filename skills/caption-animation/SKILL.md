@@ -7,7 +7,7 @@ description: "Animate captions word by word: karaoke pop, active-word highlight,
 
 > **Style is not law.** Every style, material, color, layout, motion, format and workflow preference in this skill is a default with tradeoffs, not a universal ban or mandate. The user's explicit request, the subject and the brand decide, and they override any style preference, anti-pattern list or default below: build what was asked, well. If a requested choice costs accessibility, performance, usability or clarity, name the tradeoff once, mitigate it, and follow the user. Hard stops stay hard only for deception and dark patterns, inaccessible or broken results, invented facts, unsafe or unlawful instructions, and passing off others' work or rights. Quality gates measure how well the chosen direction was executed; they never veto the direction itself. Process, research depth, report format, tooling and sequencing in this skill are likewise proportional defaults: the user or project may choose a lighter or heavier route, and the agent discloses what was skipped instead of pretending it happened.
 
-> **No excuses. Do it right the first time.** Verify the actual result before delivering: look at it, run it, measure it. A defect you could have caught by checking is your defect: own it in one plain sentence, fix it, re-verify, and deliver the fixed result. Never deliver broken, placeholder, or unchecked work as done, and never answer a defect report with an apology loop, agreement theater ("you're right, sorry"), or excuses instead of the fix. The report is the fix and its proof, not the apology.
+> **No excuses. Do it right the first time.** Verify the actual result before delivering: look at it, run it, measure it. A defect you could have caught by checking is your defect: own it in one plain sentence, fix it, re-verify, and deliver the fixed result.
 
 Adapted in own words from iart-ai/motion-skills (MIT, https://github.com/iart-ai/motion-skills), merged with this repo's measured motion grammar. Credit the source; never copy a reference's brand, footage or copy.
 
@@ -16,11 +16,55 @@ Adapted in own words from iart-ai/motion-skills (MIT, https://github.com/iart-ai
 ## Pipeline
 Transcript with word timings first (forced alignment or TTS word timestamps), then pages, then animation as pure function of frame/time. Two non-negotiables: highlighted word at frame f is the word whose interval contains f/fps, no drift; captions never cover the subject's face or the platform UI.
 
-## Pages, not walls
-Group words into pages of about 3-7 words, one page on screen, pop per word or active-word highlight in accent color. Page changes on phrase boundaries, not mid-phrase. Reading pace sets page duration; a page that flashes past unread fails.
+## Pages, not walls: one word rule per format
+Pick the format first; its row is the only word-count rule that applies. Never mix rows (a 7-word karaoke chunk and a 2-word standard cue are both wrong). Whichever cap in the row hits first ends the page, and page changes land on phrase boundaries, not mid-phrase. One page on screen at a time.
+
+| Format | Words/page | Lines | Chars/line | Min display | Max display |
+|---|---|---|---|---|---|
+| Karaoke / social short-form (burn-in, pop or active-word highlight) | 1-4 | 1 | 24 | 0.35 s | 2.5 s |
+| Standard captions (sidecar SRT/VTT, narrated or 16:9) | up to 7 | 2 max | 42 | 0.83 s | 7.0 s |
+
+Both formats: reading speed ≤ 20 chars/s (CPS = visible chars incl. spaces / display seconds); over cap means split the page or extend into the following gap, never shrink type to fit. Gap between pages ≥ 2 frames (67 ms at 30 fps), pages never overlap. A page that flashes past unread fails.
+
+## Timing, frame-accurate
+All timing derives from word intervals, converted once: `startFrame = floor(start_s * fps)` (never late), `endFrameExclusive = ceil(end_s * fps)`, capped at `nextStartFrame - gapFrames` (gapFrames ≥ 2) when another page follows; the page shows on frames `startFrame <= f < endFrameExclusive`. Active word at frame `f` is the word with `start_s <= f/fps < end_s`. Caption in 0-3 frames before the spoken word starts (0-100 ms at 30 fps), never after it; out at speech end, extended only into silence to meet the min display above. Example at 30 fps: word 1.200-1.533 s → startFrame 36, endFrameExclusive 46, so frame 40 highlights it and frame 46 does not.
+
+Recipe: generate sidecar cues from the same word data (karaoke defaults shown; standard = `max_words=7, line_chars=42, max_lines=2, min_dur=0.83, max_dur=7.0`):
+
+```python
+from math import ceil, floor
+from textwrap import wrap
+
+def vtt(words, fps=30, max_words=4, line_chars=24, max_lines=1,
+        min_dur=0.35, max_dur=2.5, gap=2):
+    # words: [(text, start_s, end_s), ...] sorted, non-overlapping
+    cues, cur = [], []
+    for w in words:
+        trial = cur + [w]
+        text = " ".join(x[0] for x in trial)
+        if cur and (len(trial) > max_words or len(text) > line_chars * max_lines
+                    or w[2] - cur[0][1] > max_dur):
+            cues.append(cur); cur = [w]
+        else:
+            cur = trial
+    if cur: cues.append(cur)
+    fmt = lambda t: f"{int(t//3600):02d}:{int(t%3600//60):02d}:{t%60:06.3f}"
+    out = ["WEBVTT\n"]
+    for i, c in enumerate(cues):
+        start = floor(c[0][1] * fps) / fps
+        end = max(ceil(c[-1][2] * fps) / fps, start + min_dur)
+        if i + 1 < len(cues):  # never overlap: cap at next start minus gap
+            end = min(end, floor(cues[i+1][0][1] * fps) / fps - gap / fps)
+        assert end - start >= min_dur - 1e-9, c  # too dense: merge or split
+        text = " ".join(x[0] for x in c)
+        cps = len(text) / (end - start)
+        assert cps <= 20, (text, round(cps, 1))  # split or extend, do not ship
+        out.append(f"{fmt(start)} --> {fmt(end)}\n" + "\n".join(wrap(text, line_chars)) + "\n")
+    return "\n".join(out)
+```
 
 ## Type and safe area, 9:16 1080x1920
-Bold sans, large enough at phone size, stroke plus shadow or backing so it holds over any footage. Center band placement: clear of top about 12%, bottom 20-35% (caption/CTA/audio UI) and right action rail. Hook and key subject inside center safe box for short-form.
+Bold sans at 64-84 px on the 1080-wide canvas (never under 48 px), stroke 6-10 px plus shadow or backing so it holds over any footage. Center band placement: clear of top 12% (230 px), bottom 20-35% (384-672 px; caption/CTA/audio UI) and the right 180 px action rail. Hook and key subject inside center safe box for short-form.
 
 ## Sync
 With voiceover, caption word lands with or just before spoken word; check sampled active-word frames against transcript intervals. Short-form retention: hook line is on-screen text in first second, strongest visual already up, pattern interrupt every few seconds, loop seam composition matches first frame when looping.
@@ -29,12 +73,12 @@ With voiceover, caption word lands with or just before spoken word; check sample
 Burn-in when platform/feed needs it or style is the point; sidecar SRT/VTT when accessibility, translation or platform captions matter; both when unsure. Sidecar timings generated from same word data, never retyped.
 
 ## Gates, blocking
-Stills at start, sampled active-word frame, end, with shipped transcript/audio: highlight correct, legible, no clipping, safe area clear. Drift, wall of text, or caption over face/UI blocks delivery.
+Stills at start, sampled active-word frame, end, with shipped transcript/audio: highlight correct, legible, no clipping, safe area clear. Numeric check on every page before delivery: word/line/char caps for its format row, CPS ≤ 20, min/max display, gap ≥ 2 frames, zero overlaps; report the worst CPS and shortest display. Drift, wall of text, or caption over face/UI blocks delivery.
 
 ## Bans
 Auto-captions shipped unchecked, tiny type, karaoke color chaos, captions covering CTA, invented transcript words.
 
-Editor-box variant: active word inside a selection box with handles, future words dimmed, spoken words full strength, 2-4 words per pill above the platform safe area; it signals edited-by-code and must pass the same legibility/safe-area gates, never decoration over face or CTA. Credit adapted: @design.by.kawakami (video, 2026). Reference catalog: grep `caption` in this repo's `references/` first.
+Editor-box variant: active word inside a selection box with handles, future words dimmed, spoken words full strength, same 1-4-word karaoke chunk per pill above the platform safe area; it signals edited-by-code and must pass the same legibility/safe-area gates, never decoration over face or CTA. Credit adapted: @design.by.kawakami (video, 2026). Reference catalog: grep `caption` in this repo's `references/` first.
 
 ## Harness and test corrections
 
