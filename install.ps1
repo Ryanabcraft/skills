@@ -145,7 +145,7 @@ try {
     }
     $feDir = Join-Path $root "frontend-design"
     if (Test-Path (Join-Path $feDir "SKILL.md")) {
-      foreach ($sub in @("appendices","examples")) {
+      foreach ($sub in @("appendices","examples","tools")) {
         $subSrc = Join-Path $feSrc $sub
         if (Test-Path $subSrc) {
           $subDest = Join-Path $feDir $sub

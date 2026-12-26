@@ -180,9 +180,10 @@ if { command -v curl >/dev/null 2>&1 && curl -fsSL "https://codeload.github.com/
       fi
     done
     if [ -f "$root/frontend-design/SKILL.md" ]; then
-      mkdir -p "$root/frontend-design/appendices" "$root/frontend-design/examples"
+      mkdir -p "$root/frontend-design/appendices" "$root/frontend-design/examples" "$root/frontend-design/tools"
       cp -R "$FE_SRC/appendices"/. "$root/frontend-design/appendices"/ 2>/dev/null || true
       cp -R "$FE_SRC/examples"/. "$root/frontend-design/examples"/ 2>/dev/null || true
+      cp -R "$FE_SRC/tools"/. "$root/frontend-design/tools"/ 2>/dev/null || true
     fi
     if [ -f "$root/motion-design/SKILL.md" ] && [ -d "$MD_EXAMPLES" ]; then
       mkdir -p "$root/motion-design/examples"

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guia de componentes</title>
+<link rel="stylesheet" href="components.css">
+<script defer src="components.js"></script>
+<style>
+body{margin:0} main{max-width:38rem;margin:auto;padding:clamp(1rem,6vw,5rem)}
+h1{font:normal clamp(2.2rem,7vw,4.2rem)/1.05 Georgia,serif;letter-spacing:-.04em}
+small{letter-spacing:.14em;font-weight:bold;color:var(--accent)}
+</style>
+<body class="ui-kit">
+<main>
+<small>GUIA DE INTERFACE</small>
+<h1 data-qa-align="column">Navegação por abas</h1>
+<div data-ui-tabs role="tablist" aria-label="Como navegar" data-qa-align="column">
+  <button type="button" id="keys" role="tab" aria-selected="true" aria-controls="panel-keys">Teclado</button>
+  <button type="button" id="touch" role="tab" aria-selected="false" aria-controls="panel-touch">Toque</button>
+</div>
+<section role="tabpanel" id="panel-keys" tabindex="0" aria-labelledby="keys">
+  Use as setas para alternar entre abas. Home e End levam à primeira e à última.
+</section>
+<section role="tabpanel" id="panel-touch" tabindex="0" aria-labelledby="touch" hidden>
+  Toque no título da aba para exibir seu conteúdo.
+</section>
+<details><summary>Quando usar abas?</summary>
+  <p>Use abas para separar assuntos relacionados que podem ser consultados em qualquer ordem.</p>
+</details>
+<button type="button" data-ui-dialog="help" aria-haspopup="dialog">Abrir ajuda</button>
+<dialog id="help" aria-labelledby="help-title">
+  <h2 id="help-title">Voltar à página</h2>
+  <p>Pressione Esc ou use o botão abaixo para voltar ao ponto de partida.</p>
+  <form method="dialog"><button autofocus>Fechar</button></form>
+</dialog>
+</main></body></html>
