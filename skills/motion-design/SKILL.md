@@ -17,6 +17,12 @@ Skill routing, no confusion: this skill is the general rendered-film harness. Sp
 
 The core truth: quality is 10% prompt, 90% harness. "Make a dynamic 15-second motion graphics video, go all out" only worked on top of a deterministic renderer, house rules that question the AI look, a beat grid, and a loop where the agent looks at its own frames and fixes them. A skill that only lists principles produces centered text on a gradient. This skill is the harness: recipe, code skeletons, timing charts, templates, and a gate. Follow the gate or do not claim the piece is done.
 
+## Included production tools
+
+For a new Canvas 2D film use [the local toolkit](scripts/README.md) before writing a custom renderer. Copy `scripts/motion.js` and `scripts/example.html` into the project, replace the example with original art, and call `node "<skill>/scripts/render.mjs" scene.html out-v001 [mix.wav]`. Use a new folder each time. The bundled renderer supersedes the minimal skeleton below for single-pass Canvas exports. It reads `window.__motion` and passes measured audio transients in seconds to `seek(t,hits)`. Check those cues against the music before choreographing. Use the library for retargetable motion, stagger and pulse envelopes.
+
+Inspect `sheet.png`, `audit.json` and `review.html` beside the encoded film. Import exported JSON notes by frame number and normalized point, reproduce the issue and compare the same frame after editing. Exit 2 flags a draft. A clean automated check still needs section 10. For long films implement section 8A separately. Preserve existing project renderers where appropriate.
+
 ## Quick start: direct one beat before building the film
 
 Use this decision table before choosing effects. Read only the relevant template in section 7.

@@ -1,0 +1,43 @@
+<!doctype html><meta charset="utf-8"><title>Pulso</title>
+<canvas id="c" width="960" height="540"></canvas>
+<script src="motion.js"></script>
+<script>
+const ctx=document.querySelector('#c').getContext('2d')
+const {pulse, reveal, track}=Motion
+window.__motion={width:960,height:540,fps:30,duration:3,sub:2,seek(t,hits=[]){
+  const beats=hits.length?hits:[0,.5,1,1.5,2,2.5]
+  const kick=pulse(t,beats)
+  ctx.fillStyle='#161421'
+  ctx.fillRect(0,0,960,540)
+  ctx.fillStyle='#d0fc63'
+  ctx.font='bold 18px Arial'
+  ctx.fillText('01    /    RITMO',54,65)
+  ctx.font='bold 144px Arial'
+  for(const [i,ch] of [...'Pulso'].entries()){
+    const {opacity,y}=reveal(t,.06,i,.045)
+    ctx.save()
+    ctx.globalAlpha=opacity
+    ctx.fillStyle='#faf5ed'
+    ctx.fillText(ch,46+ctx.measureText('Pulso'.slice(0,i)).width,263+y)
+    ctx.restore()
+  }
+  const x=track(t,[[0,92],...beats.map((b,i)=>[b,92+770*(i+1)/beats.length])],130,22)
+  ctx.fillStyle='#494456'
+  ctx.fillRect(54,422,852,2)
+  for(let i=0;i<72;i++){
+    const u=54+i*12
+    const h=5+Math.exp(-(((x-u)/125)**2))*(36+kick*53)*(1+.25*Math.sin(i*1.6+t*9))
+    ctx.fillStyle=u<x?'#d0fc63':'#857f99'
+    ctx.fillRect(u,423-h,5,2*h)
+  }
+  ctx.beginPath()
+  ctx.arc(762,184,84+kick*39,0,Math.PI*2)
+  ctx.fillStyle='#d0fc63'
+  ctx.fill()
+  ctx.beginPath()
+  ctx.arc(762+33*Math.cos(t*4),184+33*Math.sin(t*4),29,0,Math.PI*2)
+  ctx.fillStyle='#161421'
+  ctx.fill()
+}}
+window.__motion.seek(0)
+</script>

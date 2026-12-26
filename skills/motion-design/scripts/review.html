@@ -1,0 +1,80 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão de movimento</title>
+<style>
+*{box-sizing:border-box}body{margin:3vh auto;width:min(94%,960px);font:16px system-ui;background:#121419;color:#ebeef2}
+header,nav,form{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:1rem 0}
+header{justify-content:space-between}strong{letter-spacing:.12em}output{color:#c0f982;font:16px monospace}
+input,select,button{font:inherit;border:1px solid #454a52;border-radius:8px;padding:.65rem;background:#242931;color:inherit}
+button{cursor:pointer}button:hover{border-color:#c0f982}button:disabled{opacity:.5}input{flex:1;min-width:100px;accent-color:#c0f982}
+#stage{position:relative;margin:auto;width:fit-content}video{display:block;max-height:58vh;max-width:100%;cursor:crosshair}
+#dot{position:absolute;border:3px solid #fd574f;border-radius:50%;width:30px;height:30px;transform:translate(-50%,-50%);pointer-events:none}
+#play,form button{color:#121419;background:#c0f982}p{color:#b1b8c5}li{margin:.6rem 0;overflow-wrap:anywhere}
+</style>
+<header><strong>REVISÃO</strong><output></output></header>
+<div id="stage"><video src="film.mp4" preload="auto" playsinline></video><div hidden id="dot"></div></div>
+<nav><button id="play">Assistir</button><button id="back" aria-label="Quadro anterior">−1</button>
+<input type="range" min="0" value="0" aria-label="Quadro"><button id="next" aria-label="Próximo quadro">+1</button>
+<select aria-label="Velocidade"><option>0.25</option><option>0.5</option><option selected>1</option><option>1.5</option></select></nav>
+<p>Clique no vídeo para marcar um ponto. Exporte as notas antes de fechar a página.</p>
+<form><input required maxlength="500" placeholder="O que ajustar neste quadro?" aria-label="Comentário"><button>Marcar</button></form>
+<ol></ol><button id="save" disabled>Exportar notas JSON</button>
+<script>
+const cfg=/*CONFIG*/null
+const $=s=>document.querySelector(s)
+const v=$('video'),slider=$('[type=range]'),dot=$('#dot'),notes=[]
+let point=null
+slider.max=cfg.frames-1
+const frame=()=>Math.min(+slider.max,Math.floor(v.currentTime*cfg.fps+.00001))
+function update(){
+  slider.value=frame()
+  $('output').value=frame()+' / '+slider.max+'  ·  '+v.currentTime.toFixed(3)+' s'
+  $('#play').textContent=v.paused?'Assistir':'Pausar'
+}
+function mark(p){
+  point=p
+  dot.hidden=!p
+  if(p){dot.style.left=p.x*100+'%';dot.style.top=p.y*100+'%'}
+}
+function jump(i,p=null){
+  v.pause()
+  v.currentTime=(Math.max(0,Math.min(+slider.max,i))+.01)/cfg.fps
+  mark(p)
+  update()
+}
+slider.oninput=()=>jump(+slider.value)
+$('#back').onclick=()=>jump(frame()-1)
+$('#next').onclick=()=>jump(frame()+1)
+$('select').onchange=e=>v.playbackRate=+e.target.value
+$('#play').onclick=()=>v.paused?v.play():v.pause()
+v.onplay=()=>{mark(null);update()}
+v.ontimeupdate=v.onpause=update
+v.onclick=e=>{
+  v.pause()
+  mark({x:e.offsetX/v.clientWidth,y:e.offsetY/v.clientHeight})
+  $('form input').focus()
+}
+$('form').onsubmit=e=>{
+  e.preventDefault()
+  v.pause()
+  const field=$('form input')
+  if(!field.value.trim())return
+  const note={frame:frame(),seconds:frame()/cfg.fps,point,text:field.value.trim()}
+  notes.push(note)
+  const li=document.createElement('li'),b=document.createElement('button')
+  b.textContent='#'+note.frame
+  b.onclick=()=>jump(note.frame,note.point)
+  li.append(b,' '+note.text)
+  $('ol').append(li)
+  field.value=''
+  $('#save').disabled=false
+}
+$('#save').onclick=()=>{
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({fps:cfg.fps,notes},null,2)],{type:'application/json'}))
+  a.download='notas.json'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+update()
+</script></html>
