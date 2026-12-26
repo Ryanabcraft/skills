@@ -138,27 +138,28 @@ else
   tar -xzf "$TMP/skills.tar.gz" -C "$TMP"
   SRC="$TMP/skills-main/skills"
   if [ "$SCOPE" = "global" ]; then
-    DESTS="$HOME/.agents/skills $HOME/.claude/skills"
+    DESTS=".agents/skills .claude/skills"
   else
     DESTS="./.agents/skills ./.claude/skills"
   fi
   for dest in $DESTS; do
+    if [ "$SCOPE" = "global" ]; then dest="$HOME/$dest"; fi
     mkdir -p "$dest"
     cp -R "$SRC"/. "$dest"/
   done
   echo "Installed to:$DESTS"
 fi
 
-# --- Deliver references/ + frontend appendices ------------------------------
+# --- Deliver references and complete frontend/motion bundles ------------------------------
 # The skills CLI installs skills/*/ only, so the repo-root references/
 # catalog would never reach the machine. Copy it into every installed
 # skill folder (skills look for references/ beside their SKILL.md first),
-# and re-copy frontend-design appendices/examples in case a CLI stripped
+# and synchronize both skill entry points and tools in case the CLI stripped
 # subfolders. Only folders that already hold our skills are touched; no
 # agent folders are created here.
 SKILL_NAMES="frontend-design website-compliance gsap-animation webgl-animation debugging security-check ship-it research code-review planning motion-design motion-apple chart-animation kinetic-typography product-demo-video explainer-video lower-thirds caption-animation video-editing social-ad-design ux-design app-idea-mining grill-me"
 if [ "$SCOPE" = "global" ]; then
-  SKILL_ROOTS="$HOME/.agents/skills $HOME/.claude/skills $HOME/.codex/skills $HOME/.cursor/skills $HOME/.gemini/skills $HOME/.copilot/skills $HOME/.config/opencode/skills $HOME/.codeium/windsurf/skills $HOME/.cline/skills $HOME/.roo/skills $HOME/.config/zed/skills $HOME/.config/goose/skills $HOME/.qoder/skills $HOME/.warp/skills $HOME/.openclaw/skills $HOME/.pi/skills $HOME/.kiro/skills $HOME/.augment/skills $HOME/.continue/skills $HOME/.config/amp/skills"
+  SKILL_ROOTS=".agents/skills .claude/skills .codex/skills .cursor/skills .gemini/skills .copilot/skills .config/opencode/skills .codeium/windsurf/skills .cline/skills .roo/skills .config/zed/skills .config/goose/skills .qoder/skills .warp/skills .openclaw/skills .pi/skills .kiro/skills .augment/skills .continue/skills .config/amp/skills"
 else
   SKILL_ROOTS="./.agents/skills ./.claude/skills ./.codex/skills ./.cursor/skills ./.gemini/skills ./.copilot/skills ./.opencode/skills ./.windsurf/skills ./.cline/skills ./.roo/skills ./.zed/skills ./.goose/skills ./.qoder/skills ./.warp/skills ./.openclaw/skills ./.pi/skills ./.kiro/skills ./.augment/skills ./.continue/skills ./.amp/skills"
 fi
@@ -167,10 +168,11 @@ if { command -v curl >/dev/null 2>&1 && curl -fsSL "https://codeload.github.com/
    || { command -v wget >/dev/null 2>&1 && wget -q "https://codeload.github.com/$REPO/tar.gz/refs/heads/main" -O "$REF_TMP/repo.tar.gz"; }; then
   tar -xzf "$REF_TMP/repo.tar.gz" -C "$REF_TMP"
   REF_SRC="$REF_TMP/skills-main/references"
-  FE_SRC="$REF_TMP/skills-main/skills/frontend-design"
+  BUNDLE_ROOT="$REF_TMP/skills-main/skills"
   MD_EXAMPLES="$REF_TMP/skills-main/examples/motion-design"
   copied=0
   for root in $SKILL_ROOTS; do
+    if [ "$SCOPE" = "global" ]; then root="$HOME/$root"; fi
     [ -d "$root" ] || continue
     for name in $SKILL_NAMES; do
       if [ -f "$root/$name/SKILL.md" ] && [ -d "$REF_SRC" ]; then
@@ -179,20 +181,39 @@ if { command -v curl >/dev/null 2>&1 && curl -fsSL "https://codeload.github.com/
         copied=$((copied + 1))
       fi
     done
-    if [ -f "$root/frontend-design/SKILL.md" ]; then
-      mkdir -p "$root/frontend-design/appendices" "$root/frontend-design/examples" "$root/frontend-design/tools"
-      cp -R "$FE_SRC/appendices"/. "$root/frontend-design/appendices"/ 2>/dev/null || true
-      cp -R "$FE_SRC/examples"/. "$root/frontend-design/examples"/ 2>/dev/null || true
-      cp -R "$FE_SRC/tools"/. "$root/frontend-design/tools"/ 2>/dev/null || true
-    fi
+    for bundle in frontend-design motion-design; do
+      dest="$root/$bundle"
+      [ -f "$dest/SKILL.md" ] || continue
+      source_dir="$BUNDLE_ROOT/$bundle"
+      case "$bundle" in
+        frontend-design) required="tools/audit.mjs appendices/browser-review.md examples/components.js" ;;
+        motion-design) required="scripts/render.mjs scripts/motion.js scripts/review.html scripts/check_motion.py" ;;
+      esac
+      for item in $required SKILL.md; do
+        [ -f "$source_dir/$item" ] || { echo "Incomplete bundle: $bundle/$item" >&2; exit 1; }
+      done
+      # Copy dependencies first, including nested directories, then the entry point.
+      manifest="$REF_TMP/bundle-files"
+      find "$source_dir" -type f ! -path "$source_dir/SKILL.md" -print > "$manifest"
+      printf '%s\n' "$source_dir/SKILL.md" >> "$manifest"
+      while IFS= read -r file; do
+        relative=${file#"$source_dir"/}
+        target="$dest/$relative"
+        mkdir -p "$(dirname "$target")"
+        if ! cmp -s "$file" "$target"; then
+          cp "$file" "$target"
+          cmp -s "$file" "$target" || { echo "Verification failed: $target" >&2; exit 1; }
+        fi
+      done < "$manifest"
+    done
     if [ -f "$root/motion-design/SKILL.md" ] && [ -d "$MD_EXAMPLES" ]; then
       mkdir -p "$root/motion-design/examples"
-      cp -R "$MD_EXAMPLES"/. "$root/motion-design/examples"/ 2>/dev/null || true
+      cp -R "$MD_EXAMPLES"/. "$root/motion-design/examples"/
     fi
   done
-  echo "Reference catalog copied into $copied installed skill folder(s); frontend appendices verified."
+  echo "Reference catalog copied into $copied installed skill folder(s); installed frontend and motion bundles synchronized and checked."
 else
-  echo "Warning: could not download the reference catalog; skills will fetch references/ from GitHub raw URLs instead." >&2
+  echo "Warning: reference download failed. Frontend and motion files could not be verified. Retry the update." >&2
 fi
 rm -rf "$REF_TMP"
 

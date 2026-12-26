@@ -110,11 +110,11 @@ if (Get-Command npx -ErrorAction SilentlyContinue) {
   }
 }
 
-# --- Deliver references/ + frontend appendices ------------------------------
+# --- Deliver references and complete frontend/motion bundles ------------------------------
 # The skills CLI installs skills/*/ only, so the repo-root references/
 # catalog would never reach the machine. Copy it into every installed
 # skill folder (skills look for references/ beside their SKILL.md first),
-# and re-copy frontend-design appendices/examples in case a CLI stripped
+# and synchronize both skill entry points and tools in case the CLI stripped
 # subfolders. Only folders that already hold our skills are touched.
 $skillNames = @("frontend-design","website-compliance","gsap-animation","webgl-animation","debugging","security-check","ship-it","research","code-review","planning","motion-design","motion-apple","chart-animation","kinetic-typography","product-demo-video","explainer-video","lower-thirds","caption-animation","video-editing","social-ad-design","ux-design","app-idea-mining","grill-me")
 if ($Scope -eq "global") {
@@ -122,14 +122,16 @@ if ($Scope -eq "global") {
 } else {
   $skillRoots = @(".\.agents\skills",".\.claude\skills",".\.codex\skills",".\.cursor\skills",".\.gemini\skills",".\.copilot\skills",".\.opencode\skills",".\.windsurf\skills",".\.cline\skills",".\.roo\skills",".\.zed\skills",".\.goose\skills",".\.qoder\skills",".\.warp\skills",".\.openclaw\skills",".\.pi\skills",".\.kiro\skills",".\.augment\skills",".\.continue\skills",".\.amp\skills")
 }
+$archiveReady = $false
 $refTmp = Join-Path $env:TEMP ("ryan-skills-refs-" + [guid]::NewGuid().ToString("N"))
 try {
   New-Item -ItemType Directory -Path $refTmp | Out-Null
   $refZip = Join-Path $refTmp "repo.zip"
   Invoke-WebRequest "https://codeload.github.com/$Repo/zip/refs/heads/main" -OutFile $refZip
   Expand-Archive $refZip -DestinationPath $refTmp
+  $archiveReady = $true
   $refSrc = Join-Path $refTmp "skills-main\references"
-  $feSrc = Join-Path $refTmp "skills-main\skills\frontend-design"
+  $bundleRoot = Join-Path $refTmp "skills-main\skills"
   $mdExamples = Join-Path $refTmp "skills-main\examples\motion-design"
   $copied = 0
   foreach ($root in $skillRoots) {
@@ -143,15 +145,33 @@ try {
         $copied++
       }
     }
-    $feDir = Join-Path $root "frontend-design"
-    if (Test-Path (Join-Path $feDir "SKILL.md")) {
-      foreach ($sub in @("appendices","examples","tools")) {
-        $subSrc = Join-Path $feSrc $sub
-        if (Test-Path $subSrc) {
-          $subDest = Join-Path $feDir $sub
-          New-Item -ItemType Directory -Force -Path $subDest | Out-Null
-          Copy-Item "$subSrc\*" $subDest -Recurse -Force
+    foreach ($bundle in @("frontend-design","motion-design")) {
+      $dest = Join-Path $root $bundle
+      if (-not (Test-Path -LiteralPath (Join-Path $dest "SKILL.md") -PathType Leaf)) { continue }
+      $source = Join-Path $bundleRoot $bundle
+      $required = if ($bundle -eq "frontend-design") {
+        @("tools\audit.mjs","appendices\browser-review.md","examples\components.js")
+      } else {
+        @("scripts\render.mjs","scripts\motion.js","scripts\review.html","scripts\check_motion.py")
+      }
+      foreach ($item in ($required + "SKILL.md")) {
+        if (-not (Test-Path -LiteralPath (Join-Path $source $item) -PathType Leaf)) {
+          throw "Incomplete bundle: $bundle/$item"
         }
+      }
+      # Publish the entry point after its dependencies. Keep user-added files.
+      $files = Get-ChildItem -LiteralPath $source -Recurse -File | Sort-Object { $_.Name -eq "SKILL.md" }
+      foreach ($file in $files) {
+        $relative = $file.FullName.Substring($source.Length + 1)
+        $target = Join-Path $dest $relative
+        $parent = Split-Path -Parent $target
+        if (-not (Test-Path -LiteralPath $parent)) {
+          New-Item -ItemType Directory -Force -Path $parent | Out-Null
+        }
+        $hash = (Get-FileHash -LiteralPath $file.FullName).Hash
+        if ((Test-Path -LiteralPath $target -PathType Leaf) -and (Get-FileHash -LiteralPath $target).Hash -eq $hash) { continue }
+        Copy-Item -LiteralPath $file.FullName -Destination $target -Force
+        if ((Get-FileHash -LiteralPath $target).Hash -ne $hash) { throw "Verification failed: $target" }
       }
     }
     $mdDir = Join-Path $root "motion-design"
@@ -161,9 +181,10 @@ try {
       Copy-Item "$mdExamples\*" $mdDest -Recurse -Force
     }
   }
-  Write-Host "Reference catalog copied into $copied installed skill folder(s); frontend appendices verified."
+  Write-Host "Reference catalog copied into $copied installed skill folder(s); installed frontend and motion bundles synchronized and checked."
 } catch {
-  Write-Host "Warning: could not download the reference catalog; skills will fetch references/ from GitHub raw URLs instead."
+  if ($archiveReady) { throw }
+  Write-Host "Warning: reference download failed. Frontend and motion files could not be verified. Retry the update."
 } finally {
   Remove-Item $refTmp -Recurse -Force -ErrorAction SilentlyContinue
 }
