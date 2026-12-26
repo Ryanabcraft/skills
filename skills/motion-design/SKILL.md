@@ -17,6 +17,21 @@ Skill routing, no confusion: this skill is the general rendered-film harness. Sp
 
 The core truth: quality is 10% prompt, 90% harness. "Make a dynamic 15-second motion graphics video, go all out" only worked on top of a deterministic renderer, house rules that question the AI look, a beat grid, and a loop where the agent looks at its own frames and fixes them. A skill that only lists principles produces centered text on a gradient. This skill is the harness: recipe, code skeletons, timing charts, templates, and a gate. Follow the gate or do not claim the piece is done.
 
+## Quick start: direct one beat before building the film
+
+Use this decision table before choosing effects. Read only the relevant template in section 7.
+
+| Viewer should… | Hero action | Secondary action | First test |
+|---|---|---|---|
+| Understand a feature | Click changes the real UI | Camera follows the result | Can a muted viewer name the outcome? |
+| Feel momentum | A word becomes the next object | Supporting lines trail the word | Inspect the hand-off at half speed |
+| Trust a claim | Reveal its evidence, then hold | Dim unrelated details | Read the proof at phone size |
+| Recognize a brand | Resolve a distinctive silhouette | Accent settles after the mark | Hide the name and check recognition |
+
+Write one motion sentence per sequence: **cause → focal change → settled meaning**. Example: tapping Save folds the edit panel into the saved row, where the new title stays readable. Assign a single lead, a follower and a stable landmark. If two elements compete, delay or remove the follower. For color transitions compare the midpoint as well as endpoints. Try OKLCH with gamut mapping if the midpoint goes muddy, then check contrast throughout. For interactive UI, test interruption, reversal and reduced motion. For Lottie delivery verify supported properties in the target player before committing to effects.
+
+For a revision, open the last valid state and reproduce the defect at the requested timestamp. Reuse unchanged research and approvals. Compare the same frame before, during and after the change. For audio-only edits, copy the video stream and compare decoded frame hashes. Recheck the delivered file.
+
 ## 0. Complexity level, checkpoints, and project state (declare first)
 
 Pick the level in the brief from real scope; any single trigger escalates. Never shrink the level to skip work on a big job, and never run a 60s process on a 4s logo.
@@ -90,28 +105,37 @@ window.seek(0);
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { once } from 'node:events';
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? Number(process.argv[i + 1]) : d; };
 const FPS = arg('fps', 60), DUR = arg('dur', 14), SUB = arg('sub', 4);
 const W = arg('w', 1080), H = arg('h', 1080);
 mkdirSync('out', { recursive: true });
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
-await page.goto('file://' + process.cwd() + '/index.html');
+await page.goto(pathToFileURL('index.html').href);
 await page.evaluate(() => document.fonts.ready);
 // subframe motion blur: render SUB steps per frame, tmix-blend, keep 1 in SUB
-const vf = `tmix=frames=${SUB},select='eq(mod(n\\,${SUB})\\,${SUB - 1})',setpts=N/${FPS}/TB`;
+const vf = SUB === 1 ? "null" : `tmix=frames=${SUB},select='eq(mod(n\\,${SUB})\\,${SUB - 1})',setpts=N/${FPS}/TB`;
 const ff = spawn('ffmpeg', ['-y', '-f', 'image2pipe', '-framerate', String(FPS * SUB), '-i', '-',
   '-vf', vf, '-r', String(FPS), '-c:v', 'libx264', '-crf', '16', '-pix_fmt', 'yuv420p',
   'out/silent.mp4'], { stdio: ['pipe', 'inherit', 'inherit'] });
+const finished = once(ff, 'close');
+ff.stdin.on('error', err => console.error(err.message));
+try {
 const total = Math.round(DUR * FPS * SUB);
 for (let i = 0; i < total; i++) {
   await page.evaluate(t => window.seek(t), i / (FPS * SUB));
   const png = await page.locator('#c').screenshot({ type: 'png' });
-  if (!ff.stdin.write(png)) await new Promise(r => ff.stdin.once('drain', r));
+  if (!ff.stdin.write(png)) await once(ff.stdin, 'drain');
 }
 ff.stdin.end();
-await new Promise(r => ff.on('close', r));
-await browser.close();
+const [code] = await finished;
+if (code !== 0) throw new Error('FFmpeg failed: ' + code);
+} finally {
+  if (!ff.stdin.writableEnded) ff.kill();
+  await browser.close();
+}
 ```
 
 Then mux sound (section 6) into `out/final.mp4`. A scrub/debug view (slider calling `seek(t)`, half-speed playback) is worth building for complex pieces; complex motion is inspected slowed down, not only at full speed.
@@ -157,6 +181,11 @@ function spring(tau, k = 170, d = 26) {
     const wd = w0 * Math.sqrt(1 - z * z);
     return 1 - Math.exp(-z * w0 * tau) *
       (Math.cos(wd * tau) + (z * w0 / wd) * Math.sin(wd * tau));
+  }
+  if (z > 1) {
+    const r = Math.sqrt(z*z - 1);
+    const slow = -w0 / (z + r), fast = -w0 * (z + r);
+    return 1 - (fast*Math.exp(slow*tau) - slow*Math.exp(fast*tau)) / (fast - slow);
   }
   return 1 - Math.exp(-w0 * tau) * (1 + w0 * tau);
 }
@@ -337,7 +366,7 @@ json.dump({"bpm": float(np.atleast_1d(tempo)[0]), "beats": beats,
 - Do not trust an automatic beat grid blindly: verify the downbeat and the drop yourself (bass energy per bar; the drop is the bar where low-end energy jumps). A grid two beats off puts every hit in the wrong place.
 - Place every sound effect by its measured peak, not its file start: find the sample peak, then start the clip so the peak lands on the target beat. SFX are punctuation, subtle and on-beat: click on cursor press, whoosh on container morph, thump on logo landing, pop when text lands. The more synchronized version usually becomes more subtle, not louder.
 - SFX sourcing route, real recordings first, synthesized beeps last (adapted with credit from @larasantana.ia, TikTok 2026, and the tools' own docs): an agent that cannot hear defaults to horrible synth tones, so source in this order. (1) Openverse API, `GET https://api.openverse.org/v1/audio/?q=whoosh&category=sound_effect&length=shortest&license=cc0&page_size=15`, no key or login (anonymous about 20/min, 200/day), 5M+ openly licensed files from Freesound/Wikimedia/Jamendo; English query words work best, effects under ~2s, prefer Freesound. License is per file and Openverse does not verify it: `license=cc0` first, `license_type=commercial` (CC BY/BY-SA) only with the attribution string kept, never NC for commercial/brand work, and confirm the license on `foreign_landing_url` before client use. Every downloaded sound gets a `sfx/CREDITS.md` entry at download time: title, creator, license, source page, date. (2) Placement on the exact frame: read the cue list/timeline (typed events, `data-start`, or frame analysis of a bare render), place each recording by measured peak on its cue frame at editor level (under voice about -10 to -6 dB, whoosh started ~0.2s early so its peak lands on the cut), music and voice untouched, and deliver a separate `*_sfx_track.wav` plus a cue report so the mix can be remixed. The Clipwing `real-sfx` skill (MIT scripts, 78 CC0 UI cues with `--uisfx`, ships no library: point it at the Openverse downloads) is the ready-made route; install from source, never vendor it. (3) Missing sound, generate in code instead of settling: Leonxlnx `earshot` (open source, CPU-only, install from GitHub, the PyPI name is another project) renders SFX from a code catalogue/kit (`earshot sfx render whoosh_fast/crisp -o w.wav --dur 0.8 --apex 0.32`, `earshot kit` for a whole film kit with measured onset/peak per take) and can listen to and judge a candidate sound the agent cannot hear. Ask before installing/downloading models, same as the voice rule; the no-model sfx/kit route needs no download. A cue with no fitting real or generated sound is cut, not filled with a cheap tone.
-- Cue list: every SFX written in the timing chart with its beat and peak time before mixing. Audio contract in the render contract: sample rate, channels, AAC bitrate/profile, stems kept (voice/music/SFX separate until final mux), head/tail silence declared, no `-shortest` truncation of reverb tails (pad/trim explicitly), A/V duration difference and AAC priming/start_time checked on the final file, mono compatibility checked (phone speaker), and silence/missing-channel detection in the gate. Mix numbers, not adjectives: music under voice ducked by a stated amount with attack/release, SFX level stated relative to voice or full scale, limiter before loudnorm, intersample clipping checked. Sync tolerance is one number: hits within 50ms of the visual landing, rounded to the nearest frame; the 100ms onset check below is the audit of the finished file, not a second target. Mix to -14 LUFS with two-pass loudnorm, never single-pass guessing: pass 1 measures (`ffmpeg -i mix.wav -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null -`), pass 2 applies the measured values (`loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=..:measured_TP=..:measured_LRA=..:measured_thresh=..:offset=..:linear=true`) to `out/audio.m4a`; verify the final muxed file at -14 +/-0.5 LUFS integrated, true peak at or under -1.5 dBTP, both numbers in the gate report, then mux: `ffmpeg -i out/silent.mp4 -i out/audio.m4a -c:v copy -c:a aac -shortest -movflags +faststart out/final.mp4`.
+- Cue list: every SFX written in the timing chart with its beat and peak time before mixing. Audio contract in the render contract: sample rate, channels, AAC bitrate/profile, stems kept (voice/music/SFX separate until final mux), head/tail silence declared, no `-shortest` truncation of reverb tails (pad/trim explicitly), A/V duration difference and AAC priming/start_time checked on the final file, mono compatibility checked (phone speaker), and silence/missing-channel detection in the gate. Mix numbers, not adjectives: music under voice ducked by a stated amount with attack/release, SFX level stated relative to voice or full scale, limiter before loudnorm, intersample clipping checked. Sync tolerance is one number: hits within 50ms of the visual landing, rounded to the nearest frame; the 100ms onset check below is the audit of the finished file, not a second target. Mix to -14 LUFS with two-pass loudnorm, never single-pass guessing: pass 1 measures (`ffmpeg -i mix.wav -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null -`), pass 2 applies the measured values (`loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=..:measured_TP=..:measured_LRA=..:measured_thresh=..:offset=..:linear=true`) to `out/audio.m4a`; verify the final muxed file at -14 +/-0.5 LUFS integrated, true peak at or under -1.5 dBTP, both numbers in the gate report, then mux: `ffmpeg -i out/silent.mp4 -i out/audio.m4a -c:v copy -c:a copy -movflags +faststart out/final.mp4`.
 - Loudnorm fallback, when a dynamic/single-pass loudnorm (or the first apply) misses the target by more than +/-0.5 LUFS or breaches true peak: do not re-guess gain; run two-pass measured loudnorm. Pass 1 measures the mix and prints JSON (`ffmpeg -i mix.wav -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null -`); pass 2 feeds those measurements back verbatim (`loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=<input_i>:measured_TP=<input_tp>:measured_LRA=<input_lra>:measured_thresh=<input_thresh>:offset=<target_offset>:linear=true`). If `linear=true` cannot reach the target without breaching TP, FFmpeg silently falls back to dynamic mode: then lower the pre-loudnorm peak (limiter/compression on the mix, or a lower TP target) and repeat both passes from the new mix, never ship the dynamic result unmeasured. After muxing, verify the final file itself: integrated loudness and true peak re-measured on the muxed MP4 (`loudnorm=...:print_format=json` or `ebur128=peak=true`), both numbers in the gate report; still outside tolerance after one measured re-pass means re-mix or report BLOCKED DRAFT with the measured numbers. Unless a human actually listened, the report says `audio measured, not heard`.
 - Voice, when used, is soft, human, well paced, aligned with animation, never fighting it. Narration reliability, when narration exists: script locked and approved before generation (pronunciation of names, numbers, acronyms written phonetically where needed), language and pace checked, generated audio verified against the script word by word (ASR or forced alignment; missing/repeated/swapped words fail), phrase heads/tails never clipped, chunk joins click-free, breath/silence trimmed deliberately, word timestamps come from alignment, not estimation, and voice cloning requires the voice owner's consent, not only download permission. Respect the user's choice on narration, music, captions, and SFX; captions present for spoken words, checked in the gate. Flat generic AI voiceover usually lowers perceived quality; if the user chooses it, direct it well. The piece must still read muted, because most feeds autoplay muted; captions for any spoken words; important information never depends on motion or sound alone.
 - Narration/voice: when the piece has narration or a spoken voice, use a very good audio model. If ElevenLabs is available to the person (account/API key already set up), offer it first, with their permission; the user may choose another voice route. If not, generate the voice audio locally on the user's machine, but only if the person allows it. First read the machine's config (GPU model and VRAM, RAM, CPU, free disk, OS) and pick the best local model that machine can actually run well, then ask before downloading or running it, naming the model, its size, and that generation stays local. Examples of the current local tier, recheck what is best when you use this: Chatterbox Multilingual (near-ElevenLabs quality, zero-shot voice cloning from a few seconds, many languages including Portuguese, MIT, wants a real GPU around 4-6 GB VRAM); Kokoro-82M (about 300 MB, Apache 2.0, preset voices only, no cloning, runs on CPU, the pick for weak machines); F5-TTS sounds strong but its weights are non-commercial, so never for client/commercial work. A discrete GPU with 8 GB VRAM runs the top tier; CPU-only or low RAM gets the light tier; never pick a model the machine will crawl or OOM on. Never install or run it silently, and never send the script or voice samples to ElevenLabs or any cloud TTS without explicit permission. If the person declines both, use their supplied recording or a route they approve; do not fall back to a flat generic AI voiceover.
@@ -529,6 +558,8 @@ Gotchas that burn a render:
 - A beat grid that was never verified against the actual track (downbeat/drop) puts every hit in the wrong place with total confidence.
 
 ## 10. Critique loop and verification gate
+
+Run `python scripts/check_motion.py PATH_TO_MP4` from this skill directory (Python 3.8+, FFmpeg). Append `--hold 3:4.5` only for a predeclared pause from 3 to 4.5 seconds, repeat for additional windows including the end card. Only fully covered 100ms intervals qualify. Exit 0 meets the default fluid stillness thresholds, 1 misses them, 2 means invalid input or decode failure. Save stdout as JSON. Inspect the longest flagged interval first. This whole-film pixel check cannot distinguish decorative motion from storytelling. Verify the hero separately, measure individual shots and complete the visual and audio checks below.
 
 Never present a first render. Never waste a full render before stills pass. The agent looks at its own frames like a harsh motion director, not a proud author.
 
