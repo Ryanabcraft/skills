@@ -186,7 +186,7 @@ if { command -v curl >/dev/null 2>&1 && curl -fsSL "https://codeload.github.com/
       [ -f "$dest/SKILL.md" ] || continue
       source_dir="$BUNDLE_ROOT/$bundle"
       case "$bundle" in
-        frontend-design) required="appendices/product-page.md examples/micro-interacoes.html" ;;
+        frontend-design) required="appendices/product-page.md appendices/anti-slop.md appendices/copy-voice.md appendices/scroll-story-and-splash.md appendices/component-variants.md appendices/craft-systems-and-states.md appendices/craft-hover-css-color.md appendices/conversion-and-ecosystem.md examples/micro-interacoes.html" ;;
         motion-design) required="scripts/render.mjs scripts/motion.js scripts/review.html scripts/check_motion.py" ;;
       esac
       for item in $required SKILL.md; do
