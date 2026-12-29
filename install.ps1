@@ -150,7 +150,7 @@ try {
       if (-not (Test-Path -LiteralPath (Join-Path $dest "SKILL.md") -PathType Leaf)) { continue }
       $source = Join-Path $bundleRoot $bundle
       $required = if ($bundle -eq "frontend-design") {
-        @("appendices\product-page.md","examples\micro-interacoes.html")
+        @("appendices\product-page.md","appendices\anti-slop.md","appendices\copy-voice.md","appendices\scroll-story-and-splash.md","appendices\component-variants.md","appendices\craft-systems-and-states.md","appendices\craft-hover-css-color.md","appendices\conversion-and-ecosystem.md","examples\micro-interacoes.html")
       } else {
         @("scripts\render.mjs","scripts\motion.js","scripts\review.html","scripts\check_motion.py")
       }
