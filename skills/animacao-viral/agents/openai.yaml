@@ -1,0 +1,4 @@
+interface:
+  display_name: "Animação Viral"
+  short_description: "Transforme uma história em filme animado em PT-BR"
+  default_prompt: "Use $animacao-viral para produzir um filme 2D original com minha história, falas, atuação, legendas e MP4 final."

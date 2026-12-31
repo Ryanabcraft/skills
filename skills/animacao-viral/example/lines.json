@@ -1,0 +1,5 @@
+[
+ {"shot":"escuta","who":"BIA","text":"Pai, a geladeira tá cantando.","hit":"cantando.","audio":"bia.wav","pause":0.36},
+ {"shot":"olhar","pause":0.5},
+ {"shot":"resposta","who":"PAI","color":"#ffbb99","text":"De novo? Eu tirei da tomada!","audio":"pai.wav","pause":0.5}
+]
