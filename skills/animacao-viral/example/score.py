@@ -21,7 +21,7 @@ music = np.zeros_like(voice)
 
 
 def beat(shot):
-    return cues[shot]["start"] / 24
+    return cues[shot]["start"] / cues[shot]["fps"]
 
 
 def sound(start, duration, hz, volume, kind="bell", end=None):

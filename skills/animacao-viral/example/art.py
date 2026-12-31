@@ -394,7 +394,9 @@ class Stage:
 
     def scene(self, cue, local, frame, level):
         shot = cue["shot"]
-        f = local
+        fps = cue["fps"]
+        # The poses were authored in 24 Hz units. Sample continuously between keys.
+        f = local * 24 / fps
         # Art-directed shapes for the three Portuguese takes. Retime on recast.
         keys = {
             "bia": [
@@ -415,7 +417,7 @@ class Stage:
         }
         shape = "a"
         for start, pose in keys.get(shot, []):
-            if local >= start:
+            if f >= start:
                 shape = pose
         self.lip_width, self.lip_height = {
             "closed": (1, 0),
@@ -426,8 +428,8 @@ class Stage:
         }[shape]
         if shape == "closed":
             level = 0
-        t = frame / 24
-        u = f / (cue["stop"] - cue["start"])
+        t = frame / fps
+        u = local / (cue["stop"] - cue["start"])
 
         def ease(x):
             x = max(0, min(1, x))
@@ -447,7 +449,7 @@ class Stage:
                 )
             self.path([(405, 0), (556, 0), (790, 420), (183, 420)], "40fffba8", 0)
             self.oval(480, 422, 300, 55, "ffcf84", 0)
-            self.pudding(f / 24, 1.12 + 0.09 * u, 480, 318)
+            self.pudding(local / fps, 1.12 + 0.09 * u, 480, 318)
             return
         if shot == "fio" and u > 0.34:
             self.box(-1, -1, 963, 543, 0, ("ffa766", "ffde87", 0, 520), 0)
@@ -494,9 +496,9 @@ class Stage:
                 blink = (
                     0.08
                     if (
-                        f in (7, 8)
+                        7 <= f < 9
                         and shocked
-                        or (active and f in (4, 5) and shot != "fio")
+                        or (active and 4 <= f < 6 and shot != "fio")
                     )
                     else 1
                 )

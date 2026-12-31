@@ -4,7 +4,7 @@ Input: “e se toda mentira virasse um balão? faz o prompt pra 90 segundos, sem
 
 ```text
 $animacao-viral
-Produza o curta original “Eu só contei UMA mentirinha!” com 1min30s (90 segundos), comédia familiar em PT-BR, desenho 2D horizontal, 1920×1080 a 24 fps, sem narrador. Conte tudo por atuação, som e diálogo.
+Produza o curta original “Eu só contei UMA mentirinha!” com 1min30s (90 segundos), comédia familiar em PT-BR, desenho 2D horizontal, 1920×1080 a 60 fps, sem narrador. Conte tudo por atuação, som e diálogo.
 
 Quando alguém mente, nasce no pulso um balão que puxa a pessoa para cima. Só a correção daquela mentira solta o fio. Os balões não estouram. Mostre as regras sem explicá-las em voz alta.
 

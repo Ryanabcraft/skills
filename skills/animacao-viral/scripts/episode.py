@@ -13,7 +13,7 @@ import wave
 from pathlib import Path
 
 RATE = 48000
-FPS = 24
+FPS = 60
 STEP = RATE // FPS
 FF = ["ffmpeg", "-v", "error", "-nostdin", "-xerror"]
 
@@ -104,7 +104,15 @@ def build(root, dubbed=False):
                 track.writeframesraw(pcm)
                 track.writeframesraw(bytes((stop - cursor) * STEP * 2 - len(pcm)))
                 cues.append(
-                    dict(row, text=text, start=cursor, end=end, stop=stop, mouth=mouth)
+                    dict(
+                        row,
+                        fps=FPS,
+                        text=text,
+                        start=cursor,
+                        end=end,
+                        stop=stop,
+                        mouth=mouth,
+                    )
                 )
                 cursor = stop
         (tmp / "dialogue.srt").write_text("".join(subs), encoding="utf-8")
@@ -170,6 +178,8 @@ def caption(cue, width, font_path):
 
 def render(root, args):
     cues = json.loads((root / "timeline.json").read_text(encoding="utf-8"))
+    if not cues or any(c.get("fps") != FPS for c in cues):
+        raise ValueError(f"Rebuild timeline and mix for {FPS} fps before rendering")
     width = args.width
     height = width * 9 // 16
     paint = runpy.run_path(str(root / "art.py"))["paint"]
