@@ -1,0 +1,11 @@
+{
+  "BIA": {
+    "voice": "pt-BR-FranciscaNeural",
+    "rate": 8,
+    "pitch": 14
+  },
+  "PAI": {
+    "voice": "pt-BR-AntonioNeural",
+    "rate": 4
+  }
+}

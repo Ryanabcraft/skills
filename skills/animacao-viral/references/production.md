@@ -4,7 +4,18 @@ The agent writes and directs the story, obtains the audio and authors the animat
 
 ## One chapter
 
-Use one working folder per chapter. Copy [the small example](../example/art.py) and [its cues](../example/lines.json) only to learn the interface. For that test supply two original voice files named bia.wav and pai.wav reading the exact example lines. The example tests timing and is not a finished art direction. Replace the scene code, assets and lines for the actual story.
+Use one working folder per chapter. For a reproducible acting example see [the singing fridge](../example/art.py), its [cues](../example/lines.json), [cast](../example/cast.json) and [score](../example/score.py). It uses two online neural voices, a timed reaction, insert, reveal and a synthesized musical joke. Copy the entire example into a new working directory. Use Python 3.13 with Pillow, numpy, skia-python and edge-tts. The online step sends the three example lines to Microsoft. Follow [voice guidance](voices.md) for other stories. Replace the capitalized paths including the font with absolute paths. Run from an environment containing FFmpeg and the Python packages.
+
+```sh
+python "SKILL/scripts/voices.py" "CHAPTER" --online
+python "SKILL/scripts/episode.py" build "CHAPTER" --dubbed
+python "CHAPTER/score.py"
+python "SKILL/scripts/episode.py" render "CHAPTER" --font "FONT.ttf" --audio mix.wav --output fridge.mp4
+```
+
+Author new shot code, casting, art and audio for each new story. The example's sound cues and camera moves are specifically composed for these lines. Its vector library illustrates reusable drawing and posing, not a universal story generator.
+
+## Build your own chapter with recorded takes
 
 1. Write UTF-8 `lines.json` with a nonempty list in playback order. Each object needs a `shot` string. For speech include `audio` (local file relative to the chapter) and `text` (one caption, optional newline). Use `who` for the visible speaker, `color` for the tag, `hit` for an exact highlighted word including punctuation, `pause` for trailing seconds. For silent action supply only shot and positive pause. Add custom fields for gestures, camera, pose and props. Keep each caption on screen long enough to read. Record naturally, then segment long takes at measured word boundaries, preserving every syllable.
 2. Run these commands with SKILL replaced by the absolute installed skill directory and CHAPTER by your own folder. The build replaces derived voice.wav, timeline.json and dialogue.srt. Keep source takes separately. Rebuild after any cue or voice change.

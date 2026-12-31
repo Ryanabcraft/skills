@@ -152,7 +152,7 @@ try {
       $required = if ($bundle -eq "frontend-design") {
         @("appendices\product-page.md","appendices\anti-slop.md","appendices\copy-voice.md","appendices\scroll-story-and-splash.md","appendices\component-variants.md","appendices\craft-systems-and-states.md","appendices\craft-hover-css-color.md","appendices\conversion-and-ecosystem.md","examples\micro-interacoes.html")
       } elseif ($bundle -eq "animacao-viral") {
-        @("scripts\episode.py","references\direction.md","references\production.md","example\art.py","example\lines.json","agents\openai.yaml")
+        @("scripts\episode.py","scripts\voices.py","references\voices.md","example\cast.json","example\score.py","references\direction.md","references\production.md","example\art.py","example\lines.json","agents\openai.yaml")
       } else {
         @("scripts\render.mjs","scripts\motion.js","scripts\review.html","scripts\check_motion.py")
       }

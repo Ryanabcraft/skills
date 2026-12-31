@@ -2,6 +2,7 @@
 
 import argparse
 import array
+import hashlib
 import json
 import math
 import runpy
@@ -54,8 +55,19 @@ def speech(path):
     ]
 
 
-def build(root):
-    rows = json.loads((root / "lines.json").read_text(encoding="utf-8-sig"))
+def build(root, dubbed=False):
+    source = (root / "lines.json").read_bytes()
+    if dubbed:
+        doc = json.loads((root / "dubbed.json").read_text(encoding="utf8"))
+        if (
+            doc["source"] != hashlib.sha256(source).hexdigest()
+            or doc["casting"]
+            != hashlib.sha256((root / "cast.json").read_bytes()).hexdigest()
+        ):
+            raise ValueError("Changed script or cast. Run voices.py again.")
+        rows = doc["lines"]
+    else:
+        rows = json.loads(source.decode("utf-8-sig"))
     if not isinstance(rows, list) or not rows:
         raise ValueError("Expected a non-empty list of cues")
     cues, subs = [], []
@@ -238,12 +250,13 @@ if __name__ == "__main__":
     parser.add_argument(
         "--width", type=int, choices=[640, 960, 1280, 1920], default=1920
     )
+    parser.add_argument("--dubbed", action="store_true")
     parser.add_argument("--audio", default="voice.wav")
     parser.add_argument("--font", default="bold.ttf")
     parser.add_argument("--output", default="film.mp4")
     args = parser.parse_args()
     project = args.project.resolve()
     if args.action == "build":
-        build(project)
+        build(project, args.dubbed)
     else:
         render(project, args)

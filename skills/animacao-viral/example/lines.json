@@ -1,5 +1,40 @@
 [
- {"shot":"escuta","who":"BIA","text":"Pai, a geladeira tá cantando.","hit":"cantando.","audio":"bia.wav","pause":0.36},
- {"shot":"olhar","pause":0.5},
- {"shot":"resposta","who":"PAI","color":"#ffbb99","text":"De novo? Eu tirei da tomada!","audio":"pai.wav","pause":0.5}
+  {
+    "shot": "musica",
+    "pause": 0.83
+  },
+  {
+    "shot": "bia",
+    "who": "BIA",
+    "text": "Pai? A geladeira tá cantando!",
+    "hit": "cantando!",
+    "pause": 0.25
+  },
+  {
+    "shot": "pai",
+    "who": "PAI",
+    "text": "De novo?",
+    "color": "#ffb28b",
+    "pause": 0.35
+  },
+  {
+    "shot": "fio",
+    "who": "PAI",
+    "text": "Mas eu tirei da tomada!",
+    "hit": "tomada!",
+    "color": "#ffb28b",
+    "pause": 0.25
+  },
+  {
+    "shot": "porta",
+    "pause": 1
+  },
+  {
+    "shot": "palco",
+    "pause": 2.5
+  },
+  {
+    "shot": "olhar",
+    "pause": 1.25
+  }
 ]
