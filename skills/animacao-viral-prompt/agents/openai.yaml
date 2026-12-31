@@ -1,0 +1,4 @@
+interface:
+  display_name: "Animação Viral • Prompt"
+  short_description: "Transforme uma ideia em um prompt de filme 2D"
+  default_prompt: "Use $animacao-viral-prompt para desenvolver minha ideia e entregar só o prompt completo de produção, pronto para copiar."

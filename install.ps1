@@ -116,7 +116,7 @@ if (Get-Command npx -ErrorAction SilentlyContinue) {
 # skill folder (skills look for references/ beside their SKILL.md first),
 # and synchronize skill entry points and tools in case the CLI stripped
 # subfolders. Only folders that already hold our skills are touched.
-$skillNames = @("frontend-design","website-compliance","gsap-animation","webgl-animation","debugging","security-check","ship-it","research","code-review","planning","motion-design","motion-apple","animacao-viral","chart-animation","kinetic-typography","product-demo-video","explainer-video","lower-thirds","caption-animation","video-editing","social-ad-design","ux-design","app-idea-mining","grill-me")
+$skillNames = @("frontend-design","website-compliance","gsap-animation","webgl-animation","debugging","security-check","ship-it","research","code-review","planning","motion-design","motion-apple","animacao-viral","animacao-viral-prompt","chart-animation","kinetic-typography","product-demo-video","explainer-video","lower-thirds","caption-animation","video-editing","social-ad-design","ux-design","app-idea-mining","grill-me")
 if ($Scope -eq "global") {
   $skillRoots = @(".agents\skills",".claude\skills",".codex\skills",".cursor\skills",".gemini\skills",".copilot\skills",".config\opencode\skills",".codeium\windsurf\skills",".cline\skills",".roo\skills",".config\zed\skills",".config\goose\skills",".qoder\skills",".warp\skills",".openclaw\skills",".pi\skills",".kiro\skills",".augment\skills",".continue\skills",".config\amp\skills") | ForEach-Object { Join-Path $HOME $_ }
 } else {
@@ -145,12 +145,14 @@ try {
         $copied++
       }
     }
-    foreach ($bundle in @("frontend-design","motion-design","animacao-viral")) {
+    foreach ($bundle in @("frontend-design","motion-design","animacao-viral","animacao-viral-prompt")) {
       $dest = Join-Path $root $bundle
       if (-not (Test-Path -LiteralPath (Join-Path $dest "SKILL.md") -PathType Leaf)) { continue }
       $source = Join-Path $bundleRoot $bundle
       $required = if ($bundle -eq "frontend-design") {
         @("appendices\product-page.md","appendices\anti-slop.md","appendices\copy-voice.md","appendices\scroll-story-and-splash.md","appendices\component-variants.md","appendices\craft-systems-and-states.md","appendices\craft-hover-css-color.md","appendices\conversion-and-ecosystem.md","examples\micro-interacoes.html")
+      } elseif ($bundle -eq "animacao-viral-prompt") {
+        @("references\example.md","agents\openai.yaml")
       } elseif ($bundle -eq "animacao-viral") {
         @("scripts\episode.py","scripts\voices.py","references\voices.md","example\cast.json","example\score.py","references\direction.md","references\production.md","example\art.py","example\lines.json","agents\openai.yaml")
       } else {
@@ -214,6 +216,7 @@ execute. Vague build with open decisions: grill-me first.
 - UX/usabilidade/checkout/formulario/onboarding/acessibilidade -> ux-design
 - grill-me/me pergunta/plano vago -> grill-me; planejar/decisao -> planning
 - video motion/motion graphics/showreel -> motion-design
+- prompt para desenho animado/aprimorar ideia de filme em prompt -> animacao-viral-prompt only (text, no render)
 - Guerra no Telhado/historia em desenho/filme animado POV -> animacao-viral
 - Apple-style motion/montion apple/estilo Apple -> motion-apple
 - demo de produto -> product-demo-video; explicativo -> explainer-video

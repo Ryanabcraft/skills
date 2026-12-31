@@ -28,6 +28,7 @@ old one unless it still governs part of the work.
 | grill-me, me pergunta, stress-test, plano vago, antes de construir | `grill-me` (then build skill) |
 | planejar, migração, compra grande, decisão aberta | `planning` |
 | vídeo motion, montion, motion graphics, showreel, animação de logo, clip | `motion-design` |
+| prompt para desenho animado, transformar história em prompt, improve cartoon production prompt | `animacao-viral-prompt` only, even when the draft mentions production or Guerra no Telhado |
 | Guerra no Telhado, história em desenho, filme animado POV, animated family story | `animacao-viral` |
 | motion Apple, montion apple, estilo Apple, igual ao vídeo, premium minimalista | `motion-apple` |
 | demo do produto/site/app, vídeo de lançamento com screenshots | `product-demo-video` |

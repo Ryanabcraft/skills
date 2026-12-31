@@ -1,11 +1,13 @@
 ---
 name: animacao-viral
-description: "Turn a user's story into a finished original Brazilian 2D cartoon episode with character acting, PT-BR dialogue, timed captions and rendered MP4. Use for Guerra no Telhado references, filme animado E se, história em desenho, POV familiar, animação viral narrativa or explicit $animacao-viral. Exclude product motion, generic explainers and editing existing footage."
+description: "Turn a user's story into a finished original Brazilian 2D cartoon episode with character acting, PT-BR dialogue, timed captions and rendered MP4. Use for Guerra no Telhado references, filme animado E se, história em desenho, POV familiar, animação viral narrativa or explicit $animacao-viral. For prompt writing or refinement alone use animacao-viral-prompt. Exclude product motion, generic explainers and editing existing footage."
 ---
 
 # Animacao Viral
 
-When given a story, **produce the episode**. Treat a one-sentence premise as permission to invent connective fiction. Preserve supplied events, cast, setting, ending, viewpoint, language and requested duration. Respect narrower requests such as a script only. Never require a questionnaire. Ask for the story only if there is no premise or attached material and the user hasn't asked you to invent one.
+If the requested output is a production prompt, use only `animacao-viral-prompt` and stop after the text. A skill name inside a draft does not request a render.
+
+When given a story for production, **produce the episode**. Treat a one-sentence premise as permission to invent connective fiction. Preserve supplied events, cast, setting, ending, viewpoint, language and requested duration. Respect narrower requests such as a script only. Never require a questionnaire. Ask for the story only if there is no premise or attached material and the user hasn't asked you to invent one.
 
 Read [direction](references/direction.md) for the staging and writing method. Use the [production recipe](references/production.md) for the executable path. Resolve these files beside this SKILL.md. Work in a new versioned project directory, never inside the installed skill.
 
