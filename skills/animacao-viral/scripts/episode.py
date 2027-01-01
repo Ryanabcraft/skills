@@ -5,6 +5,7 @@ import array
 import hashlib
 import json
 import math
+import re
 import runpy
 import subprocess
 import sys
@@ -85,7 +86,11 @@ def build(root, dubbed=False):
                     or not 0 <= pause <= 600
                 ):
                     raise ValueError(f"Invalid shot or pause at cue {i}")
-                text = row.get("text", "").strip()
+                # Captions and SRT are clean words only: direction tags from
+                # the voice script never reach the screen.
+                text = re.sub(
+                    r"\s+", " ", re.sub(r"\[[^\]]+\]\s*", "", row.get("text", ""))
+                ).strip()
                 if bool(text) != bool(row.get("audio")) or (
                     not text and row.get("who")
                 ):
