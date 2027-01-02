@@ -154,7 +154,7 @@ try {
       } elseif ($bundle -eq "animacao-viral-prompt") {
         @("references\example.md","agents\openai.yaml")
       } elseif ($bundle -eq "animacao-viral") {
-        @("scripts\episode.py","scripts\voices.py","references\voices.md","example\cast.json","example\score.py","references\direction.md","references\production.md","example\art.py","example\lines.json","agents\openai.yaml")
+        @("scripts\episode.py","scripts\rhythm.py","references\pilot.md","scripts\voices.py","references\voices.md","example\cast.json","example\score.py","references\direction.md","references\production.md","example\art.py","example\lines.json","agents\openai.yaml")
       } else {
         @("scripts\render.mjs","scripts\motion.js","scripts\review.html","scripts\check_motion.py")
       }

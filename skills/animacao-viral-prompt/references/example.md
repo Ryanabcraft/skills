@@ -10,7 +10,7 @@ Quando alguém mente, nasce no pulso um balão que puxa a pessoa para cima. Só 
 
 Lia usa uma capa de chuva amarela grande demais e enrola o punho quando está nervosa. Fala depressa para fugir de perguntas. Seu avô, de macacão verde e bigode torto, quer vencer a feira de pipas. Ele alisa o bigode antes de responder, sempre baixo e com poucas palavras.
 
-00:00–00:12 — Abra debaixo da mesa da oficina. Ouvimos Lia dizer “[nervous] Já estava rasgada quando eu cheguei”. Um fio vermelho entra no quadro e os tênis dela começam a subir. O avô pergunta se ela usou a cola dele. “[lying] Nem encostei.” Um segundo balão a prende no teto. Corte para o tubo ainda grudado na mão dela.
+00:00–00:12 — Abra debaixo da mesa da oficina. Ouvimos Lia dizer “[nervous] Já estava rasgada quando eu cheguei”. Um fio vermelho entra no quadro e os tênis dela começam a subir. O avô pergunta “[suspicious] Usou minha cola?” “[lying] Nem encostei.” Um segundo balão a prende no teto. Corte para o tubo ainda grudado na mão dela.
 
 00:12–00:25 — “[relieved] Tá, usei a cola.” Um fio desata e Lia desce um palmo. O avô aponta para o balão que sobrou. Ela cobre com o pé um rasgo na pipa dos dois. Um apito do lado de fora anuncia a largada.
 
@@ -24,7 +24,9 @@ Lia usa uma capa de chuva amarela grande demais e enrola o punho quando está ne
 
 Mantenha a janela à direita da bancada e mostre a calha logo na abertura. Diferencie cada fio pela cor e preserve a contagem. Anime o peso nos pulsos, a manga esticando antes da subida, os olhos antecipando a queda e as mãos afundando na lona. Cada mentira toca uma nota de clarinete. No abraço, troque a nota por um sopro curto. Use vozes originais autorizadas, sem gasto pago. Gere cada fala com as tags de direção entre colchetes já escritas no diálogo, uma por virada de emoção; se o motor de voz não suportar tags, remova os colchetes do texto falado e converta a intenção em ritmo, tom ou volume, dividindo a fala na virada. Tag nunca é falada nem aparece na legenda. Legendas brancas com destaque amarelo, sem adiantar a resposta.
 
-Finalize roteiro e planos, grave as falas, marque as pausas e teste o resgate antes de animar o restante. Confira em movimento a contagem, os contatos e a sincronização. Ouça o curta inteiro. Entregue MP4 de 90 segundos, projeto editável, roteiro, SRT e capa com Lia no teto e a frase “EU? MENTIR?”. Não publique.
+Use os primeiros 25 segundos como prova de atuação. No primeiro puxão, enquadre só os tênis raspando o chão. Corte para o avô seguindo o fio com os olhos. Ele pergunta antes de olhar para cima. Na resposta de Lia, deixe o clarinete entrar na última sílaba. Segure o silêncio enquanto o pé tenta cobrir o rasgo. Se a pausa parecer vazia, ajuste o gesto ou o corte. Não distribua o tempo restante entre as falas.
+
+Finalize roteiro e planos, grave as falas e teste a abertura e o resgate antes de animar o restante. Veja sem som, ouça só as vozes e depois assista à cena em velocidade normal. Confira em movimento a contagem, os contatos e a sincronização. Ouça o curta inteiro. Entregue MP4 de 90 segundos, projeto editável, roteiro, SRT e capa com Lia no teto e a frase “EU? MENTIR?”. Não publique.
 ```
 
 Timing check: 12 + 13 + 18 + 18 + 18 + 11 = 90 seconds. A longer episode needs more decisions and consequences, not a slower version of these shots.

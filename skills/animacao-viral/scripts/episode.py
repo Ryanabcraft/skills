@@ -126,6 +126,10 @@ def build(root, dubbed=False):
         )
         for name in ("voice.wav", "dialogue.srt", "timeline.json"):
             (tmp / name).replace(root / name)
+    if __name__ == "__main__":
+        from rhythm import review, summary
+
+        print(summary(review(cues)))
     print(f"{len(rows)} cues, {cursor} frames, {cursor / FPS:.3f}s")
 
 

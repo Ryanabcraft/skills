@@ -20,6 +20,15 @@ Before synthesis, check whether the chosen voice model actually supports inline 
 
 Audition before spending: one short test per character, including one line with an emotional turn like the example above, proves the tags work on that model and voice. Only then generate the full script, and count the audition in the budget.
 
+## Direct a conversation
+
+Use a requested provider when authorized. For expressive PT-BR, audition a currently available model that can act on inline directions. The airplane pilot used ElevenLabs v4 with short performances per role. Verify today's model support, cost and available credits before spending. Keep a running ledger across tests and revisions within the same approved scope. Do not assume an old balance or change providers silently.
+
+1. Give the actor a partner and an intention. A warning gets urgent when the hand releases the paper. Follow with an almost whispered explanation. Play back the two voices together before approving either.
+2. Keep a coherent exchange or short emotional arc together. Avoid concatenating a character's unrelated lines for an entire chapter. Save raw audio and timings. Check the end of one word and the onset of the next by ear. Forced alignment can put a syllable in the wrong speaker's turn.
+3. When tags appear as timed tokens, omit the entire bracket span, even across several tokens. Preserve the original timestamps of spoken words. Use these to shape closures and accents. Permit a shared shout with independent mouth timing. A narrator speaking offscreen never animates a listening character's mouth.
+4. Remove the music for a crucial change when appropriate. Put effects on contact and restore music when the action restarts. Listen on a small speaker. If the delivery stays flat, change the performance before adding effects.
+
 ## Neural synthesis
 
 [voices.py](../scripts/voices.py) uses [edge-tts](https://github.com/rany2/edge-tts), an online client, and [FFmpeg silence trimming](https://ffmpeg.org/ffmpeg-filters.html#silenceremove). Microsoft receives the spoken text. Local process monitors may see the command line. Use only with appropriate permission. Check terms for the intended distribution and keep private material offline.

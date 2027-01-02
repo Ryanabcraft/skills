@@ -36,6 +36,19 @@ ffmpeg -hide_banner -i "CHAPTER/episode-v01.mp4" -af ebur128=peak=true -f null -
 
 The default is 1920×1080 at 60 fps. Verify both frame rates read 60/1 and frame count matches the timeline (54,000 frames for exactly 15 minutes). Use a new output name each time. For a different aspect ratio use a purpose-built layout and encoder, keeping the cue data. If a caption overflows, redivide the take or move an intentional break. Do not shrink text to fit a paragraph.
 
+## Check pacing before render
+
+The bundled build prints a summary. Inspect the timecodes with:
+
+```sh
+python "SKILL/scripts/rhythm.py" "CHAPTER/timeline.json"
+python "SKILL/scripts/rhythm.py" "CHAPTER/windows.json" --seconds --duration 30 --threshold 1.5
+```
+
+The second command accepts a JSON list of spoken windows, each with numeric start and end in seconds, optionally overlapping. Supply the actual duration to include a trailing hold. Use aligned speech or measured takes, trimmed of synthetic padding. The report measures time outside speech windows. It cannot detect an internal pause, music, comic intent or physical acting. Overlapping speech counts once. The default two seconds is a review marker, never a silence limit. Inspect repeated shorter gaps too.
+
+For each flagged time, name what the viewer learns or sees change. Keep the silence for a hand folding paper, an emotional realization or a reveal. If all that moves is an idle blink, try cutting to the next reply or giving the listener an action. Rebuild, then compare at speed. Keep the report local.
+
 ## Full film
 
 Reuse a shared character library and ledger across chapters. Name shots uniquely. Render each chapter independently, then assemble matching video streams in order and concatenate PCM stems before one final AAC encode. Avoid accumulating encoder padding at joins. Offset SRT cues by the cumulative **frame count** divided by 60, renumber, and compare total frames against the sum of chapter stops. Inspect the last and first beats on either side of every join. Save project-relative paths and the exact commands so a changed line requires rebuilding its chapter and final assembly only.
