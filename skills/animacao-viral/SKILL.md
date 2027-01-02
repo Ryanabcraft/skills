@@ -11,6 +11,8 @@ When given a story for production, **produce the episode**. Treat a one-sentence
 
 Read [direction](references/direction.md) for the staging and writing method. Use the [production recipe](references/production.md) for the executable path. Resolve these files beside this SKILL.md. Work in a new versioned project directory, never inside the installed skill.
 
+For staging and timing, see the optional [two annotated shorts](https://github.com/Ryanabcraft/skills/tree/main/examples/animacao-viral). Use the shot notes and stills if video playback is unavailable. Borrow the technique and invent a fresh situation.
+
 ## Direct the first cut
 
 Use the [30-second pilot breakdown](references/pilot.md) before storyboarding. Open on a character doing something the audience can understand. Make the next shot change what that action means. Build from hands, faces, moving objects and consequences. A narrated list of events illustrated by two people gesturing across a table fails this test.

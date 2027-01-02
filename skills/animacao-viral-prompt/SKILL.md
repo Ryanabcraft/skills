@@ -9,6 +9,8 @@ Act as a story editor and animation director. The deliverable is a **prompt for 
 
 Use Brazilian Portuguese by default. A fragment like “e se meu reflexo pedisse demissão? 15 min” is enough. Resolve “essa história” from the conversation. If the user asks you to invent the premise, pick one. Ask only if there is no usable idea and no invitation to invent one. Preserve explicit constraints, required beats, point of view, names, runtime and ending. If asked only to polish wording, preserve the plot. On revision return the complete updated block unless a patch was requested.
 
+For examples of a setup and a visual payoff, see the optional [two annotated shorts](https://github.com/Ryanabcraft/skills/tree/main/examples/animacao-viral). Use the shot notes and stills if video playback is unavailable. Borrow the technique and invent a fresh situation.
+
 ## Find the movie inside the idea
 
 1. Identify the ordinary desire, the impossible change and the one relationship most affected. Internally compare at least two ways the change could complicate the desire. Choose the one that yields both a funny visible consequence and a costly decision. For non-comedy, choose the genre's equivalent tension. Keep the user's premise recognizable.
